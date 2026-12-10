@@ -65,5 +65,34 @@ class BodyTests(unittest.TestCase):
                 os.environ["LOOPLING_API_KEY"] = old
 
 
+
+class SafetyTests(unittest.TestCase):
+    def test_downloads_go_only_to_signed_storage_or_the_api_origin(self):
+        c = client_mod.LooplingClient("lpl_x")
+        self.assertTrue(c.download_allowed("https://abc123.r2.cloudflarestorage.com/bucket/clip.mp4?X-Amz-Signature=1"))
+        self.assertTrue(c.download_allowed("https://loopling.ai/files/clip.mp4"))
+        for bad in (
+            "http://abc123.r2.cloudflarestorage.com/clip.mp4",
+            "https://r2.cloudflarestorage.com.evil.example/clip.mp4",
+            "https://evil.example/clip.mp4",
+            "http://127.0.0.1:8188/view",
+            "file:///etc/passwd",
+            "http://loopling.ai/files/clip.mp4",
+        ):
+            self.assertFalse(c.download_allowed(bad), bad)
+
+    def test_a_refused_link_is_never_fetched(self):
+        c = client_mod.LooplingClient("lpl_x")
+        with self.assertRaises(client_mod.LooplingError) as ctx:
+            c.download("http://169.254.169.254/latest/meta-data")
+        self.assertEqual(ctx.exception.code, "download_refused")
+
+    def test_generation_ids_are_plain_tokens(self):
+        c = client_mod.LooplingClient("lpl_x")
+        for bad in ("../me", "vgen_1/../../me", "", "vgen 1"):
+            with self.assertRaises(client_mod.LooplingError):
+                c.get(bad)
+
+
 if __name__ == "__main__":
     unittest.main()

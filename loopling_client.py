@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 import uuid
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -23,6 +25,12 @@ KEYS_PAGE = "https://loopling.ai/seedance/keys"
 USER_AGENT = "loopling-comfyui/0.1.0"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
+
+# A finished clip's `video.url` is a short-lived signed link on the API's file storage. Downloads go only there, or to
+# the origin of the API base itself, over https (the base's own scheme when LOOPLING_API_BASE points elsewhere),
+# and every redirect is checked again. The key is never sent with a download.
+SIGNED_LINK_HOST_SUFFIX = ".r2.cloudflarestorage.com"
+GENERATION_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 
 # The models /v1 sells today (GET /v1/models lists them, with their limits).
 MODELS = (
@@ -92,14 +100,44 @@ def plain_error(status: int, body: Any) -> LooplingError:
     return LooplingError(text, code=code, status=status)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """API calls carry the key, so they never follow a redirect anywhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401
+        return None
+
+
+class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    """A download follows a redirect only to a place `allowed` accepts."""
+
+    def __init__(self, allowed: Callable[[str], bool]):
+        super().__init__()
+        self.allowed = allowed
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not self.allowed(newurl):
+            raise LooplingError("The clip's link redirected somewhere unexpected, so it was not downloaded.", code="download_refused")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class LooplingClient:
     def __init__(self, api_key: str, base_url: str = DEFAULT_BASE_URL, timeout: float = 60.0):
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self._api = urllib.request.build_opener(_NoRedirect)
+
+    def download_allowed(self, url: str) -> bool:
+        """https on the signed-link storage, or the API base's own origin."""
+        target = urllib.parse.urlsplit(url)
+        base = urllib.parse.urlsplit(self.base_url)
+        host = (target.hostname or "").lower()
+        if (target.scheme, target.netloc.lower()) == (base.scheme, base.netloc.lower()) and target.scheme in ("https", "http"):
+            return True
+        return target.scheme == "https" and host.endswith(SIGNED_LINK_HOST_SUFFIX)
 
     def _request(self, method: str, path: str, body: Optional[dict] = None, headers: Optional[dict] = None) -> Any:
-        url = path if path.startswith("http") else f"{self.base_url}{path}"
+        url = f"{self.base_url}{path}"
         data = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(url, data=data, method=method)
         req.add_header("Authorization", f"Bearer {self.api_key}")
@@ -110,7 +148,7 @@ class LooplingClient:
         for name, value in (headers or {}).items():
             req.add_header(name, value)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._api.open(req, timeout=self.timeout) as resp:
                 raw = resp.read()
                 return json.loads(raw.decode("utf-8")) if raw else None
         except urllib.error.HTTPError as http_err:
@@ -128,6 +166,8 @@ class LooplingClient:
         return self._request("POST", "/video/generations", body, {"Idempotency-Key": key})
 
     def get(self, generation_id: str) -> dict:
+        if not GENERATION_ID.match(generation_id or ""):
+            raise LooplingError("That is not a generation id (it looks like vgen_…).", code="invalid_generation_id")
         return self._request("GET", f"/video/generations/{generation_id}")
 
     def wait(
@@ -167,9 +207,12 @@ class LooplingClient:
 
     def download(self, url: str) -> bytes:
         """The clip's bytes. `video.url` is a signed link valid for 15 minutes: no key is sent to it."""
+        if not self.download_allowed(url):
+            raise LooplingError("The clip's link is not on loopling's file storage, so it was not downloaded.", code="download_refused")
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        opener = urllib.request.build_opener(_CheckedRedirect(self.download_allowed))
         try:
-            with urllib.request.urlopen(req, timeout=max(self.timeout, 300)) as resp:
+            with opener.open(req, timeout=max(self.timeout, 300)) as resp:
                 return resp.read()
         except urllib.error.URLError as url_err:
             raise LooplingError(f"Could not download the clip: {url_err}", code="download_failed") from None
