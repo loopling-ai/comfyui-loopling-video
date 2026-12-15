@@ -27,12 +27,12 @@ Same models. Less per second.
 | `happywan` | 480p, 720p, 1080p | 2–45 | Prompt always required; edits, does not extend |
 | `magi-2` | 1080p | 4–30 | Always with sound; from text or references only |
 
-The live list, with every limit: `GET https://loopling.ai/v1/models`, or [loopling.ai/seedance/models](https://loopling.ai/seedance/models).
+The live list, with every limit: `GET https://loopling.ai/v1/models`, or [loopling.ai/developers](https://loopling.ai/developers).
 
 ## Install
 
 1. ComfyUI Manager: search **loopling Video** and install. Or clone this repository into `ComfyUI/custom_nodes/`.
-2. Make a key at [loopling.ai/seedance/keys](https://loopling.ai/seedance/keys).
+2. Make a key at [loopling.ai/developers/keys](https://loopling.ai/developers/keys).
 3. Give ComfyUI the key, either way:
    - set `LOOPLING_API_KEY=lpl_…` in the environment that starts ComfyUI, or
    - put the key alone in a file named `api_key.txt` in this folder (it is git-ignored).
@@ -48,7 +48,7 @@ The API takes images, videos and audio as public `http(s)` links: `first_frame_u
 
 ## Price
 
-You pay per second of video, from a prepaid balance: pay as you go is 16% below the official per-second price, 19% from $1,000 and 22% from $5,000 of top-ups in the 30 days before a request. A failed or refused generation costs nothing. Every rate: [loopling.ai/seedance/pricing](https://loopling.ai/seedance/pricing).
+You pay per second of video, from a prepaid balance. Through January 5, 2027, pay as you go is 23% below the official per-second price, 26% from $1,000 and 29% from $5,000 of top-ups in the 30 days before a request; after that, 16%, 19% and 22%. A failed or refused generation costs nothing. Every rate: [loopling.ai/developers/pricing](https://loopling.ai/developers/pricing).
 
 ## When something goes wrong
 
@@ -70,6 +70,6 @@ python3 -m unittest discover -s tests   # request bodies and error sentences, no
 
 `LOOPLING_API_BASE` points the nodes at another base URL.
 
-API reference: [loopling.ai/seedance/docs](https://loopling.ai/seedance/docs/create-video-generation).
+API reference: [loopling.ai/developers/docs](https://loopling.ai/developers/docs/create-video-generation).
 
 MIT licensed.
