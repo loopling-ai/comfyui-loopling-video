@@ -170,8 +170,8 @@
     },
     "frames": true,
     "sound_always": false,
-    "max_prompt_chars": 4000,
-    "max_prompt_chars_with_task": 3600,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
     "adaptive_needs_first_frame": [
      "1080p",
      "4k"
@@ -295,12 +295,286 @@
     },
     "frames": true,
     "sound_always": false,
-    "max_prompt_chars": 4000,
-    "max_prompt_chars_with_task": 3600,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
     "adaptive_needs_first_frame": [
      "480p",
      "720p"
     ]
+   }
+  },
+  {
+   "id": "seedance-2.6",
+   "object": "model",
+   "type": "video",
+   "label": "Seedance 2.6",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate",
+    "extend",
+    "edit"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "720p": true,
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "720p": 19.45,
+     "1080p": 47.9
+    },
+    "usd_payg_per_second": {
+     "720p": 0.1945,
+     "1080p": 0.479
+    },
+    "ink_per_5_second_clip": {
+     "720p": 98,
+     "1080p": 240
+    },
+    "ink_per_second_with_video": {
+     "720p": 11.64,
+     "1080p": 28.81
+    },
+    "usd_payg_per_second_with_video": {
+     "720p": 0.1164,
+     "1080p": 0.2881
+    },
+    "ink_per_5_second_clip_with_video": {
+     "720p": 117,
+     "1080p": 289
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "720p": 0.1945,
+       "1080p": 0.479
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.1164,
+       "1080p": 0.2881
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "720p": 0.187,
+       "1080p": 0.4603
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.1118,
+       "1080p": 0.2769
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "720p": 0.1794,
+       "1080p": 0.4416
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.1073,
+       "1080p": 0.2656
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "720p",
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 50,
+     "images": 30,
+     "videos": 10,
+     "audio": 10
+    },
+    "reference_video_seconds": {
+     "max_total": 30
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
+    "adaptive_needs_first_frame": [
+     "720p",
+     "1080p"
+    ],
+    "reference_seconds": {
+     "video": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "seedance-2.6-flash",
+   "object": "model",
+   "type": "video",
+   "label": "Seedance 2.6 Flash",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate",
+    "extend",
+    "edit"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "720p": true,
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "720p": 7.81,
+     "1080p": 15.71
+    },
+    "usd_payg_per_second": {
+     "720p": 0.0781,
+     "1080p": 0.1571
+    },
+    "ink_per_5_second_clip": {
+     "720p": 40,
+     "1080p": 79
+    },
+    "ink_per_second_with_video": {
+     "720p": 4.65,
+     "1080p": 9.35
+    },
+    "usd_payg_per_second_with_video": {
+     "720p": 0.0465,
+     "1080p": 0.0935
+    },
+    "ink_per_5_second_clip_with_video": {
+     "720p": 47,
+     "1080p": 94
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "720p": 0.0781,
+       "1080p": 0.1571
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0465,
+       "1080p": 0.0935
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "720p": 0.0751,
+       "1080p": 0.151
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0447,
+       "1080p": 0.0899
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "720p": 0.072,
+       "1080p": 0.1449
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0429,
+       "1080p": 0.0862
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "720p",
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 20,
+     "images": 10,
+     "videos": 5,
+     "audio": 5
+    },
+    "reference_video_seconds": {
+     "max_total": 30
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
+    "adaptive_needs_first_frame": [
+     "720p",
+     "1080p"
+    ],
+    "reference_seconds": {
+     "video": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     }
+    }
    }
   },
   {
@@ -319,7 +593,8 @@
     "resolutions": {
      "480p": true,
      "720p": true,
-     "1080p": true
+     "1080p": true,
+     "4k": true
     }
    },
    "pricing": {
@@ -327,32 +602,38 @@
     "ink_per_second": {
      "480p": 5.41,
      "720p": 11.64,
-     "1080p": 28.81
+     "1080p": 28.81,
+     "4k": 59.87
     },
     "usd_payg_per_second": {
      "480p": 0.0541,
      "720p": 0.1164,
-     "1080p": 0.2881
+     "1080p": 0.2881,
+     "4k": 0.5987
     },
     "ink_per_5_second_clip": {
      "480p": 28,
      "720p": 59,
-     "1080p": 145
+     "1080p": 145,
+     "4k": 300
     },
     "ink_per_second_with_video": {
      "480p": 3.32,
      "720p": 7.15,
-     "1080p": 17.58
+     "1080p": 17.58,
+     "4k": 35.92
     },
     "usd_payg_per_second_with_video": {
      "480p": 0.0332,
      "720p": 0.0715,
-     "1080p": 0.1758
+     "1080p": 0.1758,
+     "4k": 0.3592
     },
     "ink_per_5_second_clip_with_video": {
      "480p": 34,
      "720p": 72,
-     "1080p": 176
+     "1080p": 176,
+     "4k": 360
     },
     "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
     "volume_tiers": [
@@ -363,12 +644,14 @@
       "usd_payg_per_second": {
        "480p": 0.0541,
        "720p": 0.1164,
-       "1080p": 0.2881
+       "1080p": 0.2881,
+       "4k": 0.5987
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0332,
        "720p": 0.0715,
-       "1080p": 0.1758
+       "1080p": 0.1758,
+       "4k": 0.3592
       }
      },
      {
@@ -378,12 +661,14 @@
       "usd_payg_per_second": {
        "480p": 0.052,
        "720p": 0.1118,
-       "1080p": 0.2769
+       "1080p": 0.2769,
+       "4k": 0.5754
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0332,
        "720p": 0.0687,
-       "1080p": 0.169
+       "1080p": 0.169,
+       "4k": 0.3452
       },
       "standard_rate_kept": [
        "480p_with_video"
@@ -396,12 +681,14 @@
       "usd_payg_per_second": {
        "480p": 0.0499,
        "720p": 0.1073,
-       "1080p": 0.2656
+       "1080p": 0.2656,
+       "4k": 0.552
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0332,
        "720p": 0.0659,
-       "1080p": 0.1621
+       "1080p": 0.1621,
+       "4k": 0.3312
       },
       "standard_rate_kept": [
        "480p_with_video"
@@ -414,7 +701,8 @@
     "resolutions": [
      "480p",
      "720p",
-     "1080p"
+     "1080p",
+     "4k"
     ],
     "aspect_ratios": [
      "21:9",
@@ -440,8 +728,11 @@
     },
     "frames": true,
     "sound_always": false,
-    "max_prompt_chars": 4000,
-    "max_prompt_chars_with_task": 3600
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
+    "adaptive_needs_first_frame": [
+     "4k"
+    ]
    }
   },
   {
@@ -561,8 +852,8 @@
     },
     "frames": true,
     "sound_always": false,
-    "max_prompt_chars": 4000,
-    "max_prompt_chars_with_task": 3600
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600
    }
   },
   {
@@ -682,8 +973,8 @@
     },
     "frames": true,
     "sound_always": false,
-    "max_prompt_chars": 4000,
-    "max_prompt_chars_with_task": 3600
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600
    }
   },
   {
@@ -1134,7 +1425,7 @@
     },
     "frames": true,
     "sound_always": true,
-    "max_prompt_chars": 4000
+    "max_prompt_chars": 10000
    }
   }
  ]

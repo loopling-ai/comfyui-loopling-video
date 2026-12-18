@@ -220,7 +220,25 @@ class CheckTests(unittest.TestCase):
         self.refused("muse-video-2", "4 to 30 seconds, not 3", duration=3)
 
     def test_muse_prompt_is_capped(self):
-        self.refused("muse-video-2", "up to 4,000 characters", "4,001", prompt="a" * 4001)
+        cap = CATALOG.get("muse-video-2")["constraints"]["max_prompt_chars"]  # the catalog's own, so a raised limit is followed
+        self.refused("muse-video-2", f"up to {cap:,} characters", f"{cap + 1:,}", prompt="a" * (cap + 1))
+
+    # Seedance 2.6 and 2.6 Flash: 720p and 1080p, no draft, adaptive only with a first frame.
+    def test_seedance_26_renders_720p_and_1080p(self):
+        for name in ("seedance-2.6", "seedance-2.6-flash"):
+            self.refused(name, "renders 720p or 1080p, not 480p", resolution="480p")
+            self.refused(name, "renders 720p or 1080p, not 4k", resolution="4k")
+            self.taken(name, resolution="1080p", duration=30)
+
+    def test_seedance_26_has_no_draft(self):
+        self.refused("seedance-2.6", "has no draft mode", draft=True)
+
+    def test_seedance_26_adaptive_needs_a_first_frame(self):
+        self.refused("seedance-2.6", "adaptive only with a first_frame_url", aspect_ratio="adaptive", resolution="720p")
+
+    def test_seedance_26_flash_takes_fewer_references(self):
+        self.refused("seedance-2.6-flash", "up to 10 image references, not 11", reference_image_urls=["https://x/i.png"] * 11)
+        self.taken("seedance-2.6", reference_image_urls=["https://x/i.png"] * 11)
 
     # MAGI-2, HappyWan and Seedance.
     def test_magi_takes_no_frames(self):

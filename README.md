@@ -1,11 +1,11 @@
 # loopling Video for ComfyUI
 
-Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
+Seedance 2.6, 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
 Three nodes: text, frames or references to video; edit or extend a clip; promote a draft. Paid by the second.
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
 
-Pay as you go: Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
+Pay as you go: Seedance 2.6 costs <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p and $0.4790 at 1080p<!-- prices:end -->; Seedance 2.5, <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
 
 ![The loopling Video node rendering a Seedance 2.5 clip into Save Video](docs/text-to-video.png)
 
@@ -18,7 +18,9 @@ Read from the API when ComfyUI loads the nodes, so the dropdown lists a new mode
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Seedance 2.5 | `seedance-2.5` | 480p, 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | 480p, 720p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
-| Seedance 2.0 | `seedance-2.0` | 480p, 720p, 1080p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| Seedance 2.6 | `seedance-2.6` | 720p, 1080p | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | 720p, 1080p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 | `seedance-2.0` | 480p, 720p, 1080p, 4K | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
 | MAGI-2 | `magi-2` | 1080p | 4–30 s | – | 10 images, 5 videos, 5 audio | new clip | always |
@@ -38,7 +40,9 @@ A request a model does not take stops in the node, before anything is sent, with
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | 4–15 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | 4–30 s |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | – | $0.0781 | $0.1571 | – | 4–30 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
@@ -96,6 +100,7 @@ One for each family, in `example_workflows/`. Drag a file onto the canvas, or op
 | [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. | 4 s at 720p | <!-- prices:start cost model=muse-video-2 resolution=720p seconds=4 -->$0.25<!-- prices:end --> |
 | [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. | a 4 s clip, edited at 480p | <!-- prices:start cost model=happywan resolution=480p seconds=8 -->$0.31<!-- prices:end --> |
 | [MAGI-2: 1080p with sound](example_workflows/loopling-magi-2-text-to-video.json) | Picture and sound made together, from text. | 5 s at 1080p | <!-- prices:start cost model=magi-2 resolution=1080p seconds=5 -->$0.31<!-- prices:end --> |
+| [Seedance 2.6: text to video](example_workflows/loopling-seedance-2.6-text-to-video.json) | Seedance 2.6 from a prompt, at its shortest and smallest. | 4 s at 720p | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=4 -->$0.78<!-- prices:end --> |
 | [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. | 5 s at 480p | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end --> |
 | [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | A clip that opens on an image. | 5 s at 480p | <!-- prices:start cost model=seedance-2.0 resolution=480p seconds=5 -->$0.28<!-- prices:end --> |
 | [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. | 5 s at 480p, then 5 s more | <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.22<!-- prices:end --> + <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=9 rate=with_video -->$0.23<!-- prices:end --> |
@@ -140,6 +145,8 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 | --- | --- | ---: | --- | --- |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.6 | `seedance-2.6` | $0.1945 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0781 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
