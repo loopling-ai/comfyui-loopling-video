@@ -114,7 +114,7 @@ class LooplingVideo(IO.ComfyNode):
                 IO.String.Input("first_frame_url", default="", optional=True, tooltip="A public image URL the clip starts on."),
                 IO.String.Input("last_frame_url", default="", optional=True, tooltip="A public image URL it ends on (needs a first frame)."),
                 IO.String.Input("reference_image_urls", multiline=True, default="", optional=True, tooltip="Public image URLs, one per line. Not with frames."),
-                IO.String.Input("reference_video_urls", multiline=True, default="", optional=True, advanced=True, tooltip="Public video URLs, one per line. Their seconds bill too."),
+                IO.String.Input("reference_video_urls", multiline=True, default="", optional=True, advanced=True, tooltip="Public video URLs, one per line. Their seconds bill with the clip's, except on magi-2."),
                 IO.String.Input("reference_audio_urls", multiline=True, default="", optional=True, advanced=True, tooltip="Public audio URLs, one per line."),
             ],
             outputs=_OUTPUTS,

@@ -13,7 +13,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -49,6 +48,15 @@ def _usable(model: Any) -> bool:
     if not isinstance(c, dict):
         return False
     d = c.get("duration_seconds")
+    refs = c.get("references")
+    if refs is not None and not (isinstance(refs, dict) and all(isinstance(v, int) and v >= 0 for v in refs.values())):
+        return False
+    tasks = model.get("tasks")
+    if tasks is not None and not (isinstance(tasks, list) and all(isinstance(t, str) for t in tasks)):
+        return False
+    needs_frame = c.get("adaptive_needs_first_frame")
+    if needs_frame is not None and not isinstance(needs_frame, list):
+        return False
     return (
         isinstance(c.get("resolutions"), list) and bool(c["resolutions"]) and all(isinstance(r, str) for r in c["resolutions"])
         and isinstance(c.get("aspect_ratios"), list) and bool(c["aspect_ratios"]) and all(isinstance(r, str) for r in c["aspect_ratios"])
@@ -120,11 +128,23 @@ def load_catalog(
         offline = os.environ.get(OFFLINE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
     if not offline:
         try:
-            return Catalog(parse_catalog(fetch(f"{base_url.rstrip('/')}/models", CATALOG_TIMEOUT_SECONDS)), "live")
-        except (OSError, ValueError, urllib.error.URLError):
-            pass  # the network is away, or the answer is not a catalog: the snapshot stands in
+            live = Catalog(parse_catalog(fetch(f"{base_url.rstrip('/')}/models", CATALOG_TIMEOUT_SECONDS)), "live")
+            _exercise(live)
+            return live
+        except Exception:  # noqa: BLE001 - this runs while ComfyUI imports the pack: nothing the network says may stop that
+            pass  # the network is away, or the answer is not a catalog the nodes can draw: the snapshot stands in
     with open(snapshot, encoding="utf-8") as f:
         return Catalog(parse_catalog(json.load(f)), "snapshot")
+
+
+def _exercise(catalog: Catalog) -> None:
+    """Everything the nodes ask of a catalog when ComfyUI draws them, so one that cannot answer is found here."""
+    catalog.tooltip()
+    catalog.ids(("edit", "extend"))
+    catalog.draft_ids()
+    catalog.resolutions()
+    catalog.aspect_ratios()
+    catalog.duration_range()
 
 
 # ------------------------------------------------------------------ words

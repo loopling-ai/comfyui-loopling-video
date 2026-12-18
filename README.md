@@ -5,6 +5,8 @@ Three nodes: text, frames or references to video; edit or extend a clip; promote
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
 
+Pay as you go: Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
+
 ![The loopling Video node rendering a Seedance 2.5 clip into Save Video](docs/text-to-video.png)
 
 ## Models

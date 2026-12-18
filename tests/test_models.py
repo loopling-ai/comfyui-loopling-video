@@ -101,6 +101,26 @@ class CatalogTests(unittest.TestCase):
             catalog = models.load_catalog("https://loopling.ai/v1", fetch=lambda url, timeout, junk=junk: junk, offline=False)
             self.assertEqual(catalog.source, "snapshot")
 
+    def test_nothing_the_network_does_stops_the_pack_loading(self):
+        import http.client
+
+        def cut_short(url, timeout):
+            raise http.client.IncompleteRead(b"{")
+
+        self.assertEqual(models.load_catalog("https://loopling.ai/v1", fetch=cut_short, offline=False).source, "snapshot")
+
+    def test_a_catalog_with_a_field_of_the_wrong_shape_falls_back(self):
+        for field, value in (("references", ["a"]), ("references", {"images": "many"}), ("adaptive_needs_first_frame", "1080p")):
+            bent = json.loads(json.dumps(SNAPSHOT))
+            for card in bent["data"]:
+                card["constraints"][field] = value
+            catalog = models.load_catalog("https://loopling.ai/v1", fetch=lambda url, timeout, bent=bent: bent, offline=False)
+            self.assertEqual(catalog.source, "snapshot", field)
+        bent = json.loads(json.dumps(SNAPSHOT))
+        for card in bent["data"]:
+            card["tasks"] = 7
+        self.assertEqual(models.load_catalog("https://loopling.ai/v1", fetch=lambda url, timeout: bent, offline=False).source, "snapshot")
+
     def test_offline_never_calls_the_network(self):
         def boom(url, timeout):
             raise AssertionError("the network was called")
