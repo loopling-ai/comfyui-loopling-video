@@ -63,12 +63,20 @@ Billed per delivered second from a prepaid balance, rounded up to the cent once 
 
 ## Install
 
-1. In ComfyUI Manager, search **loopling** and install **loopling Video**. Or clone it yourself:
+1. Install the pack, any of three ways. It is in the [Comfy Registry](https://registry.comfy.org/nodes/loopling-video) as `loopling-video`.
+   - In ComfyUI Manager, search **loopling** and install **loopling Video**.
+   - With the Comfy CLI:
 
-   ```bash
-   cd ComfyUI/custom_nodes
-   git clone https://github.com/loopling-ai/comfyui-loopling-video
-   ```
+     ```bash
+     comfy node install loopling-video
+     ```
+
+   - By hand:
+
+     ```bash
+     cd ComfyUI/custom_nodes
+     git clone https://github.com/loopling-ai/comfyui-loopling-video
+     ```
 
 2. Make a key at [loopling.ai/developers/keys](https://loopling.ai/developers/keys). A key needs an account with one completed top-up.
 3. Give ComfyUI the key, either way:
