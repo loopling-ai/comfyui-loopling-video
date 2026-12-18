@@ -1,0 +1,5 @@
+# Kept in git, left out of the archive the Comfy Registry serves: pictures, tests and repository tooling.
+docs/
+tests/
+scripts/
+.github/

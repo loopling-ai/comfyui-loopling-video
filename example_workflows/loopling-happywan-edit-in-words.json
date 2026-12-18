@@ -1,0 +1,249 @@
+{
+  "id": "30c30ff7-0a43-4852-aba1-4457a861a350",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "LooplingEditOrExtend",
+      "pos": [
+        380,
+        80
+      ],
+      "size": [
+        460,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LooplingEditOrExtend"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "task",
+          "name": "task",
+          "type": "COMBO",
+          "widget": {
+            "name": "task"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "video_url",
+          "name": "video_url",
+          "type": "STRING",
+          "widget": {
+            "name": "video_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resolution",
+          "name": "resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "INT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "generation_id",
+          "name": "generation_id",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "video_url",
+          "name": "video_url",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "happywan",
+        "edit",
+        "https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4",
+        "Make it snow: flakes settle on the paper boat and the neon signs turn icy blue.",
+        "720p",
+        5
+      ],
+      "widgets_values_named": {
+        "model": "happywan",
+        "task": "edit",
+        "video_url": "https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4",
+        "prompt": "Make it snow: flakes settle on the paper boat and the neon signs turn icy blue.",
+        "resolution": "720p",
+        "duration": 5
+      }
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        380,
+        340
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 2
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "loopling/happywan-edit",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "loopling/happywan-edit",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "pos": [
+        20,
+        80
+      ],
+      "size": [
+        320,
+        220
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "HappyWan: edit a clip in words\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 10-second paper boat from loopling.ai. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and the source's seconds bill with the result. HappyWan edits; to continue a clip, pick a Seedance model and task extend."
+      ],
+      "widgets_values_named": {
+        "text": "HappyWan: edit a clip in words\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 10-second paper boat from loopling.ai. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and the source's seconds bill with the result. HappyWan edits; to continue a clip, pick a Seedance model and task extend."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.896969696969697,
+      "offset": [
+        46.89189189189187,
+        209.5608108108108
+      ]
+    }
+  },
+  "version": 0.4
+}

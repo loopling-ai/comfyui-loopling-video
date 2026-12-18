@@ -1,6 +1,6 @@
 """A small client for the loopling video API (https://loopling.ai/v1), standard library only.
 
-Submit, poll, download: the three calls of https://loopling.ai/seedance/docs/create-video-generation.
+Submit, poll, download: the three calls of https://loopling.ai/developers/docs/create-video-generation.
 Every error a person can act on is turned into one plain sentence (`LooplingError`), never a stack trace.
 """
 
@@ -21,8 +21,8 @@ DEFAULT_BASE_URL = "https://loopling.ai/v1"
 KEY_ENV = "LOOPLING_API_KEY"
 BASE_ENV = "LOOPLING_API_BASE"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
-KEYS_PAGE = "https://loopling.ai/seedance/keys"
-USER_AGENT = "loopling-comfyui/0.1.0"
+KEYS_PAGE = "https://loopling.ai/developers/keys"
+USER_AGENT = "loopling-comfyui/0.2.0"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
@@ -32,18 +32,7 @@ FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 SIGNED_LINK_HOST_SUFFIX = ".r2.cloudflarestorage.com"
 GENERATION_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 
-# The models /v1 sells today (GET /v1/models lists them, with their limits).
-MODELS = (
-    "seedance-2.5",
-    "seedance-2.5-flash",
-    "seedance-2.0",
-    "seedance-2.0-fast",
-    "seedance-2.0-mini",
-    "happywan",
-    "magi-2",
-)
-RESOLUTIONS = ("720p", "480p", "1080p", "4k")
-ASPECT_RATIOS = ("16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive")
+# The models and their limits are not typed here: loopling_models.py reads them from GET /v1/models.
 
 
 class LooplingError(RuntimeError):
@@ -249,8 +238,8 @@ def build_generation_body(
         body["resolution"] = resolution
     if aspect_ratio:
         body["aspect_ratio"] = aspect_ratio
-    if model != "magi-2":  # every MAGI-2 clip has sound; generate_audio is refused there
-        body["generate_audio"] = bool(generate_audio)
+    # Sent as set. Where a model has sound in every clip, loopling_models.prepare_request takes it out again.
+    body["generate_audio"] = bool(generate_audio)
     if seed is not None and int(seed) >= 0:
         body["seed"] = int(seed)
     if first_frame_url.strip():

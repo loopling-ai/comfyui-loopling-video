@@ -1,0 +1,331 @@
+{
+  "id": "4b64799d-5c25-40f0-9855-c1edc8b04c12",
+  "revision": 0,
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LooplingVideo",
+      "pos": [
+        380,
+        80
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LooplingVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resolution",
+          "name": "resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "INT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "generate_audio",
+          "name": "generate_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "generate_audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "draft",
+          "name": "draft",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "draft"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "first_frame_url",
+          "name": "first_frame_url",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "first_frame_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "last_frame_url",
+          "name": "last_frame_url",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "last_frame_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_image_urls",
+          "name": "reference_image_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_image_urls"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_video_urls",
+          "name": "reference_video_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_video_urls"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_audio_urls",
+          "name": "reference_audio_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_audio_urls"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "generation_id",
+          "name": "generation_id",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "video_url",
+          "name": "video_url",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "muse-video-2",
+        "The hot-air balloon from @Image1 drifts along the sea cliff from @Image2 at golden hour; its burner flares and gulls call below.",
+        "720p",
+        "16:9",
+        8,
+        true,
+        -1,
+        false,
+        "",
+        "",
+        "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp\nhttps://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/sea-cliff.webp",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "model": "muse-video-2",
+        "prompt": "The hot-air balloon from @Image1 drifts along the sea cliff from @Image2 at golden hour; its burner flares and gulls call below.",
+        "resolution": "720p",
+        "aspect_ratio": "16:9",
+        "duration": 8,
+        "generate_audio": true,
+        "seed": -1,
+        "draft": false,
+        "first_frame_url": "",
+        "last_frame_url": "",
+        "reference_image_urls": "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp\nhttps://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/sea-cliff.webp",
+        "reference_video_urls": "",
+        "reference_audio_urls": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "SaveVideo",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        520,
+        420
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "loopling/muse-references",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "loopling/muse-references",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        20,
+        80
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Muse Video 2: from reference images\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
+      ],
+      "widgets_values_named": {
+        "text": "Muse Video 2: from reference images\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0571428571428572,
+      "offset": [
+        36.75675675675677,
+        129.32432432432432
+      ]
+    }
+  },
+  "version": 0.4
+}

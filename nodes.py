@@ -1,9 +1,13 @@
-"""ComfyUI nodes for the loopling video API: Seedance 2.5 / 2.0 (and their Flash, Fast and Mini), HappyWan and MAGI-2.
+"""ComfyUI nodes for the loopling video API: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2.
 
 Three nodes, one key:
   - loopling Video: text, first/last frame or references -> VIDEO
   - loopling Edit or Extend Video: a source clip's URL + what to change, or what happens next -> VIDEO
   - loopling Promote Draft: a Seedance 2.5 480p draft's id -> the same take at 1080p or 4k
+
+The model list and every model's limits come from GET https://loopling.ai/v1/models when ComfyUI loads the nodes
+(loopling_models.py), with a bundled snapshot when the network is away: a model the API adds needs no new release.
+A request a model would refuse stops here, before anything is sent, with a sentence that says what to change.
 
 Inputs are public http(s) URLs, as the API takes them. The key is read from LOOPLING_API_KEY (or api_key.txt in this
 folder), so it never lands in a saved or shared workflow file.
@@ -19,9 +23,6 @@ from typing_extensions import override
 from comfy_api.latest import IO, ComfyExtension, InputImpl
 
 from .loopling_client import (
-    ASPECT_RATIOS,
-    MODELS,
-    RESOLUTIONS,
     LooplingClient,
     LooplingError,
     build_generation_body,
@@ -30,13 +31,24 @@ from .loopling_client import (
     resolve_api_key,
     resolve_base_url,
 )
+from .loopling_models import PreflightError, check_task, load_catalog, prepare_request
 
 CATEGORY = "loopling/video"
-MODEL_TOOLTIP = (
-    "seedance-2.5: 480p-4k, 4-30 s. seedance-2.5-flash: 480p/720p, 4-30 s. seedance-2.0: 480p-1080p, 4-15 s. "
-    "seedance-2.0-fast / -mini: 480p/720p, 4-15 s. happywan: 480p-1080p, 2-45 s, prompt required. "
-    "magi-2: 1080p only, 4-30 s, always with sound, text or references only. Limits: https://loopling.ai/seedance/models"
-)
+
+# Read once, when ComfyUI loads this pack: the live catalog, or the bundled snapshot when it does not answer.
+CATALOG = load_catalog(resolve_base_url())
+
+
+def _first(options: list[str], wanted: str) -> str:
+    return wanted if wanted in options else options[0]
+
+
+def _checked(build):
+    """Run a check and turn its sentence into the node's own error (ComfyUI shows it on the node)."""
+    try:
+        return build()
+    except PreflightError as err:
+        raise LooplingError(str(err), code=err.code) from None
 
 
 def _progress_bar():
@@ -77,23 +89,28 @@ _OUTPUTS = [
 class LooplingVideo(IO.ComfyNode):
     @classmethod
     def define_schema(cls):
+        models = CATALOG.ids()
+        resolutions = CATALOG.resolutions()
+        ratios = CATALOG.aspect_ratios()
+        shortest, longest = CATALOG.duration_range()
+        drafts = CATALOG.draft_ids()
         return IO.Schema(
             node_id="LooplingVideo",
             display_name="loopling Video",
             category=CATEGORY,
             description="Text, a first/last frame or reference images, videos and audio to a video clip, through the loopling API.",
             inputs=[
-                IO.Combo.Input("model", options=list(MODELS), default="seedance-2.5", tooltip=MODEL_TOOLTIP),
-                IO.String.Input("prompt", multiline=True, default="", tooltip="What happens in the clip. Required for happywan and magi-2."),
-                IO.Combo.Input("resolution", options=list(RESOLUTIONS), default="720p", tooltip="magi-2 takes 1080p only."),
-                IO.Combo.Input("aspect_ratio", options=list(ASPECT_RATIOS), default="16:9", tooltip="magi-2 takes no adaptive."),
-                IO.Int.Input("duration", default=5, min=2, max=45, step=1, tooltip="Whole seconds, within the model's range."),
-                IO.Boolean.Input("generate_audio", default=True, tooltip="Sound with the clip (magi-2 always has sound)."),
+                IO.Combo.Input("model", options=models, default=_first(models, "seedance-2.5"), tooltip=CATALOG.tooltip()),
+                IO.String.Input("prompt", multiline=True, default="", tooltip="What happens in the clip. Name reference images in it where the model asks for that (muse-video-2: @Image1, @Image2, …)."),
+                IO.Combo.Input("resolution", options=resolutions, default=_first(resolutions, "720p"), tooltip="Each model renders some of these: the model's tooltip says which."),
+                IO.Combo.Input("aspect_ratio", options=ratios, default=_first(ratios, "16:9"), tooltip="adaptive follows the first frame or the references, on the models that have it."),
+                IO.Int.Input("duration", default=min(max(5, shortest), longest), min=shortest, max=longest, step=1, tooltip="Whole seconds, within the model's range."),
+                IO.Boolean.Input("generate_audio", default=True, tooltip="Sound with the clip. Leave it on for the models that have sound in every clip."),
                 IO.Int.Input(
                     "seed", default=-1, min=-1, max=2147483647, step=1, control_after_generate=False,
-                    tooltip="-1 sends no seed. Some models and tiers take none: leave it at -1 there.",
+                    tooltip="-1 sends no seed. The same request with the same seed returns the same video.",
                 ),
-                IO.Boolean.Input("draft", default=False, advanced=True, tooltip="seedance-2.5 only: a cheap 480p draft you can promote to 1080p or 4k later."),
+                IO.Boolean.Input("draft", default=False, advanced=True, tooltip=f"{', '.join(drafts) or 'seedance-2.5'} only: a cheap 480p draft you can promote to 1080p or 4k later."),
                 IO.String.Input("first_frame_url", default="", optional=True, tooltip="A public image URL the clip starts on."),
                 IO.String.Input("last_frame_url", default="", optional=True, tooltip="A public image URL it ends on (needs a first frame)."),
                 IO.String.Input("reference_image_urls", multiline=True, default="", optional=True, tooltip="Public image URLs, one per line. Not with frames."),
@@ -125,24 +142,31 @@ class LooplingVideo(IO.ComfyNode):
             first_frame_url or "", last_frame_url or "", reference_image_urls or "", reference_video_urls or "",
             reference_audio_urls or "", draft,
         )
+        body = _checked(lambda: prepare_request(CATALOG.get(model), body))
         return IO.NodeOutput(*(await _run(body)))
 
 
 class LooplingEditOrExtend(IO.ComfyNode):
     @classmethod
     def define_schema(cls):
+        # Only the models whose `tasks` in the catalog include edit or extend.
+        models = CATALOG.ids(("edit", "extend")) or CATALOG.ids()
+        resolutions = CATALOG.resolutions(models)
+        shortest, longest = CATALOG.duration_range(models)
+        edit_only = [m for m in CATALOG.ids("edit") if m not in CATALOG.ids("extend")]
+        note = f"{', '.join(edit_only)}: edit only." if edit_only else "Every model here edits and extends."
         return IO.Schema(
             node_id="LooplingEditOrExtend",
             display_name="loopling Edit or Extend Video",
             category=CATEGORY,
             description="Change what is in a clip (edit), or continue it (extend). The source's seconds bill too.",
             inputs=[
-                IO.Combo.Input("model", options=[m for m in MODELS if m != "magi-2"], default="seedance-2.5", tooltip="happywan edits but does not extend."),
+                IO.Combo.Input("model", options=models, default=_first(models, "seedance-2.5"), tooltip=note),
                 IO.Combo.Input("task", options=["edit", "extend"], default="extend"),
                 IO.String.Input("video_url", default="", tooltip="The source clip: a public http(s) URL (a video_url output works)."),
                 IO.String.Input("prompt", multiline=True, default="", tooltip="Edit: what to change. Extend: what happens next."),
-                IO.Combo.Input("resolution", options=["720p", "480p", "1080p"], default="720p"),
-                IO.Int.Input("duration", default=5, min=2, max=30, step=1, tooltip="Extend only: the new seconds. An edit keeps the source's length."),
+                IO.Combo.Input("resolution", options=resolutions, default=_first(resolutions, "720p")),
+                IO.Int.Input("duration", default=min(max(5, shortest), longest), min=shortest, max=longest, step=1, tooltip="Extend only: the new seconds. An edit keeps the source's length."),
             ],
             outputs=_OUTPUTS,
         )
@@ -151,6 +175,7 @@ class LooplingEditOrExtend(IO.ComfyNode):
     async def execute(cls, model: str, task: str, video_url: str, prompt: str, resolution: str, duration: int) -> IO.NodeOutput:
         if not video_url.strip():
             raise LooplingError("Connect a video_url (a public link to the source clip).")
+        _checked(lambda: check_task(CATALOG.get(model), task, resolution, duration, prompt, CATALOG))
         return IO.NodeOutput(*(await _run(build_task_body(model, task, video_url, prompt, resolution, duration))))
 
 

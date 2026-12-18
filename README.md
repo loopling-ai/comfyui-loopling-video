@@ -1,54 +1,104 @@
 # loopling Video for ComfyUI
 
-Seedance 2.5, Seedance 2.0 (with Flash, Fast and Mini), HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
-Same models. Less per second.
+Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
+Three nodes: text, frames or references to video; edit or extend a clip; promote a draft. Paid by the second.
 
-![The loopling Video node rendering a Seedance 2.5 clip into Save Video](https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/text-to-video.png)
+[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
+
+![The loopling Video node rendering a Seedance 2.5 clip into Save Video](docs/text-to-video.png)
+
+## Models
+
+Read from the API when ComfyUI loads the nodes, so the dropdown lists a new model the day the API has it, with no update of this pack. Offline, a bundled snapshot stands in.
+
+<!-- prices:start limits models=all -->
+| Model | `model` | Resolutions | Length | Frames | References | Does | Sound |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Seedance 2.5 | `seedance-2.5` | 480p, 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | 480p, 720p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 | `seedance-2.0` | 480p, 720p, 1080p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| MAGI-2 | `magi-2` | 1080p | 4–30 s | – | 10 images, 5 videos, 5 audio | new clip | always |
+| HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 s | yes | 50 images, 10 videos, 10 audio | new clip, edit | on or off |
+| Kling 4.5 | `kling-4.5` | 480p, 1080p | 3–45 s | yes | – | new clip | always |
+| Muse Video 2 | `muse-video-2` | 720p | 4–30 s | yes | 20 images | new clip | always |
+<!-- prices:end -->
+
+A request a model does not take stops in the node, before anything is sent, with a sentence that says what to change:
+
+> kling-4.5 renders 480p or 1080p, not 720p: set resolution to 480p or 1080p.
+
+## Price per second
+
+<!-- prices:start table models=all -->
+| Model | `model` | 480p | 720p | 1080p | 4K | Length |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
+| MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
+| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | 2–45 s |
+| Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | 3–45 s |
+| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | 4–30 s |
+
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
+<!-- prices:end -->
+
+Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, and for volume, see [every price](https://loopling.ai/developers/pricing).
 
 ## Nodes
 
 | Node | What it does | Outputs |
 | --- | --- | --- |
 | **loopling Video** | Text, a first and last frame, or reference images, videos and audio to a clip. A `draft` switch makes a 480p Seedance 2.5 draft. | `video`, `generation_id`, `video_url` |
-| **loopling Edit or Extend Video** | Change what is in a clip (edit), or continue it (extend). | `video`, `generation_id`, `video_url` |
+| **loopling Edit or Extend Video** | Change what is in a clip (edit), or continue it (extend). Lists only the models that do one of them. | `video`, `generation_id`, `video_url` |
 | **loopling Promote Draft** | Renders a draft again at 1080p or 4k, with the draft's own prompt and seconds, within 14 days. | `video`, `generation_id`, `video_url` |
 
 `video` plugs into the core **Save Video** node. `video_url` is a signed link to the MP4, valid for 15 minutes, so it can feed the edit and extend node.
 
-## Models
-
-| Model | Resolutions | Seconds | Notes |
-| --- | --- | --- | --- |
-| `seedance-2.5` | 480p, 720p, 1080p, 4k | 4–30 | Drafts at 480p, promotable to 1080p or 4k |
-| `seedance-2.5-flash` | 480p, 720p | 4–30 | |
-| `seedance-2.0` | 480p, 720p, 1080p | 4–15 | |
-| `seedance-2.0-fast` | 480p, 720p | 4–15 | |
-| `seedance-2.0-mini` | 480p, 720p | 4–15 | |
-| `happywan` | 480p, 720p, 1080p | 2–45 | Prompt always required; edits, does not extend |
-| `magi-2` | 1080p | 4–30 | Always with sound; from text or references only |
-
-The live list, with every limit: `GET https://loopling.ai/v1/models`, or [loopling.ai/developers](https://loopling.ai/developers).
-
 ## Install
 
-1. ComfyUI Manager: search **loopling Video** and install. Or clone this repository into `ComfyUI/custom_nodes/`.
-2. Make a key at [loopling.ai/developers/keys](https://loopling.ai/developers/keys).
+1. In ComfyUI Manager, search **loopling** and install **loopling Video**. Or clone it yourself:
+
+   ```bash
+   cd ComfyUI/custom_nodes
+   git clone https://github.com/loopling-ai/comfyui-loopling-video
+   ```
+
+2. Make a key at [loopling.ai/developers/keys](https://loopling.ai/developers/keys). A key needs an account with one completed top-up.
 3. Give ComfyUI the key, either way:
    - set `LOOPLING_API_KEY=lpl_…` in the environment that starts ComfyUI, or
    - put the key alone in a file named `api_key.txt` in this folder (it is git-ignored).
 
    The key never goes into a node's fields, so it never lands in a workflow you save or share.
-4. Restart ComfyUI. The nodes are under **loopling → video**. Open an example from `example_workflows/`.
+4. Restart ComfyUI. The nodes are under **loopling → video**.
 
 No extra Python packages: the nodes use the standard library.
+
+## Example workflows
+
+One for each family, in `example_workflows/`. Drag a file onto the canvas, or open it from **Workflows → Browse templates**.
+
+| Workflow | What it shows |
+| --- | --- |
+| [Kling 4.5: one long take](example_workflows/loopling-kling-one-long-take.json) | One unbroken clip of up to 45 seconds, with sound, from the prompt alone. |
+| [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. |
+| [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. |
+| [MAGI-2: 1080p with sound](example_workflows/loopling-magi-2-text-to-video.json) | Picture and sound made together, from text. |
+| [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. |
+| [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | Start on an image of yours. |
+| [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. |
+| [Seedance 2.5: draft, then 1080p](example_workflows/loopling-draft-then-1080p.json) | A cheap 480p draft, promoted when you like the take. |
+
+<a href="example_workflows/loopling-kling-one-long-take.json"><img src="docs/kling-one-long-take.png" width="49%" alt="The Kling 4.5 one-long-take workflow open in ComfyUI"></a> <a href="example_workflows/loopling-muse-from-reference-images.json"><img src="docs/muse-from-reference-images.png" width="49%" alt="The Muse Video 2 reference-images workflow open in ComfyUI"></a>
+<a href="example_workflows/loopling-happywan-edit-in-words.json"><img src="docs/happywan-edit-in-words.png" width="49%" alt="The HappyWan edit workflow open in ComfyUI"></a> <a href="example_workflows/loopling-magi-2-text-to-video.json"><img src="docs/magi-2-text-to-video.png" width="49%" alt="The MAGI-2 text-to-video workflow open in ComfyUI"></a>
 
 ## Inputs are links
 
 The API takes images, videos and audio as public `http(s)` links: `first_frame_url`, `last_frame_url`, and one link per line in `reference_image_urls`, `reference_video_urls` and `reference_audio_urls`. Images may be JPEG, PNG, WebP, BMP, TIFF, GIF or HEIC. Frames and reference lists don't mix in one request.
-
-## Price
-
-You pay per second of video, from a prepaid balance. Through January 5, 2027, pay as you go is 23% below the official per-second price, 26% from $1,000 and 29% from $5,000 of top-ups in the 30 days before a request; after that, 16%, 19% and 22%. A failed or refused generation costs nothing. Every rate: [loopling.ai/developers/pricing](https://loopling.ai/developers/pricing).
 
 ## When something goes wrong
 
@@ -56,20 +106,37 @@ The node stops with one sentence saying what to do:
 
 | What you see | Why |
 | --- | --- |
+| *kling-4.5 takes no references: clear the reference lists…* | The model does not take what the node was given. Nothing was sent. |
 | *loopling refused the API key* | The key is missing, mistyped or revoked. |
 | *Not enough balance for this clip* | The balance (or the key's own spending limit) can't cover it. The sentence says how much it needs. |
 | *The model's content check refused this request* | The model's own check refused the prompt or an input, and names which when it can. Nothing is charged. |
-| *The field "duration" needs fixing* | A value is outside what the model takes; the sentence gives the range. |
+| *The field "duration" needs fixing* | The API refused a value; the sentence gives what it takes. |
 | *The model is busy or unavailable right now* | Nothing is charged; try again in a few minutes. |
 
 ## Developing
 
 ```bash
-python3 -m unittest discover -s tests   # request bodies and error sentences, no network
+python3 -m unittest discover -s tests   # request bodies, per-model checks and error sentences, no network
 ```
 
-`LOOPLING_API_BASE` points the nodes at another base URL.
+`LOOPLING_API_BASE` points the nodes at another base URL. `LOOPLING_OFFLINE=1` skips the catalog read and uses `models.snapshot.json`.
 
-API reference: [loopling.ai/developers/docs](https://loopling.ai/developers/docs/create-video-generation).
+## The same models by REST
 
-MIT licensed.
+<!-- prices:start siblings self=none omit=node -->
+| Model | `model` | From, per second | Length | Code |
+| --- | --- | ---: | --- | --- |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
+| HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
+| Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
+
+The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
+<!-- prices:end -->
+
+MIT licensed. loopling is an independent API provider, not affiliated with the models' makers.

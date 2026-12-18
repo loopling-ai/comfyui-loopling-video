@@ -1,0 +1,45 @@
+name: Models and prices
+
+# Once a day, from the public catalog at https://loopling.ai/v1/models (no key, no secret):
+#   - rewrite the tables between the <!-- prices:start --> and <!-- prices:end --> markers in the README;
+#   - refresh models.snapshot.json, the list the nodes fall back on when the network is away.
+# A commit lands only when the catalog changed, and only after the tests pass on the new snapshot.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-tables
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Refresh the snapshot from the live catalog
+        run: python3 scripts/update_snapshot.py models.snapshot.json
+
+      - name: Rewrite the tables from the same catalog
+        run: python3 scripts/update_prices.py README.md --catalog models.snapshot.json
+
+      - name: The checks still hold on the new snapshot
+        run: python3 -m unittest discover -s tests
+
+      - name: Commit only when the catalog changed
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Models and prices from https://loopling.ai/v1/models"
+          git push

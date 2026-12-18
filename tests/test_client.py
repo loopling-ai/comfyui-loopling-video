@@ -22,9 +22,10 @@ class BodyTests(unittest.TestCase):
         body = client_mod.build_generation_body("seedance-2.5", " a kite ", "720p", "16:9", 5)
         self.assertEqual(body, {"model": "seedance-2.5", "duration": 5, "prompt": "a kite", "resolution": "720p", "aspect_ratio": "16:9", "generate_audio": True})
 
-    def test_magi2_never_sends_generate_audio(self):
-        body = client_mod.build_generation_body("magi-2", "x", "1080p", "16:9", 5, generate_audio=False)
-        self.assertNotIn("generate_audio", body)
+    def test_the_sound_switch_is_sent_as_set(self):
+        # Where a model has sound in every clip, loopling_models.prepare_request refuses `false` and drops `true`.
+        body = client_mod.build_generation_body("happywan", "x", "1080p", "16:9", 5, generate_audio=False)
+        self.assertIs(body["generate_audio"], False)
 
     def test_draft_sends_no_resolution(self):
         body = client_mod.build_generation_body("seedance-2.5", "x", "1080p", "16:9", 5, draft=True)
