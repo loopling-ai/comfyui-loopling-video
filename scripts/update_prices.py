@@ -19,6 +19,8 @@ Kinds:
   siblings  self=id | prefix-* | none [omit=node,film]
                                      Every other model on the same key, with where its code lives.
   limits    models=all | id,id,...   What each model takes: resolutions, seconds, frames, references, tasks, sound.
+  chars     model=id [with=task]     The longest prompt the model takes, in characters (with=task: beside an
+                                     edit or an extend, where the model has those).
 
 A model the catalog adds appears in `table models=all`, `limits models=all` and every `siblings` block on the
 next run, with no edit here: it links its model page until REPO_OF names a repository for it.
@@ -247,6 +249,17 @@ def render_limits(models: list[dict]) -> str:
     ])
 
 
+def render_chars(model: dict, beside: str = "") -> str:
+    """The longest prompt a model takes, as the catalog's `constraints` say it. No price, so no date."""
+    if beside not in ("", "task"):
+        raise CatalogError(f"unknown with {beside!r}")
+    key = "max_prompt_chars_with_task" if beside else "max_prompt_chars"
+    limit = (model.get("constraints") or {}).get(key)
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0:
+        raise CatalogError(f"{model['id']}: no {key}")
+    return f"{limit:,}"
+
+
 def parse_params(spec: str) -> tuple[str, dict]:
     kind, *rest = spec.split()
     return kind, dict(p.split("=", 1) for p in rest)
@@ -276,6 +289,8 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
     if kind == "limits":
         ids = list(catalog) if params.get("models") == "all" else params["models"].split(",")
         return render_limits([one(i) for i in ids])
+    if kind == "chars":
+        return render_chars(one(params["model"]), params.get("with", ""))
     raise CatalogError(f"unknown block kind {kind!r}")
 
 
