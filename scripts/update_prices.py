@@ -14,6 +14,8 @@ Kinds:
   line      model=id [rate=with_video]   One sentence: the model's pay-as-you-go price per second
                                      (with_video: of a clip made with a reference video).
   clip5     model=id                 One sentence: what a 5-second clip costs, by resolution.
+  cost      model=id resolution=R seconds=N [rate=with_video]
+                                     What one clip of N billed seconds costs, rounded up to the cent.
   siblings  self=id | prefix-* | none [omit=node,film]
                                      Every other model on the same key, with where its code lives.
   limits    models=all | id,id,...   What each model takes: resolutions, seconds, frames, references, tasks, sound.
@@ -31,6 +33,7 @@ import argparse
 import datetime as dt
 import fnmatch
 import json
+import math
 import re
 import sys
 import urllib.request
@@ -150,6 +153,17 @@ def render_clip5(model: dict) -> str:
     return joined([f"{usd(clips[r] / 100, 2)} at {res_label(r)}" for r in RES_ORDER if r in clips])
 
 
+def render_cost(model: dict, resolution: str, seconds: str, rate: str = "") -> str:
+    """What one clip costs: the price per second times its billed seconds, rounded up to the cent once."""
+    if rate not in ("", "with_video"):
+        raise CatalogError(f"unknown rate {rate!r}")
+    prices = model["pricing"].get("usd_payg_per_second_with_video" if rate else "usd_payg_per_second") or {}
+    if resolution not in prices:
+        raise CatalogError(f"{model['id']}: no price {rate or 'per second'} at {resolution}")
+    cents = math.ceil(round(prices[resolution] * float(seconds) * 100, 6))
+    return usd(cents / 100, 2)
+
+
 ORG = "https://github.com/loopling-ai"
 MODEL_PAGE = "https://loopling.ai/developers/models"
 # Where a model's examples live. The catalog does not say, so it is kept here; the first pattern that matches wins.
@@ -255,6 +269,8 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
         return render_line(one(params["model"]), params.get("rate", ""))
     if kind == "clip5":
         return render_clip5(one(params["model"]))
+    if kind == "cost":
+        return render_cost(one(params["model"]), params["resolution"], params["seconds"], params.get("rate", ""))
     if kind == "siblings":
         return render_siblings(list(catalog.values()), params["self"], day, params.get("omit", ""))
     if kind == "limits":

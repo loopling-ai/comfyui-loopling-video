@@ -169,14 +169,14 @@
       ],
       "widgets_values": [
         "seedance-2.0",
-        "The product turns slowly on its stand as soft daylight sweeps across it; a gentle push-in, clean studio backdrop.",
-        "720p",
-        "9:16",
-        6,
+        "The balloon's burner flares and it climbs as the mist drifts through the valley below; a slow push in.",
+        "480p",
+        "16:9",
+        5,
         true,
         -1,
         false,
-        "https://example.com/your-product.jpg",
+        "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
         "",
         "",
         "",
@@ -184,14 +184,14 @@
       ],
       "widgets_values_named": {
         "model": "seedance-2.0",
-        "prompt": "The product turns slowly on its stand as soft daylight sweeps across it; a gentle push-in, clean studio backdrop.",
-        "resolution": "720p",
-        "aspect_ratio": "9:16",
-        "duration": 6,
+        "prompt": "The balloon's burner flares and it climbs as the mist drifts through the valley below; a slow push in.",
+        "resolution": "480p",
+        "aspect_ratio": "16:9",
+        "duration": 5,
         "generate_audio": true,
         "seed": -1,
         "draft": false,
-        "first_frame_url": "https://example.com/your-product.jpg",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
         "last_frame_url": "",
         "reference_image_urls": "",
         "reference_video_urls": "",
@@ -288,7 +288,7 @@
       ],
       "size": [
         320,
-        220
+        300
       ],
       "flags": {},
       "order": 1,
@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "loopling Video: start from an image\n\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request."
+        "loopling Video: start from an image\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
       ],
       "widgets_values_named": {
-        "text": "loopling Video: start from an image\n\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request."
+        "text": "loopling Video: start from an image\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
       },
       "color": "#432",
       "bgcolor": "#653"

@@ -84,16 +84,20 @@ No extra Python packages: the nodes use the standard library.
 
 One for each family, in `example_workflows/`. Drag a file onto the canvas, or open it from **Workflows → Browse templates**.
 
-| Workflow | What it shows |
-| --- | --- |
-| [Kling 4.5: one long take](example_workflows/loopling-kling-one-long-take.json) | One unbroken clip of up to 45 seconds, with sound, from the prompt alone. |
-| [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. |
-| [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. |
-| [MAGI-2: 1080p with sound](example_workflows/loopling-magi-2-text-to-video.json) | Picture and sound made together, from text. |
-| [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. |
-| [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | Start on an image of yours. |
-| [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. |
-| [Seedance 2.5: draft, then 1080p](example_workflows/loopling-draft-then-1080p.json) | A cheap 480p draft, promoted when you like the take. |
+| Workflow | What it shows | As it opens | First run |
+| --- | --- | --- | ---: |
+| [Kling 4.5: one long take](example_workflows/loopling-kling-one-long-take.json) | One unbroken clip of up to 45 seconds, with sound, from the prompt alone. | 5 s at 480p | <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.19<!-- prices:end --> |
+| [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. | 4 s at 720p | <!-- prices:start cost model=muse-video-2 resolution=720p seconds=4 -->$0.25<!-- prices:end --> |
+| [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. | a 10 s clip, edited at 480p | <!-- prices:start cost model=happywan resolution=480p seconds=20.02 -->$0.78<!-- prices:end --> |
+| [MAGI-2: 1080p with sound](example_workflows/loopling-magi-2-text-to-video.json) | Picture and sound made together, from text. | 5 s at 1080p | <!-- prices:start cost model=magi-2 resolution=1080p seconds=5 -->$0.31<!-- prices:end --> |
+| [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. | 5 s at 480p | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end --> |
+| [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | A clip that opens on an image. | 5 s at 480p | <!-- prices:start cost model=seedance-2.0 resolution=480p seconds=5 -->$0.28<!-- prices:end --> |
+| [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. | 5 s at 480p, then 5 s more | <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.22<!-- prices:end --> + <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=9 rate=with_video -->$0.23<!-- prices:end --> |
+| [Seedance 2.5: draft, then 1080p](example_workflows/loopling-draft-then-1080p.json) | A cheap 480p draft, promoted when you like the take. | a 5 s draft; the 1080p render starts muted | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end --> |
+
+Every workflow opens at a short, small first run. **First run** is what one press of Run costs pay as you go, worked out from [`/v1/models`](https://loopling.ai/v1/models) by the same daily script as the tables above. An edit bills its source's seconds plus the result's; an extension bills its new seconds plus at least two thirds as many again, at the with-reference rate ([the rule](https://loopling.ai/developers/docs/create-video-generation)).
+
+At full size, the Kling take at 45 s and 1080p costs <!-- prices:start cost model=kling-4.5 resolution=1080p seconds=45 -->$6.83<!-- prices:end -->; unmuting the promote node renders the 5 s draft again at 1080p for <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.19<!-- prices:end -->.
 
 <a href="example_workflows/loopling-kling-one-long-take.json"><img src="docs/kling-one-long-take.png" width="49%" alt="The Kling 4.5 one-long-take workflow open in ComfyUI"></a> <a href="example_workflows/loopling-muse-from-reference-images.json"><img src="docs/muse-from-reference-images.png" width="49%" alt="The Muse Video 2 reference-images workflow open in ComfyUI"></a>
 <a href="example_workflows/loopling-happywan-edit-in-words.json"><img src="docs/happywan-edit-in-words.png" width="49%" alt="The HappyWan edit workflow open in ComfyUI"></a> <a href="example_workflows/loopling-magi-2-text-to-video.json"><img src="docs/magi-2-text-to-video.png" width="49%" alt="The MAGI-2 text-to-video workflow open in ComfyUI"></a>

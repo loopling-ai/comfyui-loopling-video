@@ -169,10 +169,10 @@
       ],
       "widgets_values": [
         "kling-4.5",
-        "One unbroken 45-second take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.",
-        "1080p",
+        "One unbroken take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.",
+        "480p",
         "16:9",
-        45,
+        5,
         true,
         -1,
         false,
@@ -184,10 +184,10 @@
       ],
       "widgets_values_named": {
         "model": "kling-4.5",
-        "prompt": "One unbroken 45-second take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.",
-        "resolution": "1080p",
+        "prompt": "One unbroken take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.",
+        "resolution": "480p",
         "aspect_ratio": "16:9",
-        "duration": 45,
+        "duration": 5,
         "generate_audio": true,
         "seed": -1,
         "draft": false,
@@ -288,7 +288,7 @@
       ],
       "size": [
         320,
-        260
+        280
       ],
       "flags": {},
       "order": 1,
@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nThis is the longest and largest it makes: 45 s at 1080p. For a first try, set resolution to 480p and a shorter duration.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
+        "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
       ],
       "widgets_values_named": {
-        "text": "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nThis is the longest and largest it makes: 45 s at 1080p. For a first try, set resolution to 480p and a shorter duration.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
+        "text": "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
       },
       "color": "#432",
       "bgcolor": "#653"

@@ -74,7 +74,7 @@ def parse_catalog(raw: Any) -> list[dict]:
 
 
 def _fetch(url: str, timeout: float) -> Any:
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "loopling-comfyui/0.2.0"})
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "loopling-comfyui/0.2.1"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # no key is sent: the catalog is public
         return json.loads(resp.read(2_000_000).decode("utf-8"))
 

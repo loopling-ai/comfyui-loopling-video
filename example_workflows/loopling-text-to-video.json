@@ -170,9 +170,9 @@
       "widgets_values": [
         "seedance-2.5",
         "Ultra-luxury fragrance commercial in macro, filmed side-on at table height. A sculptural faceted glass perfume flacon with a heavy crystal stopper, blank and unlabelled, stands on polished black glass. A wave of violet liquid surges up and wraps around the flacon in a slow-motion spiral, throwing off glittering droplets and fine bubbles, then falls away and leaves the glass beaded with drops. One hard rim light from behind and a soft violet fill; light refracts through the facets and scatters across the dark background. The camera pushes in slowly with a gentle arc to the right. Deep black background, controlled specular highlights, high-end commercial cinematography, photoreal, no text, no logo, no label, no people.",
-        "1080p",
+        "480p",
         "16:9",
-        8,
+        5,
         false,
         -1,
         false,
@@ -185,9 +185,9 @@
       "widgets_values_named": {
         "model": "seedance-2.5",
         "prompt": "Ultra-luxury fragrance commercial in macro, filmed side-on at table height. A sculptural faceted glass perfume flacon with a heavy crystal stopper, blank and unlabelled, stands on polished black glass. A wave of violet liquid surges up and wraps around the flacon in a slow-motion spiral, throwing off glittering droplets and fine bubbles, then falls away and leaves the glass beaded with drops. One hard rim light from behind and a soft violet fill; light refracts through the facets and scatters across the dark background. The camera pushes in slowly with a gentle arc to the right. Deep black background, controlled specular highlights, high-end commercial cinematography, photoreal, no text, no logo, no label, no people.",
-        "resolution": "1080p",
+        "resolution": "480p",
         "aspect_ratio": "16:9",
-        "duration": 8,
+        "duration": 5,
         "generate_audio": false,
         "seed": -1,
         "draft": false,
@@ -288,7 +288,7 @@
       ],
       "size": [
         320,
-        260
+        300
       ],
       "flags": {},
       "order": 1,
@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
+        "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
       ],
       "widgets_values_named": {
-        "text": "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
+        "text": "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
       },
       "color": "#432",
       "bgcolor": "#653"

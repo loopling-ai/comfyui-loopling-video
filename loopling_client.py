@@ -22,7 +22,7 @@ KEY_ENV = "LOOPLING_API_KEY"
 BASE_ENV = "LOOPLING_API_BASE"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
 KEYS_PAGE = "https://loopling.ai/developers/keys"
-USER_AGENT = "loopling-comfyui/0.2.0"
+USER_AGENT = "loopling-comfyui/0.2.1"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
