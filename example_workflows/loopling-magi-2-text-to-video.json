@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "MAGI-2: 1080p, every clip with sound\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nWrite what happens and what it sounds like: the sound is made with the picture.\n\nMAGI-2 renders 1080p only, 4 to 30 s. It takes no first frame: an image goes in reference_image_urls, and the prompt says what it is."
+        "MAGI-2: 1080p, every clip with sound\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nWrite what happens and what it sounds like: the sound is made with the picture.\n\nMAGI-2 renders 1080p only, 4 to 30 s. It takes no first frame: an image goes in reference_image_urls, and the prompt says what it is."
       ],
       "widgets_values_named": {
-        "text": "MAGI-2: 1080p, every clip with sound\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nWrite what happens and what it sounds like: the sound is made with the picture.\n\nMAGI-2 renders 1080p only, 4 to 30 s. It takes no first frame: an image goes in reference_image_urls, and the prompt says what it is."
+        "text": "MAGI-2: 1080p, every clip with sound\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nWrite what happens and what it sounds like: the sound is made with the picture.\n\nMAGI-2 renders 1080p only, 4 to 30 s. It takes no first frame: an image goes in reference_image_urls, and the prompt says what it is."
       },
       "color": "#432",
       "bgcolor": "#653"

@@ -41,9 +41,9 @@ CATALOG = prices.models_by_id(json.loads((PACK / "tests" / "catalog.fixture.json
 README = (PACK / "README.md").read_text(encoding="utf-8")
 VIDEO = ["model", "prompt", "resolution", "aspect_ratio", "duration", "generate_audio", "seed", "draft",
          "first_frame_url", "last_frame_url", "reference_image_urls", "reference_video_urls", "reference_audio_urls"]
-# The clip the edit example changes, measured: 10.0167 s, which bills as 10.02 s read and 10 s made.
-EDIT_SOURCE = "https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4"
-EDIT_BILLED_SECONDS = "20.02"
+# The clip the edit example changes, measured: 4.000 s, which bills as 4 s read and 4 s made.
+EDIT_SOURCE = "https://raw.githubusercontent.com/loopling-ai/muse-video-2-api/main/assets/muse-video-2-balloon-sea-cliff.mp4"
+EDIT_BILLED_SECONDS = "8"
 FIRST_RUN_CEILING_USD = 1.00
 MUTED, BYPASSED = 2, 4
 
@@ -130,9 +130,41 @@ class FirstRunTests(unittest.TestCase):
 class VersionTests(unittest.TestCase):
     def test_the_nodes_name_the_version_they_ship_as(self):
         version = re.search(r'^version = "([^"]+)"', (PACK / "pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)
-        for name in ("loopling_client.py", "loopling_models.py"):
-            with self.subTest(name):
-                self.assertIn(f'"loopling-comfyui/{version}"', (PACK / name).read_text(encoding="utf-8"))
+        self.assertIn(f'"loopling-comfyui/{version}"', (PACK / "loopling_client.py").read_text(encoding="utf-8"))
+
+
+# What the Comfy Registry's automated check matched in 0.2.1, and its neighbours in the same two rules. One match at any
+# severity leaves a version «flagged», and ComfyUI Manager installs a flagged version only on a ComfyUI that listens on
+# this machine alone. So the shipped files read no environment and open the network in one place: loopling_client.py,
+# through an opener that follows no redirect.
+REGISTRY_SCAN_MATCHES = (
+    "os.environ", "os.getenv(", "urllib.request.urlopen(", "requests.get(", "requests.post(", "aiohttp.ClientSession",
+    ".connect(", ".bind(", "importlib.import_module(", "__import__(", "tempfile.gettempdir(", "subprocess", "eval(", "exec(",
+)
+
+
+class RegistryScanTests(unittest.TestCase):
+    def shipped(self) -> list[Path]:
+        """The Python files in the archive the Registry serves: everything .comfyignore does not leave out."""
+        left_out = [line.strip().rstrip("/") for line in (PACK / ".comfyignore").read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.startswith("#")]
+        files = [p for p in PACK.rglob("*.py") if "__pycache__" not in p.parts and p.relative_to(PACK).parts[0] not in left_out]
+        self.assertIn(PACK / "loopling_client.py", files)
+        self.assertNotIn(PACK / "tests" / "test_examples.py", files)
+        return files
+
+    def test_the_shipped_files_hold_nothing_the_registry_check_matched(self):
+        for path in self.shipped():
+            text = path.read_text(encoding="utf-8")
+            for needle in REGISTRY_SCAN_MATCHES:
+                with self.subTest(f"{path.name}: {needle}"):
+                    self.assertNotIn(needle, text)
+
+    def test_only_the_client_opens_the_network(self):
+        for path in self.shipped():
+            if path.name != "loopling_client.py":
+                with self.subTest(path.name):
+                    self.assertNotIn("urllib.request", path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

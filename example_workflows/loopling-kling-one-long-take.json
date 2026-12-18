@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
+        "Kling 4.5: one long take\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
       ],
       "widgets_values_named": {
-        "text": "Kling 4.5: one long take\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
+        "text": "Kling 4.5: one long take\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nOne clip, up to 45 seconds, with sound, from the prompt alone.\n\nIt opens at 5 s and 480p, so a first run costs little. For the whole take, set duration to 45 and resolution to 1080p.\n\nKling 4.5 takes text, a first frame, or a first and a last frame. No references, and sound is always on."
       },
       "color": "#432",
       "bgcolor": "#653"

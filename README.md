@@ -79,11 +79,9 @@ Billed per delivered second from a prepaid balance, rounded up to the cent once 
      ```
 
 2. Make a key at [loopling.ai/developers/keys](https://loopling.ai/developers/keys). A key needs an account with one completed top-up.
-3. Give ComfyUI the key, either way:
-   - set `LOOPLING_API_KEY=lpl_…` in the environment that starts ComfyUI, or
-   - put the key alone in a file named `api_key.txt` in this folder (it is git-ignored).
+3. Put the key alone in a text file named `loopling_api_key.txt` in ComfyUI's `user` folder (`ComfyUI/user/loopling_api_key.txt`). It stays there when the pack is updated, and it is read on every run, so a new key needs no restart. A file named `api_key.txt` in this pack's own folder works too (it is git-ignored).
 
-   The key never goes into a node's fields, so it never lands in a workflow you save or share.
+   The key never goes into a node's fields, so it never lands in a workflow you save or share. Since 0.2.2 it is read from a file only: the `LOOPLING_API_KEY` environment variable is not read, and a run without a key file says where to put one.
 4. Restart ComfyUI. The nodes are under **loopling → video**.
 
 No extra Python packages: the nodes use the standard library.
@@ -96,7 +94,7 @@ One for each family, in `example_workflows/`. Drag a file onto the canvas, or op
 | --- | --- | --- | ---: |
 | [Kling 4.5: one long take](example_workflows/loopling-kling-one-long-take.json) | One unbroken clip of up to 45 seconds, with sound, from the prompt alone. | 5 s at 480p | <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.19<!-- prices:end --> |
 | [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. | 4 s at 720p | <!-- prices:start cost model=muse-video-2 resolution=720p seconds=4 -->$0.25<!-- prices:end --> |
-| [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. | a 10 s clip, edited at 480p | <!-- prices:start cost model=happywan resolution=480p seconds=20.02 -->$0.78<!-- prices:end --> |
+| [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. | a 4 s clip, edited at 480p | <!-- prices:start cost model=happywan resolution=480p seconds=8 -->$0.31<!-- prices:end --> |
 | [MAGI-2: 1080p with sound](example_workflows/loopling-magi-2-text-to-video.json) | Picture and sound made together, from text. | 5 s at 1080p | <!-- prices:start cost model=magi-2 resolution=1080p seconds=5 -->$0.31<!-- prices:end --> |
 | [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. | 5 s at 480p | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end --> |
 | [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | A clip that opens on an image. | 5 s at 480p | <!-- prices:start cost model=seedance-2.0 resolution=480p seconds=5 -->$0.28<!-- prices:end --> |
@@ -133,7 +131,7 @@ The node stops with one sentence saying what to do:
 python3 -m unittest discover -s tests   # request bodies, per-model checks and error sentences, no network
 ```
 
-`LOOPLING_API_BASE` points the nodes at another base URL. `LOOPLING_OFFLINE=1` skips the catalog read and uses `models.snapshot.json`.
+The nodes read no environment variable. They call the API at `loopling.ai` and download a finished clip from the signed link the API returns; `loopling_client.py` holds every network call. The model list falls back to `models.snapshot.json` when the catalog does not answer in four seconds.
 
 ## The same models by REST
 

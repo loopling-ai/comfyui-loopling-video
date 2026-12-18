@@ -448,10 +448,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Draft, then promote (Seedance 2.5)\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nThe draft renders at 480p and bills as 480p.\n\nThe promote node and its Save Video start muted, so a first run makes only the draft. Like it? Select those two nodes, press Ctrl+M to unmute them, and run again: the draft you just made is reused, and the promote node renders the same take at 1080p or 4k, with the draft's own prompt and seconds. A draft can be promoted within 14 days.\nDon't like it? Try another prompt."
+        "Draft, then promote (Seedance 2.5)\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nThe draft renders at 480p and bills as 480p.\n\nThe promote node and its Save Video start muted, so a first run makes only the draft. Like it? Select those two nodes, press Ctrl+M to unmute them, and run again: the draft you just made is reused, and the promote node renders the same take at 1080p or 4k, with the draft's own prompt and seconds. A draft can be promoted within 14 days.\nDon't like it? Try another prompt."
       ],
       "widgets_values_named": {
-        "text": "Draft, then promote (Seedance 2.5)\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nThe draft renders at 480p and bills as 480p.\n\nThe promote node and its Save Video start muted, so a first run makes only the draft. Like it? Select those two nodes, press Ctrl+M to unmute them, and run again: the draft you just made is reused, and the promote node renders the same take at 1080p or 4k, with the draft's own prompt and seconds. A draft can be promoted within 14 days.\nDon't like it? Try another prompt."
+        "text": "Draft, then promote (Seedance 2.5)\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nThe draft renders at 480p and bills as 480p.\n\nThe promote node and its Save Video start muted, so a first run makes only the draft. Like it? Select those two nodes, press Ctrl+M to unmute them, and run again: the draft you just made is reused, and the promote node renders the same take at 1080p or 4k, with the draft's own prompt and seconds. A draft can be promoted within 14 days.\nDon't like it? Try another prompt."
       },
       "color": "#432",
       "bgcolor": "#653"

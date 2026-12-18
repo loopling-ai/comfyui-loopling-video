@@ -1,7 +1,7 @@
 [project]
 name = "loopling-video"
 description = "Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2 video in ComfyUI through the loopling API: text, frames or references to video, edit, extend, and a 480p draft you promote to 1080p or 4k. The model list and each model's limits are read from the API."
-version = "0.2.1"
+version = "0.2.2"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []

@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Muse Video 2: from reference images\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
+        "Muse Video 2: from reference images\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
       ],
       "widgets_values_named": {
-        "text": "Muse Video 2: from reference images\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
+        "text": "Muse Video 2: from reference images\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nUp to 20 public image URLs, one per line in reference_image_urls. Name them in the prompt by their place in the list: @Image1 is the first line, @Image2 the second.\n\nThe two images here are in this pack's docs/references folder. Put your own links in their place.\n\nMuse Video 2 renders 720p, 4 to 30 s, always with sound. It takes reference images or a first frame, not both."
       },
       "color": "#432",
       "bgcolor": "#653"

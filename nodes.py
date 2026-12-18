@@ -9,8 +9,8 @@ The model list and every model's limits come from GET https://loopling.ai/v1/mod
 (loopling_models.py), with a bundled snapshot when the network is away: a model the API adds needs no new release.
 A request a model would refuse stops here, before anything is sent, with a sentence that says what to change.
 
-Inputs are public http(s) URLs, as the API takes them. The key is read from LOOPLING_API_KEY (or api_key.txt in this
-folder), so it never lands in a saved or shared workflow file.
+Inputs are public http(s) URLs, as the API takes them. The key is read from a file (loopling_api_key.txt in ComfyUI's
+user folder, or api_key.txt in this folder), so it never lands in a saved or shared workflow file.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from .loopling_client import (
     build_generation_body,
     build_promotion_body,
     build_task_body,
+    fetch_public_json,
     resolve_api_key,
     resolve_base_url,
 )
@@ -36,7 +37,7 @@ from .loopling_models import PreflightError, check_task, load_catalog, prepare_r
 CATEGORY = "loopling/video"
 
 # Read once, when ComfyUI loads this pack: the live catalog, or the bundled snapshot when it does not answer.
-CATALOG = load_catalog(resolve_base_url())
+CATALOG = load_catalog(resolve_base_url(), fetch=fetch_public_json)
 
 
 def _first(options: list[str], wanted: str) -> str:

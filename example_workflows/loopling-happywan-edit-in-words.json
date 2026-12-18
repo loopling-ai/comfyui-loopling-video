@@ -102,16 +102,16 @@
       "widgets_values": [
         "happywan",
         "edit",
-        "https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4",
-        "Make it snow: flakes settle on the paper boat and the neon signs turn icy blue.",
+        "https://raw.githubusercontent.com/loopling-ai/muse-video-2-api/main/assets/muse-video-2-balloon-sea-cliff.mp4",
+        "Make it night: stars over the sea and the burner the only light, the same camera move",
         "480p",
         5
       ],
       "widgets_values_named": {
         "model": "happywan",
         "task": "edit",
-        "video_url": "https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4",
-        "prompt": "Make it snow: flakes settle on the paper boat and the neon signs turn icy blue.",
+        "video_url": "https://raw.githubusercontent.com/loopling-ai/muse-video-2-api/main/assets/muse-video-2-balloon-sea-cliff.mp4",
+        "prompt": "Make it night: stars over the sea and the burner the only light, the same camera move",
         "resolution": "480p",
         "duration": 5
       }
@@ -215,10 +215,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "HappyWan: edit a clip in words\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 10-second paper boat from loopling.ai. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and bills the source's seconds plus the result's: about twice the source. It opens at 480p, so a first run costs little; raise resolution when the edit is right.\n\nHappyWan edits; to continue a clip, pick a Seedance model and task extend."
+        "HappyWan: edit a clip in words\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 4-second hot-air balloon by a sea cliff, made with Muse Video 2. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and bills the source's seconds plus the result's: about twice the source. It opens at 480p, so a first run costs little; raise resolution when the edit is right.\n\nHappyWan edits; to continue a clip, pick a Seedance model and task extend."
       ],
       "widgets_values_named": {
-        "text": "HappyWan: edit a clip in words\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 10-second paper boat from loopling.ai. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and bills the source's seconds plus the result's: about twice the source. It opens at 480p, so a first run costs little; raise resolution when the edit is right.\n\nHappyWan edits; to continue a clip, pick a Seedance model and task extend."
+        "text": "HappyWan: edit a clip in words\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nvideo_url is the clip to change: any public http(s) link to an MP4 of 2 to 45 seconds. The prompt says what to change.\n\nThe clip here is a 4-second hot-air balloon by a sea cliff, made with Muse Video 2. Put your own link in its place.\n\nAn edit keeps the source's length and shape, and bills the source's seconds plus the result's: about twice the source. It opens at 480p, so a first run costs little; raise resolution when the edit is right.\n\nHappyWan edits; to continue a clip, pick a Seedance model and task extend."
       },
       "color": "#432",
       "bgcolor": "#653"

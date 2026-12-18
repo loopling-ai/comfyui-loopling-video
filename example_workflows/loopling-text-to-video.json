@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
+        "loopling Video: text to video\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
       ],
       "widgets_values_named": {
-        "text": "loopling Video: text to video\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
+        "text": "loopling Video: text to video\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nPick a model, write what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 5 s and 480p, so a first run costs little. Raise resolution and duration when the prompt is right.\n\nModels: Seedance 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2. The model dropdown lists them all."
       },
       "color": "#432",
       "bgcolor": "#653"

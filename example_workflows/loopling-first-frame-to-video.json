@@ -297,10 +297,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "loopling Video: start from an image\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
+        "loopling Video: start from an image\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
       ],
       "widgets_values_named": {
-        "text": "loopling Video: start from an image\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
+        "text": "loopling Video: start from an image\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nfirst_frame_url takes a public image link (JPEG, PNG, WebP…). Add last_frame_url to set where it ends.\nFrames and reference lists do not mix in one request.\n\nThe frame here is in this pack's docs/references folder. Put your own link in its place.\n\nIt opens at 5 s and 480p, so a first run costs little."
       },
       "color": "#432",
       "bgcolor": "#653"

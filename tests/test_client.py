@@ -8,6 +8,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -54,16 +55,46 @@ class BodyTests(unittest.TestCase):
         e400 = client_mod.plain_error(400, {"error": {"code": "invalid_duration", "message": "duration must be…", "param": "duration"}})
         self.assertIn('"duration"', str(e400))
 
-    def test_missing_key_names_the_env(self):
-        old = os.environ.pop("LOOPLING_API_KEY", None)
+
+
+class KeyTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp())
+        self.user, self.pack = self.folder / "user" / "loopling_api_key.txt", self.folder / "pack" / "api_key.txt"
+        self.user.parent.mkdir()
+        self.pack.parent.mkdir()
+        self.real = client_mod.key_files
+        client_mod.key_files = lambda: [self.user, self.pack]
+
+    def tearDown(self):
+        client_mod.key_files = self.real
+
+    def test_a_missing_key_names_the_file_to_write(self):
+        with self.assertRaises(client_mod.LooplingError) as ctx:
+            client_mod.resolve_api_key("")
+        self.assertEqual(ctx.exception.code, "missing_api_key")
+        self.assertIn(str(self.user), str(ctx.exception))
+        self.assertIn("LOOPLING_API_KEY environment variable is not read", str(ctx.exception))
+
+    def test_the_key_is_read_from_the_user_folder_first_then_the_pack(self):
+        self.pack.write_text("lpl_pack\n", encoding="utf-8")
+        self.assertEqual(client_mod.resolve_api_key(""), "lpl_pack")
+        self.user.write_text("\ufeff  lpl_user  \r\n\r\n", encoding="utf-8")  # as Notepad saves it
+        self.assertEqual(client_mod.resolve_api_key(""), "lpl_user")
+        self.user.write_text("\n", encoding="utf-8")
+        self.assertEqual(client_mod.resolve_api_key(""), "lpl_pack")
+
+    def test_the_environment_gives_no_key_and_no_other_host(self):
+        os.environ["LOOPLING_API_KEY"], os.environ["LOOPLING_API_BASE"] = "lpl_env", "https://elsewhere.invalid/v1"
         try:
-            if not client_mod.KEY_FILE.is_file():
-                with self.assertRaises(client_mod.LooplingError) as ctx:
-                    client_mod.resolve_api_key("")
-                self.assertIn("LOOPLING_API_KEY", str(ctx.exception))
+            with self.assertRaises(client_mod.LooplingError):
+                client_mod.resolve_api_key("")
+            self.assertEqual(client_mod.resolve_base_url(), "https://loopling.ai/v1")
         finally:
-            if old is not None:
-                os.environ["LOOPLING_API_KEY"] = old
+            del os.environ["LOOPLING_API_KEY"], os.environ["LOOPLING_API_BASE"]
+
+    def test_outside_comfyui_the_pack_folder_is_the_only_place(self):
+        self.assertEqual(self.real(), [client_mod.KEY_FILE])
 
 
 

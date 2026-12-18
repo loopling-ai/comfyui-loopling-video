@@ -2,7 +2,8 @@
 
 `GET https://loopling.ai/v1/models` needs no key and lists every model with what it takes. The nodes read it once when
 ComfyUI loads them, so a model the API adds shows up in the dropdown with no new release of this pack. When the network
-is away (or LOOPLING_OFFLINE is set), the bundled `models.snapshot.json` is used instead.
+is away, the bundled `models.snapshot.json` is used instead. This file calls no network itself: the caller hands
+`load_catalog` the function that reads the catalog (loopling_client.fetch_public_json).
 
 `check_request` and `check_task` say, before anything is sent or paid for, what one model does not take and what to
 change. They are the catalog's own limits; whatever they do not cover, the API still answers in one plain sentence.
@@ -11,14 +12,11 @@ change. They are the catalog's own limits; whatever they do not cover, the API s
 from __future__ import annotations
 
 import json
-import os
 import re
-import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Optional
 
 SNAPSHOT_FILE = Path(__file__).resolve().parent / "models.snapshot.json"
-OFFLINE_ENV = "LOOPLING_OFFLINE"
 CATALOG_TIMEOUT_SECONDS = 4.0
 MODEL_ID = re.compile(r"^[a-z0-9][a-z0-9.\-]{0,63}$")
 LIMITS_PAGE = "https://loopling.ai/developers/docs/models"
@@ -73,12 +71,6 @@ def parse_catalog(raw: Any) -> list[dict]:
     return models
 
 
-def _fetch(url: str, timeout: float) -> Any:
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "loopling-comfyui/0.2.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # no key is sent: the catalog is public
-        return json.loads(resp.read(2_000_000).decode("utf-8"))
-
-
 class Catalog:
     """The models on offer and where the list came from (`live` or `snapshot`)."""
 
@@ -119,14 +111,15 @@ class Catalog:
 
 def load_catalog(
     base_url: str,
-    fetch: Callable[[str, float], Any] = _fetch,
+    fetch: Optional[Callable[[str, float], Any]] = None,
     snapshot: Path = SNAPSHOT_FILE,
-    offline: Optional[bool] = None,
+    offline: bool = False,
 ) -> Catalog:
-    """The live catalog when it answers in time, else the bundled snapshot. Never raises for the network."""
-    if offline is None:
-        offline = os.environ.get(OFFLINE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
-    if not offline:
+    """The live catalog when `fetch` brings it in time, else the bundled snapshot. Never raises for the network.
+
+    `fetch(url, timeout)` returns the parsed JSON; with none given, or with `offline`, the snapshot is read.
+    """
+    if fetch is not None and not offline:
         try:
             live = Catalog(parse_catalog(fetch(f"{base_url.rstrip('/')}/models", CATALOG_TIMEOUT_SECONDS)), "live")
             _exercise(live)

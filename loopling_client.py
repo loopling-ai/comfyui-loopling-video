@@ -7,7 +7,6 @@ Every error a person can act on is turned into one plain sentence (`LooplingErro
 from __future__ import annotations
 
 import json
-import os
 import re
 import time
 import urllib.error
@@ -18,16 +17,17 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 DEFAULT_BASE_URL = "https://loopling.ai/v1"
-KEY_ENV = "LOOPLING_API_KEY"
-BASE_ENV = "LOOPLING_API_BASE"
+# The key lives in a file, never in a node's field and never in the environment: `loopling_api_key.txt` in ComfyUI's
+# user folder (it stays there when the pack is updated), or `api_key.txt` in this pack's own folder.
+USER_KEY_FILE_NAME = "loopling_api_key.txt"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
 KEYS_PAGE = "https://loopling.ai/developers/keys"
-USER_AGENT = "loopling-comfyui/0.2.1"
+USER_AGENT = "loopling-comfyui/0.2.2"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
 # A finished clip's `video.url` is a short-lived signed link on the API's file storage. Downloads go only there, or to
-# the origin of the API base itself, over https (the base's own scheme when LOOPLING_API_BASE points elsewhere),
+# the origin of the API base itself, over https (the base's own scheme when a test passes another base),
 # and every redirect is checked again. The key is never sent with a download.
 SIGNED_LINK_HOST_SUFFIX = ".r2.cloudflarestorage.com"
 GENERATION_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -44,25 +44,42 @@ class LooplingError(RuntimeError):
         self.status = status
 
 
+def key_files() -> list[Path]:
+    """Where the key is looked for, in order: ComfyUI's user folder, then this pack's own folder."""
+    files = []
+    try:
+        import folder_paths  # ComfyUI's own module; not there when this file is used outside ComfyUI
+
+        files.append(Path(folder_paths.get_user_directory()) / USER_KEY_FILE_NAME)
+    except Exception:  # noqa: BLE001 - outside ComfyUI, or a ComfyUI too old to name its user folder
+        pass
+    files.append(KEY_FILE)
+    return files
+
+
 def resolve_api_key(explicit: str = "") -> str:
-    """The key from the node's field, else LOOPLING_API_KEY, else api_key.txt beside this file."""
-    for candidate in (explicit, os.environ.get(KEY_ENV, "")):
-        if candidate and candidate.strip():
-            return candidate.strip()
-    if KEY_FILE.is_file():
-        text = KEY_FILE.read_text(encoding="utf-8").strip()
+    """The key a caller passes, else the first key file that holds one. Read on every run: no restart after writing it."""
+    if explicit and explicit.strip():
+        return explicit.strip()
+    files = key_files()
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8-sig").strip() if path.is_file() else ""
+        except (OSError, UnicodeDecodeError):
+            text = ""
         if text:
-            return text
+            return text.splitlines()[0].strip()
     raise LooplingError(
-        f"No loopling API key. Set the {KEY_ENV} environment variable before starting ComfyUI, "
-        f"or put the key in {KEY_FILE.name} inside this node pack's folder. Keys: {KEYS_PAGE}",
+        f"No loopling API key. Put the key alone in a text file at {files[0]} and run again. "
+        f"Since 0.2.2 the key is read from a file; the LOOPLING_API_KEY environment variable is not read. "
+        f"Keys: {KEYS_PAGE}",
         code="missing_api_key",
     )
 
 
 def resolve_base_url(explicit: str = "") -> str:
-    base = (explicit or os.environ.get(BASE_ENV, "") or DEFAULT_BASE_URL).strip()
-    return base.rstrip("/")
+    """The API's address: always loopling.ai, unless a test passes another."""
+    return (explicit or DEFAULT_BASE_URL).strip().rstrip("/")
 
 
 def plain_error(status: int, body: Any) -> LooplingError:
@@ -72,7 +89,7 @@ def plain_error(status: int, body: Any) -> LooplingError:
     message = (err.get("message") if isinstance(err, dict) else None) or f"HTTP {status}"
     param = err.get("param") if isinstance(err, dict) else None
     if status == 401:
-        text = f"loopling refused the API key: {message} Check LOOPLING_API_KEY (it starts with lpl_). Keys: {KEYS_PAGE}"
+        text = f"loopling refused the API key: {message} Check the key in your key file (it starts with lpl_). Keys: {KEYS_PAGE}"
     elif status == 402:
         text = f"Not enough balance for this clip. {message}"
     elif code == "content_rejected":
@@ -107,6 +124,13 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         if not self.allowed(newurl):
             raise LooplingError("The clip's link redirected somewhere unexpected, so it was not downloaded.", code="download_refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_public_json(url: str, timeout: float) -> Any:
+    """A public JSON document (the model catalog): no key is sent and no redirect is followed."""
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
+    with urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout) as resp:
+        return json.loads(resp.read(2_000_000).decode("utf-8"))
 
 
 class LooplingClient:

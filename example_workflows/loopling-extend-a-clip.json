@@ -409,10 +409,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Extend a clip\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nThe first node makes a clip; its video_url (a signed link, 15 minutes) feeds the extend node, which writes what happens next.\nEdit instead of extend: same node, task = edit, and the clip keeps its length.\n\nBoth open at 5 s and 480p, so a first run costs little."
+        "Extend a clip\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nThe first node makes a clip; its video_url (a signed link, 15 minutes) feeds the extend node, which writes what happens next.\nEdit instead of extend: same node, task = edit, and the clip keeps its length.\n\nBoth open at 5 s and 480p, so a first run costs little."
       ],
       "widgets_values_named": {
-        "text": "Extend a clip\n\nSet LOOPLING_API_KEY before starting ComfyUI (keys: loopling.ai/developers/keys).\nThe first node makes a clip; its video_url (a signed link, 15 minutes) feeds the extend node, which writes what happens next.\nEdit instead of extend: same node, task = edit, and the clip keeps its length.\n\nBoth open at 5 s and 480p, so a first run costs little."
+        "text": "Extend a clip\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nThe first node makes a clip; its video_url (a signed link, 15 minutes) feeds the extend node, which writes what happens next.\nEdit instead of extend: same node, task = edit, and the clip keeps its length.\n\nBoth open at 5 s and 480p, so a first run costs little."
       },
       "color": "#432",
       "bgcolor": "#653"
