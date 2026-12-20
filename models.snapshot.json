@@ -16,34 +16,41 @@
    "availability": {
     "resolutions": {
      "720p": true,
-     "1080p": true
+     "1080p": true,
+     "4k": true
     }
    },
    "pricing": {
     "unit": "second",
     "ink_per_second": {
      "720p": 19.45,
-     "1080p": 47.9
+     "1080p": 47.9,
+     "4k": 77.83
     },
     "usd_payg_per_second": {
      "720p": 0.1945,
-     "1080p": 0.479
+     "1080p": 0.479,
+     "4k": 0.7783
     },
     "ink_per_5_second_clip": {
      "720p": 98,
-     "1080p": 240
+     "1080p": 240,
+     "4k": 390
     },
     "ink_per_second_with_video": {
      "720p": 11.64,
-     "1080p": 28.81
+     "1080p": 28.81,
+     "4k": 47.9
     },
     "usd_payg_per_second_with_video": {
      "720p": 0.1164,
-     "1080p": 0.2881
+     "1080p": 0.2881,
+     "4k": 0.479
     },
     "ink_per_5_second_clip_with_video": {
      "720p": 117,
-     "1080p": 289
+     "1080p": 289,
+     "4k": 479
     },
     "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
     "volume_tiers": [
@@ -53,11 +60,13 @@
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
        "720p": 0.1945,
-       "1080p": 0.479
+       "1080p": 0.479,
+       "4k": 0.7783
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.1164,
-       "1080p": 0.2881
+       "1080p": 0.2881,
+       "4k": 0.479
       }
      },
      {
@@ -66,11 +75,13 @@
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
        "720p": 0.187,
-       "1080p": 0.4603
+       "1080p": 0.4603,
+       "4k": 0.748
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.1118,
-       "1080p": 0.2769
+       "1080p": 0.2769,
+       "4k": 0.4603
       }
      },
      {
@@ -79,11 +90,13 @@
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
        "720p": 0.1794,
-       "1080p": 0.4416
+       "1080p": 0.4416,
+       "4k": 0.7177
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.1073,
-       "1080p": 0.2656
+       "1080p": 0.2656,
+       "4k": 0.4416
       }
      }
     ],
@@ -92,7 +105,8 @@
    "constraints": {
     "resolutions": [
      "720p",
-     "1080p"
+     "1080p",
+     "4k"
     ],
     "aspect_ratios": [
      "21:9",
@@ -122,7 +136,8 @@
     "max_prompt_chars_with_task": 14600,
     "adaptive_needs_first_frame": [
      "720p",
-     "1080p"
+     "1080p",
+     "4k"
     ],
     "reference_seconds": {
      "video": {
@@ -273,6 +288,703 @@
       "total": 30
      }
     }
+   }
+  },
+  {
+   "id": "muse-video-2",
+   "object": "model",
+   "type": "video",
+   "label": "Muse Video 2",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "720p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "720p": 6.16
+    },
+    "usd_payg_per_second": {
+     "720p": 0.0616
+    },
+    "ink_per_5_second_clip": {
+     "720p": 31
+    },
+    "ink_per_second_with_video": {},
+    "usd_payg_per_second_with_video": {},
+    "ink_per_5_second_clip_with_video": {},
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "720p": 0.0616
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "720p": 0.0592
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "720p": 0.0568
+      },
+      "usd_payg_per_second_with_video": {}
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "720p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 20,
+     "images": 20,
+     "videos": 0,
+     "audio": 0
+    },
+    "reference_video_seconds": {
+     "max_total": 0
+    },
+    "frames": true,
+    "sound_always": true,
+    "max_prompt_chars": 10000
+   }
+  },
+  {
+   "id": "kling-4.5",
+   "object": "model",
+   "type": "video",
+   "label": "Kling 4.5",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "480p": true,
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "480p": 3.77,
+     "1080p": 15.16
+    },
+    "usd_payg_per_second": {
+     "480p": 0.0377,
+     "1080p": 0.1516
+    },
+    "ink_per_5_second_clip": {
+     "480p": 19,
+     "1080p": 76
+    },
+    "ink_per_second_with_video": {},
+    "usd_payg_per_second_with_video": {},
+    "ink_per_5_second_clip_with_video": {},
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "480p": 0.0377,
+       "1080p": 0.1516
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "480p": 0.0362,
+       "1080p": 0.1457
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "480p": 0.0347,
+       "1080p": 0.1398
+      },
+      "usd_payg_per_second_with_video": {}
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "480p",
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "duration_seconds": {
+     "min": 3,
+     "max": 45
+    },
+    "references": {
+     "total": 0,
+     "images": 0,
+     "videos": 0,
+     "audio": 0
+    },
+    "reference_video_seconds": {
+     "max_total": 0
+    },
+    "frames": true,
+    "sound_always": true,
+    "max_prompt_chars": 22000
+   }
+  },
+  {
+   "id": "seedance-2.0-mini",
+   "object": "model",
+   "type": "video",
+   "label": "Seedance 2.0 Mini",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate",
+    "extend",
+    "edit"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "480p": true,
+     "720p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "480p": 2.7,
+     "720p": 5.82
+    },
+    "usd_payg_per_second": {
+     "480p": 0.027,
+     "720p": 0.0582
+    },
+    "ink_per_5_second_clip": {
+     "480p": 14,
+     "720p": 30
+    },
+    "ink_per_second_with_video": {
+     "480p": 1.62,
+     "720p": 3.49
+    },
+    "usd_payg_per_second_with_video": {
+     "480p": 0.0162,
+     "720p": 0.0349
+    },
+    "ink_per_5_second_clip_with_video": {
+     "480p": 17,
+     "720p": 35
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "480p": 0.027,
+       "720p": 0.0582
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0162,
+       "720p": 0.0349
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "480p": 0.026,
+       "720p": 0.0559
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0156,
+       "720p": 0.0335
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "480p": 0.0249,
+       "720p": 0.0536
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0149,
+       "720p": 0.0322
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "480p",
+     "720p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 15
+    },
+    "references": {
+     "total": 12,
+     "images": 9,
+     "videos": 3,
+     "audio": 3
+    },
+    "reference_video_seconds": {
+     "max_total": 15
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600
+   }
+  },
+  {
+   "id": "happywan",
+   "object": "model",
+   "type": "video",
+   "label": "HappyWan",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate",
+    "edit"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "480p": true,
+     "720p": true,
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "480p": 3.85,
+     "720p": 7.7,
+     "1080p": 15.4
+    },
+    "usd_payg_per_second": {
+     "480p": 0.0385,
+     "720p": 0.077,
+     "1080p": 0.154
+    },
+    "ink_per_5_second_clip": {
+     "480p": 20,
+     "720p": 39,
+     "1080p": 77
+    },
+    "ink_per_second_with_video": {
+     "480p": 3.85,
+     "720p": 7.7,
+     "1080p": 15.4
+    },
+    "usd_payg_per_second_with_video": {
+     "480p": 0.0385,
+     "720p": 0.077,
+     "1080p": 0.154
+    },
+    "ink_per_5_second_clip_with_video": {
+     "480p": 39,
+     "720p": 77,
+     "1080p": 154
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "480p": 0.0385,
+       "720p": 0.077,
+       "1080p": 0.154
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0385,
+       "720p": 0.077,
+       "1080p": 0.154
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "480p": 0.037,
+       "720p": 0.074,
+       "1080p": 0.148
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.037,
+       "720p": 0.074,
+       "1080p": 0.148
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "480p": 0.0355,
+       "720p": 0.071,
+       "1080p": 0.142
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0355,
+       "720p": 0.071,
+       "1080p": 0.142
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "480p",
+     "720p",
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 2,
+     "max": 45
+    },
+    "references": {
+     "total": 70,
+     "images": 50,
+     "videos": 10,
+     "audio": 10
+    },
+    "reference_video_seconds": {
+     "max_total": 45
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 25000,
+    "reference_seconds": {
+     "video": {
+      "min": 2,
+      "max": 45,
+      "total": 45
+     },
+     "audio": {
+      "min": 2,
+      "max": 45,
+      "total": 45
+     }
+    }
+   }
+  },
+  {
+   "id": "magi-2",
+   "object": "model",
+   "type": "video",
+   "label": "MAGI-2",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "1080p": 6.16
+    },
+    "usd_payg_per_second": {
+     "1080p": 0.0616
+    },
+    "ink_per_5_second_clip": {
+     "1080p": 31
+    },
+    "ink_per_second_with_video": {
+     "1080p": 7.36
+    },
+    "usd_payg_per_second_with_video": {
+     "1080p": 0.0736
+    },
+    "ink_per_5_second_clip_with_video": {
+     "1080p": 37
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "1080p": 0.0616
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.0736
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "1080p": 0.0592
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.0712
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "1080p": 0.0568
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.0688
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 20,
+     "images": 10,
+     "videos": 5,
+     "audio": 5
+    },
+    "reference_video_seconds": {
+     "max_total": 30,
+     "per_output_second": 2
+    },
+    "frames": false,
+    "sound_always": true,
+    "max_prompt_chars": 15000,
+    "reference_seconds": {
+     "video": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "seedance-2.5-flash",
+   "object": "model",
+   "type": "video",
+   "label": "Seedance 2.5 Flash",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate",
+    "extend",
+    "edit"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "480p": true,
+     "720p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "480p": 5.17,
+     "720p": 11.64
+    },
+    "usd_payg_per_second": {
+     "480p": 0.0517,
+     "720p": 0.1164
+    },
+    "ink_per_5_second_clip": {
+     "480p": 26,
+     "720p": 59
+    },
+    "ink_per_second_with_video": {
+     "480p": 3.18,
+     "720p": 7.15
+    },
+    "usd_payg_per_second_with_video": {
+     "480p": 0.0318,
+     "720p": 0.0715
+    },
+    "ink_per_5_second_clip_with_video": {
+     "480p": 32,
+     "720p": 72
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "480p": 0.0517,
+       "720p": 0.1164
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0318,
+       "720p": 0.0715
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "480p": 0.0497,
+       "720p": 0.1118
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0305,
+       "720p": 0.0687
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "480p": 0.0477,
+       "720p": 0.1073
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0293,
+       "720p": 0.0659
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "480p",
+     "720p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 20,
+     "images": 10,
+     "videos": 5,
+     "audio": 5
+    },
+    "reference_video_seconds": {
+     "max_total": 30
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 15000,
+    "max_prompt_chars_with_task": 14600,
+    "adaptive_needs_first_frame": [
+     "480p",
+     "720p"
+    ]
    }
   },
   {
@@ -449,131 +1161,6 @@
     "adaptive_needs_first_frame": [
      "1080p",
      "4k"
-    ]
-   }
-  },
-  {
-   "id": "seedance-2.5-flash",
-   "object": "model",
-   "type": "video",
-   "label": "Seedance 2.5 Flash",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate",
-    "extend",
-    "edit"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "480p": true,
-     "720p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "480p": 5.17,
-     "720p": 11.64
-    },
-    "usd_payg_per_second": {
-     "480p": 0.0517,
-     "720p": 0.1164
-    },
-    "ink_per_5_second_clip": {
-     "480p": 26,
-     "720p": 59
-    },
-    "ink_per_second_with_video": {
-     "480p": 3.18,
-     "720p": 7.15
-    },
-    "usd_payg_per_second_with_video": {
-     "480p": 0.0318,
-     "720p": 0.0715
-    },
-    "ink_per_5_second_clip_with_video": {
-     "480p": 32,
-     "720p": 72
-    },
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "480p": 0.0517,
-       "720p": 0.1164
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0318,
-       "720p": 0.0715
-      }
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "480p": 0.0497,
-       "720p": 0.1118
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0305,
-       "720p": 0.0687
-      }
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "480p": 0.0477,
-       "720p": 0.1073
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0293,
-       "720p": 0.0659
-      }
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "480p",
-     "720p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16",
-     "adaptive"
-    ],
-    "duration_seconds": {
-     "min": 4,
-     "max": 30
-    },
-    "references": {
-     "total": 20,
-     "images": 10,
-     "videos": 5,
-     "audio": 5
-    },
-    "reference_video_seconds": {
-     "max_total": 30
-    },
-    "frames": true,
-    "sound_always": false,
-    "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "480p",
-     "720p"
     ]
    }
   },
@@ -854,578 +1441,6 @@
     "sound_always": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600
-   }
-  },
-  {
-   "id": "seedance-2.0-mini",
-   "object": "model",
-   "type": "video",
-   "label": "Seedance 2.0 Mini",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate",
-    "extend",
-    "edit"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "480p": true,
-     "720p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "480p": 2.7,
-     "720p": 5.82
-    },
-    "usd_payg_per_second": {
-     "480p": 0.027,
-     "720p": 0.0582
-    },
-    "ink_per_5_second_clip": {
-     "480p": 14,
-     "720p": 30
-    },
-    "ink_per_second_with_video": {
-     "480p": 1.62,
-     "720p": 3.49
-    },
-    "usd_payg_per_second_with_video": {
-     "480p": 0.0162,
-     "720p": 0.0349
-    },
-    "ink_per_5_second_clip_with_video": {
-     "480p": 17,
-     "720p": 35
-    },
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "480p": 0.027,
-       "720p": 0.0582
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0162,
-       "720p": 0.0349
-      }
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "480p": 0.026,
-       "720p": 0.0559
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0156,
-       "720p": 0.0335
-      }
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "480p": 0.0249,
-       "720p": 0.0536
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0149,
-       "720p": 0.0322
-      }
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "480p",
-     "720p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16",
-     "adaptive"
-    ],
-    "duration_seconds": {
-     "min": 4,
-     "max": 15
-    },
-    "references": {
-     "total": 12,
-     "images": 9,
-     "videos": 3,
-     "audio": 3
-    },
-    "reference_video_seconds": {
-     "max_total": 15
-    },
-    "frames": true,
-    "sound_always": false,
-    "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600
-   }
-  },
-  {
-   "id": "magi-2",
-   "object": "model",
-   "type": "video",
-   "label": "MAGI-2",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "1080p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "1080p": 6.16
-    },
-    "usd_payg_per_second": {
-     "1080p": 0.0616
-    },
-    "ink_per_5_second_clip": {
-     "1080p": 31
-    },
-    "ink_per_second_with_video": {
-     "1080p": 7.36
-    },
-    "usd_payg_per_second_with_video": {
-     "1080p": 0.0736
-    },
-    "ink_per_5_second_clip_with_video": {
-     "1080p": 37
-    },
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "1080p": 0.0616
-      },
-      "usd_payg_per_second_with_video": {
-       "1080p": 0.0736
-      }
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "1080p": 0.0592
-      },
-      "usd_payg_per_second_with_video": {
-       "1080p": 0.0712
-      }
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "1080p": 0.0568
-      },
-      "usd_payg_per_second_with_video": {
-       "1080p": 0.0688
-      }
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "1080p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16"
-    ],
-    "duration_seconds": {
-     "min": 4,
-     "max": 30
-    },
-    "references": {
-     "total": 20,
-     "images": 10,
-     "videos": 5,
-     "audio": 5
-    },
-    "reference_video_seconds": {
-     "max_total": 30,
-     "per_output_second": 2
-    },
-    "frames": false,
-    "sound_always": true,
-    "max_prompt_chars": 15000,
-    "reference_seconds": {
-     "video": {
-      "min": 2,
-      "max": 30,
-      "total": 30
-     },
-     "audio": {
-      "min": 2,
-      "max": 30,
-      "total": 30
-     }
-    }
-   }
-  },
-  {
-   "id": "happywan",
-   "object": "model",
-   "type": "video",
-   "label": "HappyWan",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate",
-    "edit"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "480p": true,
-     "720p": true,
-     "1080p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "480p": 3.85,
-     "720p": 7.7,
-     "1080p": 15.4
-    },
-    "usd_payg_per_second": {
-     "480p": 0.0385,
-     "720p": 0.077,
-     "1080p": 0.154
-    },
-    "ink_per_5_second_clip": {
-     "480p": 20,
-     "720p": 39,
-     "1080p": 77
-    },
-    "ink_per_second_with_video": {
-     "480p": 3.85,
-     "720p": 7.7,
-     "1080p": 15.4
-    },
-    "usd_payg_per_second_with_video": {
-     "480p": 0.0385,
-     "720p": 0.077,
-     "1080p": 0.154
-    },
-    "ink_per_5_second_clip_with_video": {
-     "480p": 39,
-     "720p": 77,
-     "1080p": 154
-    },
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "480p": 0.0385,
-       "720p": 0.077,
-       "1080p": 0.154
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0385,
-       "720p": 0.077,
-       "1080p": 0.154
-      }
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "480p": 0.037,
-       "720p": 0.074,
-       "1080p": 0.148
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.037,
-       "720p": 0.074,
-       "1080p": 0.148
-      }
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "480p": 0.0355,
-       "720p": 0.071,
-       "1080p": 0.142
-      },
-      "usd_payg_per_second_with_video": {
-       "480p": 0.0355,
-       "720p": 0.071,
-       "1080p": 0.142
-      }
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "480p",
-     "720p",
-     "1080p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16",
-     "adaptive"
-    ],
-    "duration_seconds": {
-     "min": 2,
-     "max": 45
-    },
-    "references": {
-     "total": 70,
-     "images": 50,
-     "videos": 10,
-     "audio": 10
-    },
-    "reference_video_seconds": {
-     "max_total": 45
-    },
-    "frames": true,
-    "sound_always": false,
-    "max_prompt_chars": 25000,
-    "reference_seconds": {
-     "video": {
-      "min": 2,
-      "max": 45,
-      "total": 45
-     },
-     "audio": {
-      "min": 2,
-      "max": 45,
-      "total": 45
-     }
-    }
-   }
-  },
-  {
-   "id": "kling-4.5",
-   "object": "model",
-   "type": "video",
-   "label": "Kling 4.5",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "480p": true,
-     "1080p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "480p": 3.77,
-     "1080p": 15.16
-    },
-    "usd_payg_per_second": {
-     "480p": 0.0377,
-     "1080p": 0.1516
-    },
-    "ink_per_5_second_clip": {
-     "480p": 19,
-     "1080p": 76
-    },
-    "ink_per_second_with_video": {},
-    "usd_payg_per_second_with_video": {},
-    "ink_per_5_second_clip_with_video": {},
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "480p": 0.0377,
-       "1080p": 0.1516
-      },
-      "usd_payg_per_second_with_video": {}
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "480p": 0.0362,
-       "1080p": 0.1457
-      },
-      "usd_payg_per_second_with_video": {}
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "480p": 0.0347,
-       "1080p": 0.1398
-      },
-      "usd_payg_per_second_with_video": {}
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "480p",
-     "1080p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16"
-    ],
-    "duration_seconds": {
-     "min": 3,
-     "max": 45
-    },
-    "references": {
-     "total": 0,
-     "images": 0,
-     "videos": 0,
-     "audio": 0
-    },
-    "reference_video_seconds": {
-     "max_total": 0
-    },
-    "frames": true,
-    "sound_always": true,
-    "max_prompt_chars": 22000
-   }
-  },
-  {
-   "id": "muse-video-2",
-   "object": "model",
-   "type": "video",
-   "label": "Muse Video 2",
-   "endpoint": "/v1/video/generations",
-   "tasks": [
-    "generate"
-   ],
-   "available": true,
-   "availability": {
-    "resolutions": {
-     "720p": true
-    }
-   },
-   "pricing": {
-    "unit": "second",
-    "ink_per_second": {
-     "720p": 6.16
-    },
-    "usd_payg_per_second": {
-     "720p": 0.0616
-    },
-    "ink_per_5_second_clip": {
-     "720p": 31
-    },
-    "ink_per_second_with_video": {},
-    "usd_payg_per_second_with_video": {},
-    "ink_per_5_second_clip_with_video": {},
-    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
-    "volume_tiers": [
-     {
-      "tier": "standard",
-      "from_usd_topups_30d": 0,
-      "list_multiplier": 0.77,
-      "usd_payg_per_second": {
-       "720p": 0.0616
-      },
-      "usd_payg_per_second_with_video": {}
-     },
-     {
-      "tier": "volume_5k",
-      "from_usd_topups_30d": 1000,
-      "list_multiplier": 0.74,
-      "usd_payg_per_second": {
-       "720p": 0.0592
-      },
-      "usd_payg_per_second_with_video": {}
-     },
-     {
-      "tier": "volume_20k",
-      "from_usd_topups_30d": 5000,
-      "list_multiplier": 0.71,
-      "usd_payg_per_second": {
-       "720p": 0.0568
-      },
-      "usd_payg_per_second_with_video": {}
-     }
-    ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
-   },
-   "constraints": {
-    "resolutions": [
-     "720p"
-    ],
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16"
-    ],
-    "duration_seconds": {
-     "min": 4,
-     "max": 30
-    },
-    "references": {
-     "total": 20,
-     "images": 20,
-     "videos": 0,
-     "audio": 0
-    },
-    "reference_video_seconds": {
-     "max_total": 0
-    },
-    "frames": true,
-    "sound_always": true,
-    "max_prompt_chars": 10000
    }
   }
  ]
