@@ -64,6 +64,8 @@ def models_by_id(catalog: dict) -> dict:
         raise CatalogError("the catalog has no models")
     out = {}
     for m in data:
+        if m.get("type", "video") != "video":
+            continue  # An image model (nano-banana-3) is priced per image, in its own repository's tables.
         prices = (m.get("pricing") or {}).get("usd_payg_per_second") or {}
         if not prices or not all(isinstance(v, (int, float)) and v > 0 for v in prices.values()):
             raise CatalogError(f"{m.get('id')}: no usable price per second")
