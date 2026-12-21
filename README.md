@@ -1,11 +1,11 @@
 # loopling Video for ComfyUI
 
-Seedance 2.6, 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
+PixVerse V7, Kling 4.0 and 4.5, Seedance 2.6, 2.5 and 2.0, Muse Video 2, HappyWan and MAGI-2 in ComfyUI, on one loopling API key.
 Three nodes: text, frames or references to video; edit or extend a clip; promote a draft. Paid by the second.
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
 
-Pay as you go: Seedance 2.6 costs <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->; Seedance 2.5, <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
+Pay as you go: PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0273 a second at 480p, $0.0547 at 720p, $0.1095 at 1080p and $0.2053 at 2K<!-- prices:end -->; Kling 4.0, <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 720p and $0.1809 at 1080p<!-- prices:end -->; Seedance 2.6, <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->; Seedance 2.5, <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
 
 ![The loopling Video node rendering a Seedance 2.5 clip into Save Video](docs/text-to-video.png)
 
@@ -16,11 +16,13 @@ Read from the API when ComfyUI loads the nodes, so the dropdown lists a new mode
 <!-- prices:start limits models=all -->
 | Model | `model` | Resolutions | Length | Frames | References | Does | Sound |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| PixVerse V7 | `pixverse-v7` | 480p, 720p, 1080p, 2K | 4–60 s | first only | 30 images, 5 videos, 5 audio | new clip | on or off |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | 720p, 1080p, 4K | 3–15 s | yes | 6 images | new clip | always |
 | Seedance 2.6 | `seedance-2.6` | 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | 720p, 1080p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
-| Gemini Omni 1.2 Flash | `omni-1.2-flash` | 720p, 1080p, 4K | 3–15 s | yes | 6 images | new clip | always |
 | Muse Video 2 | `muse-video-2` | 720p | 4–30 s | yes | 20 images | new clip | always |
 | Kling 4.5 | `kling-4.5` | 480p, 1080p | 3–45 s | yes | – | new clip | always |
+| Kling 4.0 | `kling-4.0` | 720p, 1080p | 4–30 s | yes | 10 images, 5 videos | new clip | on or off |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
 | HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 s | yes | 50 images, 10 videos, 10 audio | new clip, edit | on or off |
 | MAGI-2 | `magi-2` | 1080p | 4–30 s | – | 10 images, 5 videos, 5 audio | new clip | always |
@@ -37,22 +39,24 @@ A request a model does not take stops in the node, before anything is sent, with
 ## Price per second
 
 <!-- prices:start table models=all -->
-| Model | `model` | 480p | 720p | 1080p | 4K | Length |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | $0.7783 | 4–30 s |
-| Seedance 2.6 Flash | `seedance-2.6-flash` | – | $0.0781 | $0.1571 | – | 4–30 s |
-| Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | $0.1605 | 3–15 s |
-| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | 4–30 s |
-| Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | 3–45 s |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
-| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | 2–45 s |
-| MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
-| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
+| Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | – | 4–60 s |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | $0.7783 | 4–30 s |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | – | $0.0781 | $0.1571 | – | – | 4–30 s |
+| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | – | 4–30 s |
+| Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | – | 3–45 s |
+| Kling 4.0 | `kling-4.0` | – | $0.1208 | $0.1809 | – | – | 4–30 s |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | – | 4–15 s |
+| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | – | 2–45 s |
+| MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | – | $0.7035 | 4–30 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 21, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 22, 2026.
 <!-- prices:end -->
 
 Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, and for volume, see [every price](https://loopling.ai/developers/pricing).
@@ -98,6 +102,8 @@ One for each family, in `example_workflows/`. Drag a file onto the canvas, or op
 
 | Workflow | What it shows | As it opens | First run |
 | --- | --- | --- | ---: |
+| [PixVerse V7: text to video](example_workflows/loopling-pixverse-v7-text-to-video.json) | PixVerse V7 from a prompt, at its shortest and smallest; one clip runs up to 60 seconds. | 4 s at 480p | <!-- prices:start cost model=pixverse-v7 resolution=480p seconds=4 -->$0.11<!-- prices:end --> |
+| [Kling 4.0: from reference images](example_workflows/loopling-kling-4.0-from-reference-images.json) | Up to 10 images, each named in the prompt by its place in the list. | 4 s at 720p | <!-- prices:start cost model=kling-4.0 resolution=720p seconds=4 -->$0.49<!-- prices:end --> |
 | [Kling 4.5: one long take](example_workflows/loopling-kling-one-long-take.json) | One unbroken clip of up to 45 seconds, with sound, from the prompt alone. | 5 s at 480p | <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.19<!-- prices:end --> |
 | [Muse Video 2: from reference images](example_workflows/loopling-muse-from-reference-images.json) | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt. | 4 s at 720p | <!-- prices:start cost model=muse-video-2 resolution=720p seconds=4 -->$0.25<!-- prices:end --> |
 | [HappyWan: edit a clip in words](example_workflows/loopling-happywan-edit-in-words.json) | A clip's link and a sentence saying what to change. | a 4 s clip, edited at 480p | <!-- prices:start cost model=happywan resolution=480p seconds=8 -->$0.31<!-- prices:end --> |
@@ -145,11 +151,13 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 <!-- prices:start siblings self=none omit=node -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| PixVerse V7 | `pixverse-v7` | $0.0273 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1945 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0781 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
-| Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
@@ -158,7 +166,7 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 
-The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 21, 2026.
+The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 22, 2026.
 <!-- prices:end -->
 
 Images on the same key, by REST: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).

@@ -3,7 +3,7 @@
   python3 -m unittest discover -s tests
 
 The checks are run against tests/catalog.fixture.json, a copy of GET https://loopling.ai/v1/models frozen on
-2026-12-18, so they say what each model took that day and do not move when the catalog does. The snapshot the pack
+2026-12-18 (PixVerse V7's and Kling 4.0's cards joined it on 2026-12-22), so they say what each model took that day and do not move when the catalog does. The snapshot the pack
 ships (models.snapshot.json, refreshed daily) is only asked to be a catalog every model of which can be offered.
 """
 
@@ -144,15 +144,17 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("happywan", CATALOG.ids("extend"))
 
     def test_the_dropdowns_cover_every_model(self):
-        self.assertEqual(CATALOG.resolutions(), ["480p", "720p", "1080p", "4k"])
-        self.assertIn("adaptive", CATALOG.aspect_ratios())
-        self.assertEqual(CATALOG.duration_range(), (2, 45))
+        self.assertEqual(CATALOG.resolutions(), ["480p", "720p", "1080p", "2k", "4k"])
+        self.assertEqual(CATALOG.aspect_ratios()[-1], "adaptive")
+        self.assertEqual(CATALOG.duration_range(), (2, 60))
         self.assertEqual(CATALOG.draft_ids(), ["seedance-2.5"])
 
     def test_the_tooltip_names_each_model_and_what_it_does_not_take(self):
         tip = CATALOG.tooltip()
         self.assertIn("kling-4.5: 480p/1080p, 3-45 s, always with sound, prompt required, no references.", tip)
         self.assertIn("muse-video-2: 720p only, 4-30 s, always with sound, prompt required, first frame only, up to 20 reference images, no video or audio references.", tip)
+        self.assertIn("pixverse-v7: 480p-2k, 4-60 s, prompt required, first frame only.", tip)
+        self.assertIn("kling-4.0: 720p/1080p, 4-30 s, prompt required, no audio references.", tip)
         self.assertIn("https://loopling.ai/developers/docs/models", tip)
 
 
@@ -239,6 +241,32 @@ class CheckTests(unittest.TestCase):
     def test_seedance_26_flash_takes_fewer_references(self):
         self.refused("seedance-2.6-flash", "up to 10 image references, not 11", reference_image_urls=["https://x/i.png"] * 11)
         self.taken("seedance-2.6", reference_image_urls=["https://x/i.png"] * 11)
+
+    # PixVerse V7: to 60 s and 2K, a first frame alone, up to 40 references, a prompt always, sound on or off.
+    def test_pixverse_takes_text_a_first_frame_or_forty_references(self):
+        self.taken("pixverse-v7", resolution="2k", duration=60, aspect_ratio="3:2")
+        self.taken("pixverse-v7", first_frame_url=IMAGE)
+        self.taken("pixverse-v7", reference_image_urls=[IMAGE] * 30, reference_video_urls=["https://x/v.mp4"] * 5, reference_audio_urls=["https://x/a.mp3"] * 5)
+        self.assertIs(self.taken("pixverse-v7", generate_audio=False)["generate_audio"], False)
+
+    def test_pixverse_takes_no_last_frame_no_4k_and_no_empty_prompt(self):
+        self.refused("pixverse-v7", "first frame alone", "clear last_frame_url", first_frame_url=IMAGE, last_frame_url=IMAGE)
+        self.refused("pixverse-v7", "480p, 720p, 1080p or 2k, not 4k", resolution="4k")
+        self.refused("pixverse-v7", "4 to 60 seconds, not 61", duration=61)
+        self.refused("pixverse-v7", "needs a prompt", prompt="", first_frame_url=IMAGE)
+        self.refused("pixverse-v7", "frames or references, not both", first_frame_url=IMAGE, reference_image_urls=[IMAGE])
+
+    # Kling 4.0: 720p or 1080p, to 30 s, a first and a last frame or 15 references with no sound among them, a prompt always.
+    def test_kling_40_takes_frames_or_references(self):
+        self.taken("kling-4.0", resolution="1080p", duration=30, first_frame_url=IMAGE, last_frame_url=IMAGE)
+        self.taken("kling-4.0", reference_image_urls=[IMAGE] * 10, reference_video_urls=["https://x/v.mp4"] * 5)
+        self.assertIs(self.taken("kling-4.0", generate_audio=False)["generate_audio"], False)
+
+    def test_kling_40_refuses_what_it_does_not_take(self):
+        self.refused("kling-4.0", "no audio references, only images and videos", "clear reference_audio_urls", reference_audio_urls=["https://x/a.mp3"])
+        self.refused("kling-4.0", "720p or 1080p, not 480p", resolution="480p")
+        self.refused("kling-4.0", "pick one of them", aspect_ratio="4:3")
+        self.refused("kling-4.0", "needs a prompt", prompt="", first_frame_url=IMAGE)
 
     # MAGI-2, HappyWan and Seedance.
     def test_magi_takes_no_frames(self):

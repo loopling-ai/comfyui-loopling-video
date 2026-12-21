@@ -21,13 +21,14 @@ CATALOG_TIMEOUT_SECONDS = 4.0
 MODEL_ID = re.compile(r"^[a-z0-9][a-z0-9.\-]{0,63}$")
 LIMITS_PAGE = "https://loopling.ai/developers/docs/models"
 
-RES_ORDER = ("480p", "720p", "1080p", "4k")
-RATIO_ORDER = ("16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive")
+RES_ORDER = ("480p", "720p", "1080p", "2k", "4k")
+RATIO_ORDER = ("16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9", "adaptive")
 REFERENCE_FIELDS = (("reference_image_urls", "images", "image"), ("reference_video_urls", "videos", "video"), ("reference_audio_urls", "audio", "audio"))
 
-# Two limits the catalog does not carry yet, kept here until it does (the API refuses both in a plain sentence anyway,
-# and charges nothing): the models that need a prompt in every request, and the ones that take a first frame alone.
-PROMPT_ALWAYS = frozenset({"magi-2", "happywan", "kling-4.5", "muse-video-2"})
+# Two limits the catalog does not carry for every model, kept here until it does (the API refuses both in a plain sentence
+# anyway, and charges nothing): the models that need a prompt in every request, and the ones that take a first frame alone
+# (a model whose `constraints.last_frame` is false says so itself: pixverse-v7).
+PROMPT_ALWAYS = frozenset({"magi-2", "happywan", "kling-4.5", "muse-video-2", "pixverse-v7", "kling-4.0"})
 NO_LAST_FRAME = frozenset({"muse-video-2"})
 
 
@@ -163,6 +164,10 @@ def reference_caps(model: dict) -> dict:
     return {key: int(refs.get(key) or 0) for key in ("total", "images", "videos", "audio")}
 
 
+def first_frame_only(model: dict) -> bool:
+    return model["id"] in NO_LAST_FRAME or model["constraints"].get("last_frame") is False
+
+
 def model_line(model: dict) -> str:
     c = model["constraints"]
     caps = reference_caps(model)
@@ -173,12 +178,14 @@ def model_line(model: dict) -> str:
         bits.append("prompt required")
     if not c.get("frames"):
         bits.append("no frames")
-    elif model["id"] in NO_LAST_FRAME:
+    elif first_frame_only(model):
         bits.append("first frame only")
     if caps["total"] == 0:
         bits.append("no references")
     elif not caps["videos"] and not caps["audio"]:
         bits.append(f"up to {caps['images']} reference images, no video or audio references")
+    elif not caps["audio"]:
+        bits.append("no audio references")
     return f"{model['id']}: {', '.join(bits)}."
 
 
@@ -229,7 +236,7 @@ def check_request(model: Optional[dict], body: dict) -> None:
         raise PreflightError(f"{name} takes no first or last frame: move the image to reference_image_urls and say in the prompt what it is.")
     if last and not first:
         raise PreflightError("last_frame_url needs a first_frame_url: add the first frame, or clear the last.")
-    if last and name in NO_LAST_FRAME:
+    if last and first_frame_only(model):
         raise PreflightError(f"{name} takes a first frame alone: clear last_frame_url.")
 
     if has_refs and caps["total"] == 0:

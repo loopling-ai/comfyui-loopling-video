@@ -43,7 +43,7 @@ import urllib.request
 
 CATALOG_URL = "https://loopling.ai/v1/models"
 USER_AGENT = "loopling-price-tables/1.0 (GitHub Actions; +https://github.com/loopling-ai)"
-RES_ORDER = ["480p", "720p", "1080p", "4k"]
+RES_ORDER = ["480p", "720p", "1080p", "2k", "4k"]
 BLOCK = re.compile(r"<!-- prices:start ([^>]*?) -->(.*?)<!-- prices:end -->", re.S)
 DATE_IN_BLOCK = re.compile(r"read on ([A-Z][a-z]+ \d{1,2}, \d{4})")
 
@@ -78,7 +78,7 @@ def usd(value: float, places: int = 4) -> str:
 
 
 def res_label(res: str) -> str:
-    return "4K" if res == "4k" else res
+    return res.upper() if res in ("2k", "4k") else res
 
 
 def human_date(day: dt.date) -> str:
@@ -180,6 +180,8 @@ REPO_OF = (
     ("seedance-2.6*", "seedance-2.6-api"),
     ("seedance-*", "seedance-2.5-api"),
     ("kling-4.5", "kling-4.5-api"),
+    ("kling-4.0", "kling-4.0-api"),
+    ("pixverse-v7", "pixverse-v7-api"),
     ("muse-video-2", "muse-video-2-api"),
     ("happywan", "happywan-api"),
     ("magi-2", "magi-2-api"),
@@ -244,7 +246,7 @@ def render_limits(models: list[dict]) -> str:
             f"| {m.get('label', m['id'])} | `{m['id']}` | "
             + ", ".join(res_label(r) for r in RES_ORDER if r in (c.get("resolutions") or [])) + " | "
             + length_of(m) + " | "
-            + ("yes" if c.get("frames") else "–") + " | "
+            + ("–" if not c.get("frames") else "first only" if c.get("last_frame") is False else "yes") + " | "
             + (", ".join(kinds) if kinds else "–") + " | "
             + ", ".join(TASK_WORDS.get(t, t) for t in (m.get("tasks") or [])) + " | "
             + ("always" if c.get("sound_always") else "on or off") + " |"

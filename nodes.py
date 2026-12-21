@@ -1,4 +1,5 @@
-"""ComfyUI nodes for the loopling video API: Seedance 2.6, 2.5 and 2.0, Kling 4.5, Muse Video 2, HappyWan and MAGI-2.
+"""ComfyUI nodes for the loopling video API: PixVerse V7, Kling 4.0 and 4.5,
+Seedance 2.6, 2.5 and 2.0, Muse Video 2, HappyWan and MAGI-2.
 
 Three nodes, one key:
   - loopling Video: text, first/last frame or references -> VIDEO

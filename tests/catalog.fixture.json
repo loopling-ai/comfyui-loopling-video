@@ -1427,6 +1427,305 @@
     "sound_always": true,
     "max_prompt_chars": 10000
    }
+  },
+  {
+   "id": "pixverse-v7",
+   "object": "model",
+   "type": "video",
+   "label": "PixVerse V7",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "480p": true,
+     "720p": true,
+     "1080p": true,
+     "2k": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "480p": 2.73,
+     "720p": 5.47,
+     "1080p": 10.95,
+     "2k": 20.53
+    },
+    "usd_payg_per_second": {
+     "480p": 0.0273,
+     "720p": 0.0547,
+     "1080p": 0.1095,
+     "2k": 0.2053
+    },
+    "ink_per_5_second_clip": {
+     "480p": 14,
+     "720p": 28,
+     "1080p": 55,
+     "2k": 103
+    },
+    "ink_per_second_with_video": {
+     "480p": 2.73,
+     "720p": 5.47,
+     "1080p": 10.95,
+     "2k": 20.53
+    },
+    "usd_payg_per_second_with_video": {
+     "480p": 0.0273,
+     "720p": 0.0547,
+     "1080p": 0.1095,
+     "2k": 0.2053
+    },
+    "ink_per_5_second_clip_with_video": {
+     "480p": 28,
+     "720p": 55,
+     "1080p": 110,
+     "2k": 206
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "480p": 0.0273,
+       "720p": 0.0547,
+       "1080p": 0.1095,
+       "2k": 0.2053
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0273,
+       "720p": 0.0547,
+       "1080p": 0.1095,
+       "2k": 0.2053
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "480p": 0.0263,
+       "720p": 0.0526,
+       "1080p": 0.1052,
+       "2k": 0.1973
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0263,
+       "720p": 0.0526,
+       "1080p": 0.1052,
+       "2k": 0.1973
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "480p": 0.0252,
+       "720p": 0.0504,
+       "1080p": 0.1009,
+       "2k": 0.1893
+      },
+      "usd_payg_per_second_with_video": {
+       "480p": 0.0252,
+       "720p": 0.0504,
+       "1080p": 0.1009,
+       "2k": 0.1893
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "480p",
+     "720p",
+     "1080p",
+     "2k"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "3:2",
+     "4:3",
+     "1:1",
+     "3:4",
+     "2:3",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 60
+    },
+    "references": {
+     "total": 40,
+     "images": 30,
+     "videos": 5,
+     "audio": 5
+    },
+    "reference_video_seconds": {
+     "max_total": 30
+    },
+    "frames": true,
+    "last_frame": false,
+    "sound_always": false,
+    "max_prompt_chars": 20000,
+    "adaptive_needs_first_frame": [
+     "480p",
+     "720p",
+     "1080p",
+     "2k"
+    ],
+    "reference_seconds": {
+     "video": {
+      "min": 3,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 3,
+      "max": 30,
+      "total": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "kling-4.0",
+   "object": "model",
+   "type": "video",
+   "label": "Kling 4.0",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "720p": true,
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "720p": 12.08,
+     "1080p": 18.09
+    },
+    "usd_payg_per_second": {
+     "720p": 0.1208,
+     "1080p": 0.1809
+    },
+    "ink_per_5_second_clip": {
+     "720p": 61,
+     "1080p": 91
+    },
+    "ink_per_second_with_video": {
+     "720p": 7.23,
+     "1080p": 10.85
+    },
+    "usd_payg_per_second_with_video": {
+     "720p": 0.0723,
+     "1080p": 0.1085
+    },
+    "ink_per_5_second_clip_with_video": {
+     "720p": 73,
+     "1080p": 109
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "720p": 0.1208,
+       "1080p": 0.1809
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0723,
+       "1080p": 0.1085
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "720p": 0.1161,
+       "1080p": 0.1739
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0695,
+       "1080p": 0.1043
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "720p": 0.1114,
+       "1080p": 0.1668
+      },
+      "usd_payg_per_second_with_video": {
+       "720p": 0.0667,
+       "1080p": 0.1001
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "720p",
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "1:1",
+     "9:16",
+     "adaptive"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 15,
+     "images": 10,
+     "videos": 5,
+     "audio": 0
+    },
+    "reference_video_seconds": {
+     "max_total": 30
+    },
+    "frames": true,
+    "sound_always": false,
+    "max_prompt_chars": 11000,
+    "adaptive_needs_first_frame": [
+     "720p",
+     "1080p"
+    ],
+    "reference_seconds": {
+     "video": {
+      "min": 3,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 0,
+      "max": 0,
+      "total": 0
+     }
+    }
+   }
   }
  ]
 }

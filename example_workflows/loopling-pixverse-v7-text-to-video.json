@@ -1,0 +1,331 @@
+{
+  "id": "92554dfe-34c7-5377-8bb6-93d51bbb55ce",
+  "revision": 0,
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LooplingVideo",
+      "pos": [
+        380,
+        80
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LooplingVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resolution",
+          "name": "resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "INT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "generate_audio",
+          "name": "generate_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "generate_audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "draft",
+          "name": "draft",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "draft"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "first_frame_url",
+          "name": "first_frame_url",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "first_frame_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "last_frame_url",
+          "name": "last_frame_url",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "last_frame_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_image_urls",
+          "name": "reference_image_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_image_urls"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_video_urls",
+          "name": "reference_video_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_video_urls"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "reference_audio_urls",
+          "name": "reference_audio_urls",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_audio_urls"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "generation_id",
+          "name": "generation_id",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "video_url",
+          "name": "video_url",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "pixverse-v7",
+        "A paper lantern drifts over a night harbour. Its warm light ripples on black water as fishing boats sway at their moorings; the camera dollies in slowly at water level. Soft waves and a distant bell.",
+        "480p",
+        "16:9",
+        4,
+        true,
+        -1,
+        false,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "model": "pixverse-v7",
+        "prompt": "A paper lantern drifts over a night harbour. Its warm light ripples on black water as fishing boats sway at their moorings; the camera dollies in slowly at water level. Soft waves and a distant bell.",
+        "resolution": "480p",
+        "aspect_ratio": "16:9",
+        "duration": 4,
+        "generate_audio": true,
+        "seed": -1,
+        "draft": false,
+        "first_frame_url": "",
+        "last_frame_url": "",
+        "reference_image_urls": "",
+        "reference_video_urls": "",
+        "reference_audio_urls": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "SaveVideo",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        520,
+        420
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "loopling/pixverse-v7",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "loopling/pixverse-v7",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        20,
+        80
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "PixVerse V7: text to video\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nWrite what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 4 s and 480p, the shortest and smallest PixVerse V7 makes, so a first run costs little. One clip runs up to 60 s; for more detail, set resolution to 720p, 1080p or 2k.\n\nPixVerse V7 takes text, a first frame, or up to 40 references (30 images, 5 videos, 5 audio). It takes no last frame, and always needs a prompt."
+      ],
+      "widgets_values_named": {
+        "text": "PixVerse V7: text to video\n\nPut your key in a file named loopling_api_key.txt in ComfyUI's user folder (keys: loopling.ai/developers/keys).\nWrite what happens, press Run.\nThe clip lands in output/loopling/.\n\nIt opens at 4 s and 480p, the shortest and smallest PixVerse V7 makes, so a first run costs little. One clip runs up to 60 s; for more detail, set resolution to 720p, 1080p or 2k.\n\nPixVerse V7 takes text, a first frame, or up to 40 references (30 images, 5 videos, 5 audio). It takes no last frame, and always needs a prompt."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0571428571428572,
+      "offset": [
+        36.75675675675677,
+        129.32432432432432
+      ]
+    }
+  },
+  "version": 0.4
+}
