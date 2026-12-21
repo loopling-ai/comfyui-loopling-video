@@ -291,6 +291,109 @@
    }
   },
   {
+   "id": "omni-1.2-flash",
+   "object": "model",
+   "type": "video",
+   "label": "Gemini Omni 1.2 Flash",
+   "endpoint": "/v1/video/generations",
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "720p": true,
+     "1080p": true,
+     "4k": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "720p": 5.35,
+     "1080p": 8.02,
+     "4k": 16.05
+    },
+    "usd_payg_per_second": {
+     "720p": 0.0535,
+     "1080p": 0.0802,
+     "4k": 0.1605
+    },
+    "ink_per_5_second_clip": {
+     "720p": 27,
+     "1080p": 41,
+     "4k": 81
+    },
+    "ink_per_second_with_video": {},
+    "usd_payg_per_second_with_video": {},
+    "ink_per_5_second_clip_with_video": {},
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_second": {
+       "720p": 0.0535,
+       "1080p": 0.0802,
+       "4k": 0.1605
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_second": {
+       "720p": 0.0514,
+       "1080p": 0.0771,
+       "4k": 0.1542
+      },
+      "usd_payg_per_second_with_video": {}
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_second": {
+       "720p": 0.0493,
+       "1080p": 0.074,
+       "4k": 0.148
+      },
+      "usd_payg_per_second_with_video": {}
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "aspect_ratios": [
+     "16:9",
+     "9:16"
+    ],
+    "duration_seconds": {
+     "min": 3,
+     "max": 15
+    },
+    "references": {
+     "total": 6,
+     "images": 6,
+     "videos": 0,
+     "audio": 0
+    },
+    "reference_video_seconds": {
+     "max_total": 0
+    },
+    "frames": true,
+    "sound_always": true,
+    "max_prompt_chars": 15000
+   }
+  },
+  {
    "id": "muse-video-2",
    "object": "model",
    "type": "video",
@@ -1441,6 +1544,85 @@
     "sound_always": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600
+   }
+  },
+  {
+   "id": "nano-banana-3",
+   "object": "model",
+   "type": "image",
+   "label": "Nano Banana 3",
+   "endpoint": "/v1/images/generations",
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "1K": 0.0258,
+     "2K": 0.0388
+    },
+    "ink_reserved_per_image": {
+     "1K": 3,
+     "2K": 4
+    },
+    "note": "One price an image by size; the prompt, the references and the thinking are included. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "1K": 0.0258,
+       "2K": 0.0388
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "1K": 0.0248,
+       "2K": 0.0372
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "1K": 0.0238,
+       "2K": 0.0357
+      }
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "1K",
+     "2K"
+    ],
+    "aspect_ratios": [
+     "1:1",
+     "1:4",
+     "1:8",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:1",
+     "4:3",
+     "4:5",
+     "5:4",
+     "8:1",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "auto",
+    "max_reference_images": 14,
+    "max_prompt_chars": 16000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": 7
    }
   }
  ]

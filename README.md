@@ -18,6 +18,7 @@ Read from the API when ComfyUI loads the nodes, so the dropdown lists a new mode
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Seedance 2.6 | `seedance-2.6` | 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | 720p, 1080p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | 720p, 1080p, 4K | 3–15 s | yes | 6 images | new clip | always |
 | Muse Video 2 | `muse-video-2` | 720p | 4–30 s | yes | 20 images | new clip | always |
 | Kling 4.5 | `kling-4.5` | 480p, 1080p | 3–45 s | yes | – | new clip | always |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
@@ -40,6 +41,7 @@ A request a model does not take stops in the node, before anything is sent, with
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | $0.7783 | 4–30 s |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | – | $0.0781 | $0.1571 | – | 4–30 s |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | $0.1605 | 3–15 s |
 | Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | 4–30 s |
 | Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | 3–45 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
@@ -50,7 +52,7 @@ A request a model does not take stops in the node, before anything is sent, with
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 20, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 21, 2026.
 <!-- prices:end -->
 
 Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, and for volume, see [every price](https://loopling.ai/developers/pricing).
@@ -145,6 +147,7 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 | --- | --- | ---: | --- | --- |
 | Seedance 2.6 | `seedance-2.6` | $0.1945 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0781 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
@@ -155,7 +158,7 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 
-The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 20, 2026.
+The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 21, 2026.
 <!-- prices:end -->
 
 MIT licensed. loopling is an independent API provider, not affiliated with the models' makers.
