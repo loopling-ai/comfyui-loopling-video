@@ -221,7 +221,7 @@ def render_siblings(models: list[dict], own: str, day: str, omit: str = "") -> s
     if "node" not in left_out:
         tail.append(f"All of them as ComfyUI nodes: [{NODE_REPO}]({ORG}/{NODE_REPO}).")
     if "film" not in left_out:
-        tail.append(f"The finished film from one brief, on the same key: [Studio 1]({ORG}/{FILM_REPO}).")
+        tail.append(f"The finished film from one brief, on the same key: [Studio 1.1]({ORG}/{FILM_REPO}).")
     tail.append(source_line(day))
     return "\n".join([
         "| Model | `model` | From, per second | Length | Code |",
