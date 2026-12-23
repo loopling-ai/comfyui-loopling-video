@@ -1921,7 +1921,7 @@
     "max_reference_bytes": 25165824,
     "max_total_reference_bytes": 25165824,
     "outputs": 1,
-    "retention_days": 7
+    "retention_days": null
    }
   }
  ]
