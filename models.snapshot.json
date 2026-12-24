@@ -437,6 +437,7 @@
    "available": true,
    "availability": {
     "resolutions": {
+     "480p": true,
      "720p": true,
      "1080p": true
     }
@@ -444,26 +445,32 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
+     "480p": 3.84,
      "720p": 7.81,
      "1080p": 15.71
     },
     "usd_payg_per_second": {
+     "480p": 0.0384,
      "720p": 0.0781,
      "1080p": 0.1571
     },
     "ink_per_5_second_clip": {
+     "480p": 20,
      "720p": 40,
      "1080p": 79
     },
     "ink_per_second_with_video": {
+     "480p": 2.36,
      "720p": 4.65,
      "1080p": 9.35
     },
     "usd_payg_per_second_with_video": {
+     "480p": 0.0236,
      "720p": 0.0465,
      "1080p": 0.0935
     },
     "ink_per_5_second_clip_with_video": {
+     "480p": 24,
      "720p": 47,
      "1080p": 94
     },
@@ -474,10 +481,12 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
+       "480p": 0.0384,
        "720p": 0.0781,
        "1080p": 0.1571
       },
       "usd_payg_per_second_with_video": {
+       "480p": 0.0236,
        "720p": 0.0465,
        "1080p": 0.0935
       }
@@ -487,10 +496,12 @@
       "from_usd_topups_30d": 1000,
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
+       "480p": 0.0369,
        "720p": 0.0751,
        "1080p": 0.151
       },
       "usd_payg_per_second_with_video": {
+       "480p": 0.0227,
        "720p": 0.0447,
        "1080p": 0.0899
       }
@@ -500,10 +511,12 @@
       "from_usd_topups_30d": 5000,
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
+       "480p": 0.0354,
        "720p": 0.072,
        "1080p": 0.1449
       },
       "usd_payg_per_second_with_video": {
+       "480p": 0.0218,
        "720p": 0.0429,
        "1080p": 0.0862
       }
@@ -513,6 +526,7 @@
    },
    "constraints": {
     "resolutions": [
+     "480p",
      "720p",
      "1080p"
     ],
@@ -543,6 +557,7 @@
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600,
     "adaptive_needs_first_frame": [
+     "480p",
      "720p",
      "1080p"
     ],
@@ -647,6 +662,7 @@
      "max_total": 0
     },
     "frames": true,
+    "last_frame": false,
     "sound_always": true,
     "max_prompt_chars": 10000
    }
