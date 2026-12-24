@@ -16,7 +16,6 @@ user folder, or api_key.txt in this folder), so it never lands in a saved or sha
 
 from __future__ import annotations
 
-import asyncio
 from io import BytesIO
 
 from typing_extensions import override
@@ -70,15 +69,10 @@ async def _run(body: dict, poll_seconds: float = 5.0) -> tuple[InputImpl.VideoFr
         if bar is not None and isinstance(gen.get("progress"), (int, float)):
             bar.update_absolute(int(gen["progress"]), 100)
 
-    created = await asyncio.to_thread(client.submit, body)
-    gen = await asyncio.to_thread(client.wait, created["id"], poll_seconds, 1800.0, on_progress)
-    video = gen.get("video") or {}
-    if not video.get("url"):
-        raise LooplingError(f"Generation {created['id']} succeeded without a clip; read it again in a moment.")
-    data = await asyncio.to_thread(client.download, video["url"])
+    generation_id, url, data = await client.make(body, poll_seconds, on_progress=on_progress)
     if bar is not None:
         bar.update_absolute(100, 100)
-    return InputImpl.VideoFromFile(BytesIO(data)), created["id"], video["url"]
+    return InputImpl.VideoFromFile(BytesIO(data)), generation_id, url
 
 
 _OUTPUTS = [

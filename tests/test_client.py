@@ -5,12 +5,18 @@
 
 from __future__ import annotations
 
+import asyncio
+import http.client
 import importlib.util
+import io
+import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 PACK = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("loopling_client", PACK / "loopling_client.py")
@@ -124,6 +130,154 @@ class SafetyTests(unittest.TestCase):
         for bad in ("../me", "vgen_1/../../me", "", "vgen 1"):
             with self.assertRaises(client_mod.LooplingError):
                 c.get(bad)
+
+
+
+BODY = {"model": "seedance-2.6", "prompt": "a kite", "duration": 5, "resolution": "720p"}
+LINK = "https://loopling.ai/files/clip.mp4"
+
+
+def refusal(status: int, code: str = "", headers: dict | None = None) -> urllib.error.HTTPError:
+    raw = json.dumps({"error": {"type": "x", "code": code, "message": "Told by the API."}}).encode() if code else b"<html>Bad gateway</html>"
+    return urllib.error.HTTPError("https://loopling.ai/v1", status, "x", headers or {}, io.BytesIO(raw))
+
+
+class FakeApi:
+    """Stands where the opener stands: gives the scripted answers in order, and keeps what was sent."""
+
+    def __init__(self, *answers):
+        self.answers, self.sent = list(answers), []
+
+    def open(self, req, timeout=None):
+        self.sent.append((req.get_method(), req.full_url, req.get_header("Idempotency-key"), timeout))
+        answer = self.answers.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return io.BytesIO(json.dumps(answer).encode())
+
+    def keys(self) -> list[str]:
+        return [key for method, _, key, _ in self.sent if method == "POST"]
+
+
+ORDERED = {"id": "vgen_1", "status": "queued"}
+RUNNING = {"id": "vgen_1", "status": "processing", "progress": 40}
+DONE = {"id": "vgen_1", "status": "succeeded", "video": {"url": LINK}}
+
+
+class OrderTests(unittest.TestCase):
+    """One press of Run is one clip, whatever becomes of a read, an answer or the wait."""
+
+    def setUp(self):
+        client_mod._UNFINISHED.clear()
+        self.slept: list[float] = []
+
+    def client(self, *answers) -> tuple:
+        c = client_mod.LooplingClient("lpl_x")
+        c._api, c.sleep = FakeApi(*answers), self.slept.append
+        c.download = lambda url: b"mp4"
+        return c, c._api
+
+    def press(self, c, **kw):
+        kw.setdefault("poll_seconds", 5.0)
+        return asyncio.run(c.make(dict(BODY), **kw))
+
+    def refused(self, c, **kw):
+        with self.assertRaises(client_mod.LooplingError) as ctx:
+            self.press(c, **kw)
+        return ctx.exception
+
+    def test_a_read_that_fails_is_read_again(self):
+        bad = [refusal(502), refusal(503, "rate_limiter_unavailable", {"Retry-After": "20"}), http.client.RemoteDisconnected("closed"), TimeoutError("timed out")]
+        c, api = self.client(ORDERED, RUNNING, *bad, RUNNING, DONE)
+        self.assertEqual(self.press(c), ("vgen_1", LINK, b"mp4"))
+        self.assertEqual(len(api.keys()), 1)
+        self.assertIn(20.0, self.slept)
+
+    def test_a_submit_with_no_answer_goes_again_under_its_key(self):
+        c, api = self.client(http.client.RemoteDisconnected("closed"), refusal(502), refusal(409, "idempotency_conflict"), ORDERED, DONE)
+        self.assertEqual(self.press(c)[0], "vgen_1")
+        self.assertEqual(len(api.keys()), 4)
+        self.assertEqual(len(set(api.keys())), 1)
+        self.assertGreaterEqual(min(t for m, _, _, t in api.sent if m == "POST"), 120)
+
+    def test_the_same_inputs_go_on_with_the_clip_already_ordered(self):
+        c, api = self.client(ORDERED, *[refusal(502) for _ in range(40)])
+        first = self.refused(c, timeout_seconds=60)
+        self.assertIn("vgen_1", str(first))
+        self.assertIn("run the same inputs again", str(first))
+        self.assertNotIn("nothing was charged", str(first))
+        c2, api2 = self.client(ORDERED, DONE, ORDERED, DONE)
+        self.press(c2)
+        self.assertEqual(api2.keys(), api.keys()[-1:])
+        self.press(c2)  # the clip is here: the next press is a clip of its own
+        self.assertNotEqual(api2.keys()[0], api2.keys()[1])
+
+    def test_a_download_that_fails_orders_nothing_new(self):
+        c, api = self.client(ORDERED, DONE, ORDERED, DONE)
+
+        def cut(url):
+            raise client_mod.LooplingError("Could not download the clip", code="download_failed")
+
+        c.download = cut
+        self.refused(c)
+        c.download = lambda url: b"mp4"
+        self.press(c)
+        self.assertEqual(len(set(api.keys())), 1)
+
+    def test_a_cancelled_run_leaves_its_order_to_the_next_press(self):
+        c, api = self.client(ORDERED, DONE)
+        real = c.wait
+
+        def cancelled(*a):
+            raise asyncio.CancelledError()
+
+        c.wait = cancelled
+        with self.assertRaises(asyncio.CancelledError):
+            self.press(c)
+        c.wait = real
+        api.answers[:] = [ORDERED, DONE]
+        self.press(c)
+        self.assertEqual(len(set(api.keys())), 1)
+
+    def test_the_apis_last_word_ends_the_order(self):
+        for answers in (
+            [refusal(422, "content_rejected")],
+            [refusal(503, "provider_unavailable")],
+            [refusal(402, "insufficient_ink")],
+            [ORDERED, {"id": "vgen_1", "status": "failed", "error": {"code": "provider_error", "message": "It failed."}}],
+        ):
+            c, api = self.client(*answers, ORDERED, DONE)
+            self.refused(c)
+            self.press(c)
+            self.assertEqual(len(set(api.keys())), 2, answers)
+
+    def test_two_nodes_with_the_same_inputs_are_two_orders(self):
+        c, api = self.client()
+
+        async def both():
+            api.answers[:] = [ORDERED, ORDERED, DONE, DONE]
+            await asyncio.gather(c.make(dict(BODY)), c.make(dict(BODY)))
+
+        asyncio.run(both())
+        self.assertEqual(len(set(api.keys())), 2)
+
+    def test_the_wait_is_as_long_as_it_says(self):
+        now = [0.0]
+        c, api = self.client(ORDERED, *[RUNNING] * 400)
+        c.sleep = lambda seconds: now.__setitem__(0, now[0] + seconds)
+        with mock.patch.object(client_mod.time, "monotonic", lambda: now[0]):
+            self.refused(c, timeout_seconds=600)
+        self.assertAlmostEqual(now[0], 600, delta=10)
+
+    def test_what_a_press_with_no_answer_says(self):
+        c, _ = self.client(*[refusal(502) for _ in range(4)])
+        self.assertIn("If the clip was ordered, it is rendering", str(self.refused(c)))
+        c, _ = self.client(*[refusal(429, "rate_limit_exceeded") for _ in range(4)])
+        self.assertNotIn("rendering", str(self.refused(c)))
+
+    def test_a_revoked_key_says_that_the_clip_renders_on(self):
+        c, _ = self.client(ORDERED, refusal(401, "invalid_api_key"))
+        self.assertIn("vgen_1 renders on", str(self.refused(c)))
 
 
 if __name__ == "__main__":

@@ -137,6 +137,7 @@ The node stops with one sentence saying what to do:
 | *The model's content check refused this request* | The model's own check refused the prompt or an input, and names which when it can. Nothing is charged. |
 | *The field "duration" needs fixing* | The API refused a value; the sentence gives what it takes. |
 | *The model is busy or unavailable right now* | Nothing is charged; try again in a few minutes. |
+| *Could not reach loopling*, *No clip after 1800 s*, *Could not download the clip* | The clip may be rendering. Run the same inputs again, with ComfyUI still open: the node goes on with that clip, and it isn't ordered or charged twice. |
 
 ## Developing
 
