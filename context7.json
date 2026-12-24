@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "loopling Video for ComfyUI",
+  "description": "ComfyUI nodes for video on one loopling API key: text, frames or references to video, edit or extend a clip, and promote a Seedance 2.5 draft.",
+  "excludeFolders": [
+    "scripts",
+    ".github",
+    "tests",
+    "example_workflows"
+  ],
+  "rules": [
+    "Install with: comfy node install loopling-video. Restart ComfyUI after it.",
+    "Put the key alone in ComfyUI/user/loopling_api_key.txt. The LOOPLING_API_KEY environment variable is not read, and the key never goes in a workflow.",
+    "Connect the video output to the core Save Video node.",
+    "The model list, limits and prices come from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them.",
+    "A failed clip is not charged.",
+    "Only Seedance 2.5 makes drafts. Promote one to 1080p or 4k within 14 days."
+  ]
+}
