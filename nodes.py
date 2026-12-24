@@ -84,7 +84,7 @@ async def _run(body: dict, poll_seconds: float = 5.0) -> tuple[InputImpl.VideoFr
 _OUTPUTS = [
     IO.Video.Output(display_name="video"),
     IO.String.Output(display_name="generation_id", tooltip="vgen_… : read it again with GET /v1/video/generations/{id}."),
-    IO.String.Output(display_name="video_url", tooltip="A signed link to the MP4, valid for 15 minutes."),
+    IO.String.Output(display_name="video_url", tooltip="A signed link to the MP4, valid for 7 days."),
 ]
 
 

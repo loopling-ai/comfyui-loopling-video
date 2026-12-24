@@ -219,7 +219,7 @@ class LooplingClient:
             waited += poll_seconds
 
     def download(self, url: str) -> bytes:
-        """The clip's bytes. `video.url` is a signed link valid for 15 minutes: no key is sent to it."""
+        """The clip's bytes. `video.url` is a signed link valid for 7 days: no key is sent to it."""
         if not self.download_allowed(url):
             raise LooplingError("The clip's link is not on loopling's file storage, so it was not downloaded.", code="download_refused")
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})

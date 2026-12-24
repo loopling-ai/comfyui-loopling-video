@@ -69,7 +69,7 @@ Billed per delivered second from a prepaid balance, rounded up to the cent once 
 | **loopling Edit or Extend Video** | Change what is in a clip (edit), or continue it (extend). Lists only the models that do one of them. | `video`, `generation_id`, `video_url` |
 | **loopling Promote Draft** | Renders a draft again at 1080p or 4k, with the draft's own prompt and seconds, within 14 days. | `video`, `generation_id`, `video_url` |
 
-`video` plugs into the core **Save Video** node. `video_url` is a signed link to the MP4, valid for 15 minutes, so it can feed the edit and extend node.
+`video` plugs into the core **Save Video** node. `video_url` is a signed link to the MP4, valid for 7 days, so it can feed the edit and extend node.
 
 ## Install
 
