@@ -1,7 +1,7 @@
 [project]
 name = "loopling-video"
-description = "PixVerse V7, Kling 4.0 and 4.5, Seedance 2.6, 2.5 and 2.0, Muse Video 2, HappyWan and MAGI-2 video in ComfyUI through the loopling API: text, frames or references to video, edit, extend, and a 480p draft you promote to 1080p or 4k. The model list and each model's limits are read from the API."
-version = "0.2.5"
+description = "AI video generator for ComfyUI on the loopling video API: text to video, image to video, reference to video, first and last frame, video edit and extend, with Seedance 2.6, Seedance 2.5, Seedance 2.0, Kling 4.5, Kling 4.0, HappyWan, MAGI-2, Gemini Omni 1.2 Flash, PixVerse V7 and Muse Video 2. Make a 480p draft and promote it to 1080p or 4K. AI video generation with one key: the model list and each model's limits are read from the API."
+version = "0.2.6"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []

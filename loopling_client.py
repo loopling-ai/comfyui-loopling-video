@@ -25,7 +25,7 @@ DEFAULT_BASE_URL = "https://loopling.ai/v1"
 USER_KEY_FILE_NAME = "loopling_api_key.txt"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
 KEYS_PAGE = "https://loopling.ai/developers/keys"
-USER_AGENT = "loopling-comfyui/0.2.5"
+USER_AGENT = "loopling-comfyui/0.2.6"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
