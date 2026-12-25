@@ -7,6 +7,10 @@
    "type": "video",
    "label": "PixVerse V7",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -174,6 +178,10 @@
    "type": "video",
    "label": "Gemini Omni 1.2 Flash",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -277,6 +285,10 @@
    "type": "video",
    "label": "Seedance 2.6",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -429,6 +441,10 @@
    "type": "video",
    "label": "Seedance 2.6 Flash",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -581,6 +597,10 @@
    "type": "video",
    "label": "Muse Video 2",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -673,6 +693,10 @@
    "type": "video",
    "label": "Kling 4.5",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -772,6 +796,10 @@
    "type": "video",
    "label": "Kling 4.0",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -904,6 +932,10 @@
    "type": "video",
    "label": "Seedance 2.0 Mini",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -1025,6 +1057,10 @@
    "type": "video",
    "label": "HappyWan",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "edit"
@@ -1170,6 +1206,10 @@
    "type": "video",
    "label": "MAGI-2",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate"
    ],
@@ -1286,6 +1326,10 @@
    "type": "video",
    "label": "Seedance 2.5 Flash",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -1411,6 +1455,10 @@
    "type": "video",
    "label": "Seedance 2.5",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -1588,6 +1636,10 @@
    "type": "video",
    "label": "Seedance 2.0",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
@@ -1746,6 +1798,10 @@
    "type": "video",
    "label": "Seedance 2.0 Fast",
    "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
    "tasks": [
     "generate",
     "extend",
