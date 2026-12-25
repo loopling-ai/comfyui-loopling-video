@@ -16,7 +16,6 @@ user folder, or api_key.txt in this folder), so it never lands in a saved or sha
 
 from __future__ import annotations
 
-import asyncio
 from io import BytesIO
 
 from typing_extensions import override
@@ -32,6 +31,7 @@ from .loopling_client import (
     fetch_public_json,
     resolve_api_key,
     resolve_base_url,
+    this_press,
 )
 from .loopling_models import PreflightError, check_task, load_catalog, prepare_request
 
@@ -53,6 +53,22 @@ def _checked(build):
         raise LooplingError(str(err), code=err.code) from None
 
 
+def _stop_if_cancelled() -> None:
+    """ComfyUI's Cancel, met on every turn of the wait: most lanes report no percent, and only a percent takes the
+    progress bar to it. From ComfyUI 0.48 the Cancel of a press whose nodes all wait stands on its run alone."""
+    import comfy.model_management as mm
+
+    try:
+        from server import PromptServer
+
+        runs = PromptServer.instance.prompt_queue.interrupt_prompt.__self__.runs
+        cancelled = any(run.interrupted for run in runs if run.prompt_id == this_press())
+    except Exception:  # noqa: BLE001 - ComfyUI up to 0.47: one press at a time, one flag
+        cancelled = mm.processing_interrupted()
+    if cancelled:
+        raise mm.InterruptProcessingException()
+
+
 def _progress_bar():
     try:
         import comfy.utils
@@ -67,18 +83,15 @@ async def _run(body: dict, poll_seconds: float = 5.0) -> tuple[InputImpl.VideoFr
     bar = _progress_bar()
 
     def on_progress(gen: dict) -> None:
+        if bar is not None:
+            _stop_if_cancelled()
         if bar is not None and isinstance(gen.get("progress"), (int, float)):
             bar.update_absolute(int(gen["progress"]), 100)
 
-    created = await asyncio.to_thread(client.submit, body)
-    gen = await asyncio.to_thread(client.wait, created["id"], poll_seconds, 1800.0, on_progress)
-    video = gen.get("video") or {}
-    if not video.get("url"):
-        raise LooplingError(f"Generation {created['id']} succeeded without a clip; read it again in a moment.")
-    data = await asyncio.to_thread(client.download, video["url"])
+    generation_id, url, data = await client.make(body, poll_seconds, on_progress=on_progress)
     if bar is not None:
         bar.update_absolute(100, 100)
-    return InputImpl.VideoFromFile(BytesIO(data)), created["id"], video["url"]
+    return InputImpl.VideoFromFile(BytesIO(data)), generation_id, url
 
 
 _OUTPUTS = [

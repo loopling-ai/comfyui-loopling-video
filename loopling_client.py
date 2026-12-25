@@ -6,6 +6,9 @@ Every error a person can act on is turned into one plain sentence (`LooplingErro
 
 from __future__ import annotations
 
+import asyncio
+import hashlib
+import http.client
 import json
 import re
 import time
@@ -22,9 +25,17 @@ DEFAULT_BASE_URL = "https://loopling.ai/v1"
 USER_KEY_FILE_NAME = "loopling_api_key.txt"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
 KEYS_PAGE = "https://loopling.ai/developers/keys"
-USER_AGENT = "loopling-comfyui/0.2.4"
+USER_AGENT = "loopling-comfyui/0.2.5"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
+
+# The API may read an edit's or an extension's source for two minutes before it answers a submit.
+SUBMIT_TIMEOUT = 150.0
+PAUSE_SECONDS = 5.0
+PICK_UP = "run the same inputs again, with ComfyUI still open, and this node goes on with that clip; it is not ordered or charged twice."
+
+# The orders of this ComfyUI session: what was asked -> {its Idempotency-Key: (the press that ordered it, is its clip here)}.
+_UNFINISHED: dict[str, dict[str, tuple[Optional[str], bool]]] = {}
 
 # A finished clip's `video.url` is a short-lived signed link on the API's file storage. Downloads go only there, or to
 # the origin of the API base itself, over https (the base's own scheme when a test passes another base),
@@ -38,10 +49,12 @@ GENERATION_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 class LooplingError(RuntimeError):
     """One sentence a person can act on, plus the API's own code when there is one."""
 
-    def __init__(self, message: str, code: Optional[str] = None, status: Optional[int] = None):
+    def __init__(self, message: str, code: Optional[str] = None, status: Optional[int] = None, again: Optional[float] = None, over: bool = False):
         super().__init__(message)
         self.code = code
         self.status = status
+        self.again = again  # seconds to wait before the same request is worth sending again; None: it would get the same answer
+        self.over = over  # the API's last word on this order: the next press is an order of its own
 
 
 def key_files() -> list[Path]:
@@ -68,7 +81,10 @@ def resolve_api_key(explicit: str = "") -> str:
         except (OSError, UnicodeDecodeError):
             text = ""
         if text:
-            return text.splitlines()[0].strip()
+            key = text.splitlines()[0].strip()
+            if not key.isascii():
+                raise LooplingError(f"The key file {path} holds characters that no key has. Paste the key again, alone. Keys: {KEYS_PAGE}", code="invalid_api_key")
+            return key
     raise LooplingError(
         f"No loopling API key. Put the key alone in a text file at {files[0]} and run again. "
         f"Since 0.2.2 the key is read from a file; the LOOPLING_API_KEY environment variable is not read. "
@@ -80,6 +96,33 @@ def resolve_api_key(explicit: str = "") -> str:
 def resolve_base_url(explicit: str = "") -> str:
     """The API's address: always loopling.ai, unless a test passes another."""
     return (explicit or DEFAULT_BASE_URL).strip().rstrip("/")
+
+
+def this_press() -> Optional[str]:
+    """ComfyUI's id of the press of Run this node works in; None outside ComfyUI."""
+    try:
+        from comfy_execution.utils import get_executing_context
+
+        return get_executing_context().prompt_id
+    except Exception:  # noqa: BLE001 - outside ComfyUI
+        return None
+
+
+def clip_was_taken(press_id: str, here: bool) -> Optional[bool]:
+    """Did that press end with its clips in the graph? None while it runs; False when it was cancelled or any node of it
+    failed: ComfyUI then drops what its other nodes held, a clip that was finished and downloaded too."""
+    if press_id == this_press():
+        return None
+    try:
+        from server import PromptServer
+
+        queue = PromptServer.instance.prompt_queue
+        if any(item[1] == press_id for item in queue.get_current_queue()[0]):
+            return None
+        past = queue.get_history(prompt_id=press_id).get(press_id)
+        return bool(past["status"]["completed"]) if past else here  # (no entry: somebody cleared ComfyUI's history)
+    except Exception:  # noqa: BLE001 - ComfyUI's executor without its server
+        return here
 
 
 def plain_error(status: int, body: Any) -> LooplingError:
@@ -97,13 +140,29 @@ def plain_error(status: int, body: Any) -> LooplingError:
         text = f"The model's content check refused this request{where}. {message} Change it and run again."
     elif status == 429:
         text = f"Too many requests right now. {message}"
-    elif status in (502, 503):
+    elif code in ("provider_error", "provider_unavailable"):
         text = f"The model is busy or unavailable right now; nothing was charged. {message} Try again in a few minutes."
+    elif status >= 500:
+        text = f"loopling did not answer (HTTP {status})."
     elif status == 400 and param:
         text = f"The field \"{param}\" needs fixing: {message}"
     else:
         text = message
     return LooplingError(text, code=code, status=status)
+
+
+def seconds_to_wait(status: int, code: Optional[str], retry_after: Optional[str]) -> Optional[float]:
+    """How long to wait before the same request is worth sending again; None when it would get the same answer."""
+    if code in ("content_rejected", "provider_error", "provider_unavailable"):
+        return None  # a submit's last word: its key now belongs to a generation that failed
+    if code == "content_check_limit":
+        return None  # up to an hour's pause: the person reads it now, nothing was ordered
+    if status != 429 and status < 500 and code != "idempotency_conflict":  # (the conflict: a copy of this very submit is still being read)
+        return None
+    try:
+        return min(max(float(retry_after or 0), PAUSE_SECONDS), 60.0)
+    except ValueError:
+        return PAUSE_SECONDS
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -139,6 +198,7 @@ class LooplingClient:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self._api = urllib.request.build_opener(_NoRedirect)
+        self.sleep: Callable[[float], None] = time.sleep  # (a test passes the time itself)
 
     def download_allowed(self, url: str) -> bool:
         """https on the signed-link storage, or the API base's own origin."""
@@ -149,7 +209,7 @@ class LooplingClient:
             return True
         return target.scheme == "https" and host.endswith(SIGNED_LINK_HOST_SUFFIX)
 
-    def _request(self, method: str, path: str, body: Optional[dict] = None, headers: Optional[dict] = None) -> Any:
+    def _request(self, method: str, path: str, body: Optional[dict] = None, headers: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         url = f"{self.base_url}{path}"
         data = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(url, data=data, method=method)
@@ -161,22 +221,44 @@ class LooplingClient:
         for name, value in (headers or {}).items():
             req.add_header(name, value)
         try:
-            with self._api.open(req, timeout=self.timeout) as resp:
-                raw = resp.read()
-                return json.loads(raw.decode("utf-8")) if raw else None
+            with self._api.open(req, timeout=timeout or self.timeout) as resp:
+                answer = json.loads(resp.read().decode("utf-8") or "null")
+                if not isinstance(answer, dict):
+                    raise ValueError("an empty answer")
+                return answer
         except urllib.error.HTTPError as http_err:
-            raw = http_err.read()
             try:
-                parsed = json.loads(raw.decode("utf-8"))
-            except (ValueError, UnicodeDecodeError):
+                parsed = json.loads(http_err.read().decode("utf-8"))
+            except (OSError, http.client.HTTPException, ValueError):
                 parsed = None
-            raise plain_error(http_err.code, parsed) from None
-        except urllib.error.URLError as url_err:
-            raise LooplingError(f"Could not reach {self.base_url}: {url_err.reason}", code="network_error") from None
+            err = plain_error(http_err.code, parsed)
+            err.again = seconds_to_wait(http_err.code, err.code, http_err.headers.get("Retry-After") if http_err.headers else None)
+            raise err from None
+        except (OSError, http.client.HTTPException, ValueError) as net_err:  # no answer, or one cut short
+            reason = getattr(net_err, "reason", None) or net_err or type(net_err).__name__
+            raise LooplingError(f"Could not reach {self.base_url}: {reason}.", code="network_error", again=PAUSE_SECONDS) from None
 
-    def submit(self, body: dict, idempotency_key: Optional[str] = None) -> dict:
+    def submit(self, body: dict, idempotency_key: Optional[str] = None, on_progress: Optional[Callable[[dict], None]] = None) -> dict:
+        """Order the clip. No answer is no refusal: the same request goes again under the same key, and the API makes one clip of it."""
         key = idempotency_key or f"comfyui-{uuid.uuid4()}"
-        return self._request("POST", "/video/generations", body, {"Idempotency-Key": key})
+        unanswered = False  # a try the API may have taken
+        for left in (3, 2, 1, 0):
+            try:
+                return self._request("POST", "/video/generations", body, {"Idempotency-Key": key}, timeout=max(self.timeout, SUBMIT_TIMEOUT))
+            except LooplingError as err:
+                unanswered = unanswered or (err.again is not None and err.code in (None, "network_error", "idempotency_conflict", "internal_error"))
+                if err.again is None and not unanswered:
+                    err.over = True
+                    raise
+                if err.again is None or not left:
+                    if not unanswered:
+                        raise  # refused at the door, in the API's words
+                    lost = "If the clip was ordered, it is" if err.again is not None else "An earlier try of this press had no answer; if it was taken, its clip is"
+                    raise LooplingError(f"{err} {lost} rendering: {PICK_UP}", code=err.code, status=err.status) from None
+                self.sleep(err.again)
+                if on_progress:
+                    on_progress({})  # (a Cancel is met here too, not after the last try)
+        raise AssertionError("unreachable")
 
     def get(self, generation_id: str) -> dict:
         if not GENERATION_ID.match(generation_id or ""):
@@ -189,12 +271,21 @@ class LooplingClient:
         poll_seconds: float = 5.0,
         timeout_seconds: float = 1800.0,
         on_progress: Optional[Callable[[dict], None]] = None,
-        sleep: Callable[[float], None] = time.sleep,
     ) -> dict:
-        """Poll until the generation ends; return it when it succeeded, raise a plain sentence otherwise."""
-        waited = 0.0
+        """Poll until the generation ends; return it when it succeeded, raise a plain sentence otherwise.
+
+        A read that fails says nothing about the clip, which renders on: it is read again until the time is up."""
+        waited, failed, trouble = 0.0, 0, ""
         while True:
-            gen = self.get(generation_id)
+            asked, gen, pause = time.monotonic(), {}, poll_seconds
+            try:
+                gen = self.get(generation_id)
+                failed, trouble = 0, ""
+            except LooplingError as err:
+                if err.again is None:
+                    raise LooplingError(f"{err} Generation {generation_id} renders on.", code=err.code, status=err.status) from None
+                failed += 1
+                trouble, pause = f" The last read failed: {err}", max(err.again, min(poll_seconds * failed, 30.0))
             if on_progress:
                 on_progress(gen)
             status = gen.get("status")
@@ -206,17 +297,17 @@ class LooplingClient:
                     where = f" (it flagged: {err['param']})" if err.get("param") else ""
                     message = err.get("message", "")
                     tail = "" if "nothing was charged" in message.lower() else " Nothing was charged."
-                    raise LooplingError(f"The model's content check refused this clip{where}. {message}{tail}".strip(), code="content_rejected")
+                    raise LooplingError(f"The model's content check refused this clip{where}. {message}{tail}".strip(), code="content_rejected", over=True)
                 reason = err.get("message") or f"The generation ended {status}."
                 tail = "" if "nothing was charged" in reason.lower() else "; nothing was charged"
-                raise LooplingError(f"{reason} Generation {generation_id}{tail}.", code=err.get("code") or status)
+                raise LooplingError(f"{reason} Generation {generation_id}{tail}.", code=err.get("code") or status, over=True)
             if waited >= timeout_seconds:
                 raise LooplingError(
-                    f"Still rendering after {int(timeout_seconds)} s. It keeps going: read generation {generation_id} later.",
+                    f"No clip after {int(timeout_seconds)} s. Generation {generation_id} keeps going: {PICK_UP}{trouble}",
                     code="poll_timeout",
                 )
-            sleep(poll_seconds)
-            waited += poll_seconds
+            waited += pause + time.monotonic() - asked
+            self.sleep(pause)
 
     def download(self, url: str) -> bytes:
         """The clip's bytes. `video.url` is a signed link valid for 7 days: no key is sent to it."""
@@ -226,9 +317,63 @@ class LooplingClient:
         opener = urllib.request.build_opener(_CheckedRedirect(self.download_allowed))
         try:
             with opener.open(req, timeout=max(self.timeout, 300)) as resp:
-                return resp.read()
-        except urllib.error.URLError as url_err:
-            raise LooplingError(f"Could not download the clip: {url_err}", code="download_failed") from None
+                data = resp.read()
+                if not data:
+                    raise OSError("an empty file")
+                return data
+        except (OSError, http.client.HTTPException) as net_err:
+            raise LooplingError(f"Could not download the clip ({net_err or type(net_err).__name__}): {PICK_UP}", code="download_failed") from None
+
+    async def make(
+        self,
+        body: dict,
+        poll_seconds: float = 5.0,
+        timeout_seconds: float = 1800.0,
+        on_progress: Optional[Callable[[dict], None]] = None,
+    ) -> tuple[str, str, bytes]:
+        """One press of Run: order the clip, wait for it, download it. Returns its id, its link and its bytes.
+
+        An order belongs to its press until that press has ended well by ComfyUI's own history. One that was cancelled,
+        that waited too long or in which any node failed leaves its keys behind, for a finished clip too, since ComfyUI
+        drops what the other nodes of such a press held; the same inputs run again go on with the clip already ordered,
+        for the API answers a used key with the generation it started. A refusal or a failed clip ends the key, and so
+        does a press that ended well: the next one is an order of its own. Two nodes with the same inputs, running side
+        by side, are two orders. Outside ComfyUI a clip that is here ends its key."""
+        asked = hashlib.sha256(json.dumps([self.base_url, self.api_key, body], sort_keys=True).encode("utf-8")).hexdigest()
+        me, orders, key = this_press(), _UNFINISHED.setdefault(asked, {}), None
+        for old, (press_id, was_here) in list(orders.items()):
+            taken = clip_was_taken(press_id, was_here) if press_id else False
+            if taken:
+                del orders[old]
+            elif taken is False and key is None:
+                key = old
+        key = key or f"comfyui-{uuid.uuid4()}"
+        if me:
+            orders[key] = (me, False)
+        else:
+            orders.pop(key, None)
+        here = over = False
+        try:
+            generation_id = (await asyncio.to_thread(self.submit, body, key, on_progress))["id"]
+            gen = await asyncio.to_thread(self.wait, generation_id, poll_seconds, timeout_seconds, on_progress)
+            url = (gen.get("video") or {}).get("url")
+            if gen.get("result_expired"):
+                raise LooplingError(f"The clip of generation {generation_id} is no longer on loopling. Run again to order a new one.", code="result_expired", over=True)
+            if not url:
+                raise LooplingError(f"Generation {generation_id} succeeded without a clip: {PICK_UP}")
+            data = await asyncio.to_thread(self.download, url)
+            here = True
+            return generation_id, url, data
+        except LooplingError as err:
+            over = err.over
+            raise
+        finally:
+            if over:
+                orders.pop(key, None)
+            elif me and orders.get(key, (me, False))[0] == me:  # (not when a later press has gone on with it)
+                orders[key] = (me, here)
+            elif not me and not here:
+                orders[key] = (None, False)
 
 
 def url_list(text: str) -> list[str]:
