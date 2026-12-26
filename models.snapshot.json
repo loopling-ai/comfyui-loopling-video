@@ -11,6 +11,15 @@
     "openai-video",
     "openai"
    ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
+   ],
    "tasks": [
     "generate"
    ],
@@ -151,6 +160,8 @@
     "frames": true,
     "last_frame": false,
     "sound_always": false,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 20000,
     "adaptive_needs_first_frame": [
      "480p",
@@ -181,6 +192,13 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate"
@@ -275,7 +293,10 @@
      "max_total": 0
     },
     "frames": true,
+    "last_frame_max_seconds": 10,
     "sound_always": true,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 15000
    }
   },
@@ -288,6 +309,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -414,13 +444,10 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "720p",
-     "1080p",
-     "4k"
-    ],
     "reference_seconds": {
      "video": {
       "min": 2,
@@ -444,6 +471,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -570,13 +606,10 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "480p",
-     "720p",
-     "1080p"
-    ],
     "reference_seconds": {
      "video": {
       "min": 2,
@@ -600,6 +633,13 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate"
@@ -654,7 +694,13 @@
       "usd_payg_per_second_with_video": {}
      }
     ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email.",
+    "next_price": {
+     "from": "2027-01-01T00:00:00.000Z",
+     "usd_payg_per_second": {
+      "720p": 0.084
+     }
+    }
    },
    "constraints": {
     "resolutions": [
@@ -684,6 +730,8 @@
     "frames": true,
     "last_frame": false,
     "sound_always": true,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 10000
    }
   },
@@ -696,6 +744,13 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate"
@@ -757,7 +812,14 @@
       "usd_payg_per_second_with_video": {}
      }
     ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email.",
+    "next_price": {
+     "from": "2027-01-01T00:00:00.000Z",
+     "usd_payg_per_second": {
+      "480p": 0.0508,
+      "1080p": 0.1894
+     }
+    }
    },
    "constraints": {
     "resolutions": [
@@ -787,6 +849,8 @@
     },
     "frames": true,
     "sound_always": true,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 22000
    }
   },
@@ -799,6 +863,14 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate"
@@ -907,6 +979,8 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 11000,
     "adaptive_needs_first_frame": [
      "720p",
@@ -935,6 +1009,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1047,6 +1130,8 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600
    }
@@ -1060,6 +1145,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1185,6 +1279,8 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": true,
+    "duration_required": true,
     "max_prompt_chars": 25000,
     "reference_seconds": {
      "video": {
@@ -1209,6 +1305,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate"
@@ -1305,6 +1410,8 @@
     },
     "frames": false,
     "sound_always": true,
+    "prompt_required": true,
+    "duration_required": false,
     "max_prompt_chars": 15000,
     "reference_seconds": {
      "video": {
@@ -1329,6 +1436,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1441,12 +1557,10 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "480p",
-     "720p"
-    ]
+    "max_prompt_chars_with_task": 14600
    }
   },
   {
@@ -1458,6 +1572,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1622,12 +1745,10 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "1080p",
-     "4k"
-    ]
+    "max_prompt_chars_with_task": 14600
    }
   },
   {
@@ -1639,6 +1760,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1785,11 +1915,10 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600,
-    "adaptive_needs_first_frame": [
-     "4k"
-    ]
+    "max_prompt_chars_with_task": 14600
    }
   },
   {
@@ -1801,6 +1930,15 @@
    "supported_endpoint_types": [
     "openai-video",
     "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
    ],
    "tasks": [
     "generate",
@@ -1913,6 +2051,8 @@
     },
     "frames": true,
     "sound_always": false,
+    "prompt_required": false,
+    "duration_required": false,
     "max_prompt_chars": 15000,
     "max_prompt_chars_with_task": 14600
    }
@@ -1923,6 +2063,16 @@
    "type": "image",
    "label": "Nano Banana 3",
    "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
    "available": true,
    "pricing": {
     "unit": "image",
@@ -1989,6 +2139,455 @@
     "default_aspect_ratio": "auto",
     "max_reference_images": 14,
     "max_prompt_chars": 16000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "seedream-5.5",
+   "object": "model",
+   "type": "image",
+   "label": "Seedream 5.5",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "1.5K": 0.0154,
+     "2K": 0.0269,
+     "3K": 0.0608
+    },
+    "usd_payg_per_reference_image": 0.0061,
+    "included_reference_images": 0,
+    "ink_reserved_per_image": {
+     "1.5K": 2,
+     "2K": 3,
+     "3K": 7
+    },
+    "note": "One price an image by size, the prompt included; each reference adds usd_payg_per_reference_image. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "1.5K": 0.0154,
+       "2K": 0.0269,
+       "3K": 0.0608
+      },
+      "usd_payg_per_reference_image": 0.0061
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "1.5K": 0.0148,
+       "2K": 0.0259,
+       "3K": 0.0584
+      },
+      "usd_payg_per_reference_image": 0.0059
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "1.5K": 0.0142,
+       "2K": 0.0248,
+       "3K": 0.056
+      },
+      "usd_payg_per_reference_image": 0.0056
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "1.5K",
+     "2K",
+     "3K"
+    ],
+    "default_size": "2K",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 10,
+    "max_prompt_chars": 10000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "seedream-5.0-pro",
+   "object": "model",
+   "type": "image",
+   "label": "Seedream 5.0 Pro",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "1.5K": 0.0346,
+     "2K": 0.0693
+    },
+    "usd_payg_per_reference_image": 0.0023,
+    "included_reference_images": 1,
+    "ink_reserved_per_image": {
+     "1.5K": 4,
+     "2K": 7
+    },
+    "note": "One price an image by size; the prompt and the first reference are included, and each reference after it adds usd_payg_per_reference_image. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "1.5K": 0.0346,
+       "2K": 0.0693
+      },
+      "usd_payg_per_reference_image": 0.0023
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "1.5K": 0.0333,
+       "2K": 0.0666
+      },
+      "usd_payg_per_reference_image": 0.0022
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "1.5K": 0.0319,
+       "2K": 0.0639
+      },
+      "usd_payg_per_reference_image": 0.0021
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "1.5K",
+     "2K"
+    ],
+    "default_size": "2K",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "9:16",
+     "16:9",
+     "21:9",
+     "9:21"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 10,
+    "max_prompt_chars": 10000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "seedream-5.0-flash",
+   "object": "model",
+   "type": "image",
+   "label": "Seedream 5.0 Flash",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "1.5K": 0.0138,
+     "2K": 0.0138
+    },
+    "usd_payg_per_reference_image": 0,
+    "ink_reserved_per_image": {
+     "1.5K": 2,
+     "2K": 2
+    },
+    "note": "One price an image by size; the prompt and the references are included. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "1.5K": 0.0138,
+       "2K": 0.0138
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "1.5K": 0.0133,
+       "2K": 0.0133
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "1.5K": 0.0127,
+       "2K": 0.0127
+      },
+      "usd_payg_per_reference_image": 0
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "1.5K",
+     "2K"
+    ],
+    "default_size": "2K",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 10,
+    "max_prompt_chars": 10000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "seedream-5.0-lite",
+   "object": "model",
+   "type": "image",
+   "label": "Seedream 5.0 Lite",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "2K": 0.0269,
+     "4K": 0.0269
+    },
+    "usd_payg_per_reference_image": 0,
+    "ink_reserved_per_image": {
+     "2K": 3,
+     "4K": 3
+    },
+    "note": "One price an image by size; the prompt and the references are included. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "2K": 0.0269,
+       "4K": 0.0269
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "2K": 0.0259,
+       "4K": 0.0259
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "2K": 0.0248,
+       "4K": 0.0248
+      },
+      "usd_payg_per_reference_image": 0
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "2K",
+     "4K"
+    ],
+    "default_size": "2K",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 6,
+    "max_prompt_chars": 10000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 1,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "seedream-4.5",
+   "object": "model",
+   "type": "image",
+   "label": "Seedream 4.5",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "image",
+    "usd_payg_per_image": {
+     "2K": 0.0308,
+     "4K": 0.0308
+    },
+    "usd_payg_per_reference_image": 0,
+    "ink_reserved_per_image": {
+     "2K": 4,
+     "4K": 4
+    },
+    "note": "One price an image by size; the prompt and the references are included. A balance counts whole cents: each image charges a whole number of them, and together they cost their exact sum, rounded up to the cent once. A failed image is refunded in full.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "list_multiplier": 0.77,
+      "usd_payg_per_image": {
+       "2K": 0.0308,
+       "4K": 0.0308
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "list_multiplier": 0.74,
+      "usd_payg_per_image": {
+       "2K": 0.0296,
+       "4K": 0.0296
+      },
+      "usd_payg_per_reference_image": 0
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "list_multiplier": 0.71,
+      "usd_payg_per_image": {
+       "2K": 0.0284,
+       "4K": 0.0284
+      },
+      "usd_payg_per_reference_image": 0
+     }
+    ]
+   },
+   "constraints": {
+    "sizes": [
+     "2K",
+     "4K"
+    ],
+    "default_size": "2K",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 6,
+    "max_prompt_chars": 10000,
     "max_body_bytes": 524288,
     "max_reference_bytes": 25165824,
     "max_total_reference_bytes": 25165824,
