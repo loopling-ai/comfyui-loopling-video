@@ -11,18 +11,18 @@ block moves only then, so a second run with the same catalog changes nothing.
 Kinds:
   table     models=M [rate=with_video]   Price per second by resolution, with each model's length
                                      (with_video: per billed second of a clip made with a reference video).
-  tiers     models=M [rate=with_video]   One row a model and resolution: its price per second at each volume tier.
   ladder    model=id seconds=5,10,... What a clip of each length costs, by resolution, each rounded up to the cent.
-  money     models=M usd=N           The whole seconds N dollars buy, one row a model, by resolution, pay as you go.
-  volume    model=id                 Volume tiers for one model, by resolution.
-  line      model=id [rate=with_video]   One sentence: the model's pay-as-you-go price per second
+  money     models=M usd=N           The whole seconds N dollars buy, one row a model, by resolution.
+  official  models=M                 The maker's own price beside ours: one row a model and resolution, and how far below it ours is.
+  line      model=id [rate=with_video]   One sentence: the model's price per second
                                      (with_video: of a clip made with a reference video).
+  next      model=id                 The price the catalog announces for a later day, as one sentence; nothing once that day has come.
   clip5     model=id                 One sentence: what a 5-second clip costs, by resolution.
   clip      model=id seconds=N       What one N-second clip costs at each resolution, each rounded up to the cent once.
-  rate      model=id resolution=R    The model's pay-as-you-go price per second at one resolution.
+  rate      model=id resolution=R    The model's price per second at one resolution.
   sizes     model=id                 The resolutions the model renders, in words: `720p and 1080p`.
-  below     model=id [tier=T]        How far below the maker's list a tier is: `23%` (T: standard, volume_5k, volume_20k).
-  buys      model=id usd=N           The whole seconds N dollars buy at each resolution, pay as you go.
+  below     model=id                 How far below the maker's own price ours is: `42%`, or `23% to 33%` where the sizes differ.
+  buys      model=id usd=N           The whole seconds N dollars buy at each resolution.
   cost      model=id resolution=R seconds=N [rate=with_video] [clips=K]
                                      What one clip of N billed seconds costs, rounded up to the cent
                                      (clips=K: K such clips, each rounded up on its own, as they are billed).
@@ -131,39 +131,12 @@ def render_table(models: list[dict], day: str, rate: str = "") -> str:
         length = f"{d['min']}–{d['max']} s" if "min" in d and "max" in d else "–"
         rows.append(f"| {m.get('label', m['id'])} | `{m['id']}` | " + " | ".join(cells) + f" | {length} |")
     what = "US dollars per billed second with a reference video" if rate else "US dollars per second of video"
-    note = f"{what}, pay as you go, audio included. " + source_line(day)
+    note = f"{what}, audio included. " + source_line(day)
     return "\n".join([head, rule, *rows, "", note])
 
 
-def tier_words(start: float) -> str:
-    return "Pay as you go" if not start else f"From ${start:,.0f}"
-
-
-def render_tiers(models: list[dict], day: str, rate: str = "") -> str:
-    """One row a model and resolution, one column a volume tier. Every model must have the same tiers."""
-    key = rate_key(rate)
-    starts = [t.get("from_usd_topups_30d", 0) for t in models[0]["pricing"].get("volume_tiers") or []]
-    if not starts:
-        raise CatalogError(f"{models[0]['id']}: no volume tiers")
-    rows = []
-    for m in models:
-        tiers = m["pricing"].get("volume_tiers") or []
-        if [t.get("from_usd_topups_30d", 0) for t in tiers] != starts:
-            raise CatalogError(f"{m['id']}: its volume tiers are not the others'")
-        for r in resolutions(m):
-            cells = [usd(t[key][r]) if r in (t.get(key) or {}) else "–" for t in tiers]
-            rows.append(f"| {m.get('label', m['id'])} | {res_label(r)} | " + " | ".join(cells) + " |")
-    what = "US dollars per billed second with a reference video" if rate else "US dollars per second of video"
-    return "\n".join([
-        "| Model | Resolution | " + " | ".join(tier_words(s) for s in starts) + " |",
-        "| --- | --- | " + " | ".join("---:" for _ in starts) + " |",
-        *rows, "",
-        f"{what}, by what the account paid in top-ups in the last 30 days. " + source_line(day),
-    ])
-
-
 def render_ladder(model: dict, seconds: str, day: str) -> str:
-    """One row a length: what a clip that long costs at each resolution the model renders, pay as you go."""
+    """One row a length: what a clip that long costs at each resolution the model renders."""
     lengths = seconds.split(",")
     d = (model.get("constraints") or {}).get("duration_seconds") or {}
     for s in lengths:
@@ -174,7 +147,7 @@ def render_ladder(model: dict, seconds: str, day: str) -> str:
         "| Clip | " + " | ".join(res_label(r) for r in cols) + " |",
         "| --- | " + " | ".join("---:" for _ in cols) + " |",
         *[f"| {s} s | " + " | ".join(render_cost(model, r, s) for r in cols) + " |" for s in lengths], "",
-        f"{model.get('label', model['id'])}, pay as you go, audio included. " + source_line(day),
+        f"{model.get('label', model['id'])}, audio included. " + source_line(day),
     ])
 
 
@@ -189,38 +162,63 @@ def render_money(models: list[dict], dollars: str, day: str) -> str:
         "| Model | " + " | ".join(res_label(r) for r in cols) + " |",
         "| --- | " + " | ".join("---:" for _ in cols) + " |",
         *rows, "",
-        f"Whole seconds of video ${float(dollars):,.0f} buys, pay as you go. " + source_line(day),
+        f"Whole seconds of video ${float(dollars):,.0f} buys. " + source_line(day),
     ])
 
 
-# What a model's "below" percentage is measured against, where it is not the maker's list price. The catalog's
-# `list_multiplier` does not say, so it is kept here: Kling's own API price for Kling 4.5 is a limited-time one
-# (https://kling.ai/dev/model-release/kling-4-5-preview, read 2026-12-16). Remove the entry when that offer ends.
-BELOW_HEAD = {"kling-4.5": "Below Kling's limited-time price"}
+# The makers' own API prices a second, in US dollars, as their pages said them on OFFICIAL_DAY. The catalog holds ours alone.
+# A model it adds has no row here until somebody reads its maker's page: `official` and `below` refuse it until then.
+OFFICIAL_DAY = "December 27, 2026"
+OFFICIAL = {
+    "happywan": {"480p": 0.0500, "720p": 0.1000, "1080p": 0.2000},
+    "kling-4.0": {"720p": 0.1570, "1080p": 0.2350},
+    "kling-4.5": {"480p": 0.0660, "1080p": 0.2460},
+    "magi-2": {"1080p": 0.0800},
+    "muse-video-2": {"720p": 0.0800},
+    "omni-1.2-flash": {"720p": 0.0695, "1080p": 0.1043, "4k": 0.2085},
+    "pixverse-v7": {"480p": 0.0356, "720p": 0.0711, "1080p": 0.1422, "2k": 0.2667},
+    "seedance-2.0": {"480p": 0.0703, "720p": 0.1512, "1080p": 0.3742, "4k": 0.7776},
+    "seedance-2.0-fast": {"480p": 0.0562, "720p": 0.1210},
+    "seedance-2.0-mini": {"480p": 0.0352, "720p": 0.0756},
+    "seedance-2.5": {"480p": 0.1028, "720p": 0.2311, "1080p": 0.5686, "4k": 0.9137},
+    "seedance-2.5-flash": {"480p": 0.0673, "720p": 0.1512},
+    "seedance-2.6": {"720p": 0.2527, "1080p": 0.6221, "4k": 1.0109},
+    "seedance-2.6-flash": {"480p": 0.0500, "720p": 0.1015, "1080p": 0.2041},
+}
 
 
-def render_volume(model: dict, day: str) -> str:
-    tiers = model["pricing"].get("volume_tiers") or []
-    if not tiers:
-        raise CatalogError(f"{model['id']}: no volume tiers")
-    cols = resolutions(model)
-    head = f"| Paid top-ups in the last 30 days | {BELOW_HEAD.get(model['id'], 'Below list')} | " + " | ".join(res_label(r) for r in cols) + " |"
-    rule = "| --- | ---: | " + " | ".join("---:" for _ in cols) + " |"
+def official_of(model: dict) -> dict:
+    """The maker's own price at every resolution we sell."""
+    theirs = OFFICIAL.get(model["id"], {})
+    missing = [r for r in resolutions(model) if r not in theirs]
+    if missing:
+        raise CatalogError(f"{model['id']}: no official price at {', '.join(missing)}")
+    return theirs
+
+
+def percent_below(ours: float, theirs: float) -> int:
+    """Whole percent, rounded down. (A tenth of a point of room: both prices are rounded to four places.)"""
+    return math.floor((1 - ours / theirs) * 100 + 0.1)
+
+
+def render_official(models: list[dict], day: str) -> str:
     rows = []
-    for t in tiers:
-        start = t.get("from_usd_topups_30d", 0)
-        who = "Pay as you go" if not start else f"From ${start:,.0f}"
-        mult = t.get("list_multiplier")
-        below = f"{round((1 - mult) * 100)}%" if isinstance(mult, (int, float)) else "–"
-        prices = t.get("usd_payg_per_second") or {}
-        rows.append(f"| {who} | {below} | " + " | ".join(usd(prices[r]) if r in prices else "–" for r in cols) + " |")
-    note = model["pricing"].get("volume_tiers_note", "").strip()
-    tail = f"{model.get('label', model['id'])}, US dollars per second. {note} {source_line(day)}".replace("  ", " ")
-    return "\n".join([head, rule, *rows, "", tail])
+    for m in models:
+        theirs = official_of(m)
+        for r in resolutions(m):
+            ours = m["pricing"]["usd_payg_per_second"][r]
+            gap = percent_below(ours, theirs[r])
+            rows.append(f"| {m.get('label', m['id'])} | {res_label(r)} | {usd(theirs[r])} | {usd(ours)} | " + (f"{gap}%" if gap > 0 else "–") + " |")
+    return "\n".join([
+        "| Model | Resolution | Official price | loopling | Below official |",
+        "| --- | --- | ---: | ---: | ---: |",
+        *rows, "",
+        f"US dollars per second of video, audio included. Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices from the makers' own pages, read {OFFICIAL_DAY}.",
+    ])
 
 
 def render_line(model: dict, rate: str = "") -> str:
-    """The pay-as-you-go price in one sentence; `rate=with_video`, the price of a clip made with a reference video."""
+    """The price in one sentence; `rate=with_video`, the price of a clip made with a reference video."""
     if rate not in ("", "with_video"):
         raise CatalogError(f"unknown rate {rate!r}")
     prices = model["pricing"].get("usd_payg_per_second_with_video" if rate else "usd_payg_per_second") or {}
@@ -231,6 +229,16 @@ def render_line(model: dict, rate: str = "") -> str:
     return joined(parts)
 
 
+def render_next(model: dict) -> str:
+    """` From January 1, 2027, 00:00 UTC: $0.0800 at 720p.` while the catalog announces a price; then nothing."""
+    later = model["pricing"].get("next_price")
+    if not later:
+        return ""
+    start = dt.datetime.fromisoformat(later["from"].replace("Z", "+00:00"))
+    prices = later["usd_payg_per_second"]
+    return f" From {human_date(start.date())}, {start:%H:%M} UTC: {joined([f'{usd(prices[r])} at {res_label(r)}' for r in RES_ORDER if r in prices])}."
+
+
 def render_clip5(model: dict) -> str:
     clips = model["pricing"].get("ink_per_5_second_clip") or {}
     if not clips:
@@ -239,7 +247,7 @@ def render_clip5(model: dict) -> str:
 
 
 def render_clip(model: dict, seconds: str) -> str:
-    """What one clip of `seconds` costs at every resolution the model renders, pay as you go: `$0.98 at 720p and …`."""
+    """What one clip of `seconds` costs at every resolution the model renders: `$0.98 at 720p and …`."""
     return joined([f"{render_cost(model, r, seconds)} at {res_label(r)}" for r in resolutions(model)])
 
 
@@ -254,16 +262,17 @@ def render_sizes(model: dict) -> str:
     return joined([res_label(r) for r in resolutions(model)])
 
 
-def render_below(model: dict, tier: str = "standard") -> str:
-    """How far below the maker's list one tier's price is, as the catalog's `list_multiplier` says it."""
-    mult = next((t.get("list_multiplier") for t in model["pricing"].get("volume_tiers") or [] if t.get("tier") == tier), None)
-    if not isinstance(mult, (int, float)) or not 0 < mult < 1:
-        raise CatalogError(f"{model['id']}: no list_multiplier for tier {tier!r}")
-    return f"{round((1 - mult) * 100)}%"
+def render_below(model: dict) -> str:
+    """How far below the maker's own price ours is: `42%`, or `23% to 33%` where its sizes are not all as far below."""
+    theirs = official_of(model)
+    gaps = [percent_below(p, theirs[r]) for r, p in model["pricing"]["usd_payg_per_second"].items()]
+    if min(gaps) <= 0:
+        raise CatalogError(f"{model['id']}: not below the official price at every resolution")
+    return f"{gaps[0]}%" if len(set(gaps)) == 1 else f"{min(gaps)}% to {max(gaps)}%"
 
 
 def render_buys(model: dict, dollars: str) -> str:
-    """The whole seconds `dollars` buy at every resolution, pay as you go: `366 seconds at 480p, 182 at 720p`."""
+    """The whole seconds `dollars` buy at every resolution: `366 seconds at 480p, 182 at 720p`."""
     prices = model["pricing"]["usd_payg_per_second"]
     parts = [f"{math.floor(round(float(dollars) / prices[r], 6)):,}" + (" seconds" if i == 0 else "") + f" at {res_label(r)}"
              for i, r in enumerate(resolutions(model))]
@@ -410,16 +419,16 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
 
     if kind == "table":
         return render_table(many(params["models"]), day, params.get("rate", ""))
-    if kind == "tiers":
-        return render_tiers(many(params["models"]), day, params.get("rate", ""))
     if kind == "ladder":
         return render_ladder(one(params["model"]), params["seconds"], day)
     if kind == "money":
         return render_money(many(params["models"]), params["usd"], day)
-    if kind == "volume":
-        return render_volume(one(params["model"]), day)
+    if kind == "official":
+        return render_official(many(params["models"]), day)
     if kind == "line":
         return render_line(one(params["model"]), params.get("rate", ""))
+    if kind == "next":
+        return render_next(one(params["model"]))
     if kind == "clip5":
         return render_clip5(one(params["model"]))
     if kind == "clip":
@@ -429,7 +438,7 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
     if kind == "sizes":
         return render_sizes(one(params["model"]))
     if kind == "below":
-        return render_below(one(params["model"]), params.get("tier", "standard"))
+        return render_below(one(params["model"]))
     if kind == "buys":
         return render_buys(one(params["model"]), params["usd"])
     if kind == "cost":

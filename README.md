@@ -5,7 +5,7 @@ Three nodes: text, frames or references to video; edit or extend a clip; promote
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
 
-Pay as you go: PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->; Kling 4.0, <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->; Seedance 2.6, <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->; Seedance 2.5, <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
+PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->; Kling 4.0, <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->; Seedance 2.6, <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->; Seedance 2.5, <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->; Kling 4.5, <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->; Muse Video 2, <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->. [Every model](#price-per-second) is below.
 
 ![The loopling Video node rendering a Seedance 2.5 clip into Save Video](docs/text-to-video.png)
 
@@ -56,10 +56,10 @@ A request a model does not take stops in the node, before anything is sent, with
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, and for volume, see [every price](https://loopling.ai/developers/pricing).
+Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, see [every price](https://loopling.ai/developers/pricing).
 
 ## Nodes
 
@@ -114,7 +114,7 @@ One for each family, in `example_workflows/`. Drag a file onto the canvas, or op
 | [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. | 5 s at 480p, then 5 s more | <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.19<!-- prices:end --> + <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=9 rate=with_video -->$0.23<!-- prices:end --> |
 | [Seedance 2.5: draft, then 1080p](example_workflows/loopling-draft-then-1080p.json) | A cheap 480p draft, promoted when you like the take. | a 5 s draft; the 1080p render starts muted | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.39<!-- prices:end --> |
 
-Every workflow opens at a short, small first run. **First run** is what one press of Run costs pay as you go, worked out from [`/v1/models`](https://loopling.ai/v1/models) by the same daily script as the tables above. An edit bills its source's seconds plus the result's; an extension bills its new seconds plus at least two thirds as many again, at the with-reference rate ([the rule](https://loopling.ai/developers/docs/create-video-generation)).
+Every workflow opens at a short, small first run. **First run** is what one press of Run costs, worked out from [`/v1/models`](https://loopling.ai/v1/models) by the same daily script as the tables above. An edit bills its source's seconds plus the result's; an extension bills its new seconds plus at least two thirds as many again, at the with-reference rate ([the rule](https://loopling.ai/developers/docs/create-video-generation)).
 
 At full size, the Kling take at 45 s and 1080p costs <!-- prices:start cost model=kling-4.5 resolution=1080p seconds=45 -->$6.30<!-- prices:end -->; unmuting the promote node renders the 5 s draft again at 1080p for <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.08<!-- prices:end -->.
 
