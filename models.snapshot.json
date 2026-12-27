@@ -35,40 +35,40 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "480p": 2.73,
-     "720p": 5.47,
-     "1080p": 10.95,
-     "2k": 20.53
+     "480p": 2.7,
+     "720p": 5.4,
+     "1080p": 10.8,
+     "2k": 20.25
     },
     "usd_payg_per_second": {
-     "480p": 0.0273,
-     "720p": 0.0547,
-     "1080p": 0.1095,
-     "2k": 0.2053
+     "480p": 0.027,
+     "720p": 0.054,
+     "1080p": 0.108,
+     "2k": 0.2025
     },
     "ink_per_5_second_clip": {
      "480p": 14,
-     "720p": 28,
-     "1080p": 55,
-     "2k": 103
+     "720p": 27,
+     "1080p": 54,
+     "2k": 102
     },
     "ink_per_second_with_video": {
-     "480p": 2.73,
-     "720p": 5.47,
-     "1080p": 10.95,
-     "2k": 20.53
+     "480p": 2.7,
+     "720p": 5.4,
+     "1080p": 10.8,
+     "2k": 20.25
     },
     "usd_payg_per_second_with_video": {
-     "480p": 0.0273,
-     "720p": 0.0547,
-     "1080p": 0.1095,
-     "2k": 0.2053
+     "480p": 0.027,
+     "720p": 0.054,
+     "1080p": 0.108,
+     "2k": 0.2025
     },
     "ink_per_5_second_clip_with_video": {
-     "480p": 28,
-     "720p": 55,
-     "1080p": 110,
-     "2k": 206
+     "480p": 27,
+     "720p": 54,
+     "1080p": 108,
+     "2k": 203
     },
     "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
     "volume_tiers": [
@@ -77,16 +77,16 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "480p": 0.0273,
-       "720p": 0.0547,
-       "1080p": 0.1095,
-       "2k": 0.2053
+       "480p": 0.027,
+       "720p": 0.054,
+       "1080p": 0.108,
+       "2k": 0.2025
       },
       "usd_payg_per_second_with_video": {
-       "480p": 0.0273,
-       "720p": 0.0547,
-       "1080p": 0.1095,
-       "2k": 0.2053
+       "480p": 0.027,
+       "720p": 0.054,
+       "1080p": 0.108,
+       "2k": 0.2025
       }
      },
      {
@@ -335,17 +335,17 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "720p": 19.45,
+     "720p": 16.9,
      "1080p": 47.9,
      "4k": 77.83
     },
     "usd_payg_per_second": {
-     "720p": 0.1945,
+     "720p": 0.169,
      "1080p": 0.479,
      "4k": 0.7783
     },
     "ink_per_5_second_clip": {
-     "720p": 98,
+     "720p": 85,
      "1080p": 240,
      "4k": 390
     },
@@ -371,7 +371,7 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "720p": 0.1945,
+       "720p": 0.169,
        "1080p": 0.479,
        "4k": 0.7783
       },
@@ -386,7 +386,7 @@
       "from_usd_topups_30d": 1000,
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
-       "720p": 0.187,
+       "720p": 0.169,
        "1080p": 0.4603,
        "4k": 0.748
       },
@@ -401,7 +401,7 @@
       "from_usd_topups_30d": 5000,
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
-       "720p": 0.1794,
+       "720p": 0.169,
        "1080p": 0.4416,
        "4k": 0.7177
       },
@@ -885,16 +885,16 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "720p": 12.08,
-     "1080p": 18.09
+     "720p": 9.05,
+     "1080p": 13.55
     },
     "usd_payg_per_second": {
-     "720p": 0.1208,
-     "1080p": 0.1809
+     "720p": 0.0905,
+     "1080p": 0.1355
     },
     "ink_per_5_second_clip": {
-     "720p": 61,
-     "1080p": 91
+     "720p": 46,
+     "1080p": 68
     },
     "ink_per_second_with_video": {
      "720p": 7.23,
@@ -915,8 +915,8 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "720p": 0.1208,
-       "1080p": 0.1809
+       "720p": 0.0905,
+       "1080p": 0.1355
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.0723,
@@ -928,8 +928,8 @@
       "from_usd_topups_30d": 1000,
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
-       "720p": 0.1161,
-       "1080p": 0.1739
+       "720p": 0.0905,
+       "1080p": 0.1355
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.0695,
@@ -941,8 +941,8 @@
       "from_usd_topups_30d": 5000,
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
-       "720p": 0.1114,
-       "1080p": 0.1668
+       "720p": 0.0905,
+       "1080p": 0.1355
       },
       "usd_payg_per_second_with_video": {
        "720p": 0.0667,
@@ -1601,8 +1601,8 @@
     "available": true,
     "resolution": "480p",
     "price_per_second": {
-     "ink": 7.91,
-     "usd_payg": 0.0791
+     "ink": 7.75,
+     "usd_payg": 0.0775
     },
     "promote_to": [
      "1080p",
@@ -1610,8 +1610,8 @@
     ],
     "promotion_price_per_second": {
      "1080p": {
-      "ink": 43.78,
-      "usd_payg": 0.4378
+      "ink": 41.5,
+      "usd_payg": 0.415
      },
      "4k": {
       "ink": 70.35,
@@ -1623,21 +1623,21 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "480p": 7.91,
-     "720p": 17.79,
-     "1080p": 43.78,
+     "480p": 7.75,
+     "720p": 17.45,
+     "1080p": 41.5,
      "4k": 70.35
     },
     "usd_payg_per_second": {
-     "480p": 0.0791,
-     "720p": 0.1779,
-     "1080p": 0.4378,
+     "480p": 0.0775,
+     "720p": 0.1745,
+     "1080p": 0.415,
      "4k": 0.7035
     },
     "ink_per_5_second_clip": {
-     "480p": 40,
-     "720p": 89,
-     "1080p": 219,
+     "480p": 39,
+     "720p": 88,
+     "1080p": 208,
      "4k": 352
     },
     "ink_per_second_with_video": {
@@ -1665,9 +1665,9 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "480p": 0.0791,
-       "720p": 0.1779,
-       "1080p": 0.4378,
+       "480p": 0.0775,
+       "720p": 0.1745,
+       "1080p": 0.415,
        "4k": 0.7035
       },
       "usd_payg_per_second_with_video": {
@@ -1684,7 +1684,7 @@
       "usd_payg_per_second": {
        "480p": 0.076,
        "720p": 0.171,
-       "1080p": 0.4207,
+       "1080p": 0.415,
        "4k": 0.6761
       },
       "usd_payg_per_second_with_video": {
@@ -1955,16 +1955,16 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "480p": 4.33,
-     "720p": 9.31
+     "480p": 3.75,
+     "720p": 8.1
     },
     "usd_payg_per_second": {
-     "480p": 0.0433,
-     "720p": 0.0931
+     "480p": 0.0375,
+     "720p": 0.081
     },
     "ink_per_5_second_clip": {
-     "480p": 22,
-     "720p": 47
+     "480p": 19,
+     "720p": 41
     },
     "ink_per_second_with_video": {
      "480p": 2.55,
@@ -1985,8 +1985,8 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "480p": 0.0433,
-       "720p": 0.0931
+       "480p": 0.0375,
+       "720p": 0.081
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0255,
@@ -1998,8 +1998,8 @@
       "from_usd_topups_30d": 1000,
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
-       "480p": 0.0416,
-       "720p": 0.0895
+       "480p": 0.0375,
+       "720p": 0.081
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0245,
@@ -2011,8 +2011,8 @@
       "from_usd_topups_30d": 5000,
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
-       "480p": 0.0399,
-       "720p": 0.0858
+       "480p": 0.0375,
+       "720p": 0.081
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0235,
