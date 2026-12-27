@@ -698,7 +698,7 @@
     "next_price": {
      "from": "2027-01-01T00:00:00.000Z",
      "usd_payg_per_second": {
-      "720p": 0.084
+      "720p": 0.08
      }
     }
    },
@@ -765,16 +765,16 @@
    "pricing": {
     "unit": "second",
     "ink_per_second": {
-     "480p": 3.77,
-     "1080p": 15.16
+     "480p": 2.95,
+     "1080p": 13.98
     },
     "usd_payg_per_second": {
-     "480p": 0.0377,
-     "1080p": 0.1516
+     "480p": 0.0295,
+     "1080p": 0.1398
     },
     "ink_per_5_second_clip": {
-     "480p": 19,
-     "1080p": 76
+     "480p": 15,
+     "1080p": 70
     },
     "ink_per_second_with_video": {},
     "usd_payg_per_second_with_video": {},
@@ -786,8 +786,8 @@
       "from_usd_topups_30d": 0,
       "list_multiplier": 0.77,
       "usd_payg_per_second": {
-       "480p": 0.0377,
-       "1080p": 0.1516
+       "480p": 0.0295,
+       "1080p": 0.1398
       },
       "usd_payg_per_second_with_video": {}
      },
@@ -796,8 +796,8 @@
       "from_usd_topups_30d": 1000,
       "list_multiplier": 0.74,
       "usd_payg_per_second": {
-       "480p": 0.0362,
-       "1080p": 0.1457
+       "480p": 0.0295,
+       "1080p": 0.1398
       },
       "usd_payg_per_second_with_video": {}
      },
@@ -806,20 +806,13 @@
       "from_usd_topups_30d": 5000,
       "list_multiplier": 0.71,
       "usd_payg_per_second": {
-       "480p": 0.0347,
+       "480p": 0.0295,
        "1080p": 0.1398
       },
       "usd_payg_per_second_with_video": {}
      }
     ],
-    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email.",
-    "next_price": {
-     "from": "2027-01-01T00:00:00.000Z",
-     "usd_payg_per_second": {
-      "480p": 0.0508,
-      "1080p": 0.1894
-     }
-    }
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
    },
    "constraints": {
     "resolutions": [
