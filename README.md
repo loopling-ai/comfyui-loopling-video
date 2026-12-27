@@ -56,7 +56,7 @@ A request a model does not take stops in the node, before anything is sent, with
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, and for volume, see [every price](https://loopling.ai/developers/pricing).
@@ -147,6 +147,17 @@ python3 -m unittest discover -s tests   # request bodies, per-model checks and e
 
 The nodes read no environment variable. They call the API at `loopling.ai` and download a finished clip from the signed link the API returns; `loopling_client.py` holds every network call. The model list falls back to `models.snapshot.json` when the catalog does not answer in four seconds.
 
+## Clips from Claude Code, Codex and Cursor
+
+With no graph and no API key: add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. It needs one top-up, from $10.
+
+```bash
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
+codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+```
+
+Which models it has, and how to add it to Cursor, Gemini CLI or Claude's chat: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
+
 ## The same models by REST
 
 <!-- prices:start siblings self=none omit=node -->
@@ -159,15 +170,15 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 Images on the same key, by REST: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).

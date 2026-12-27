@@ -290,7 +290,7 @@ MODEL_PAGE = "https://loopling.ai/developers/models"
 # A model with no entry links its model page, so a new one is listed the day the catalog lists it.
 REPO_OF = (
     ("seedance-2.6*", "seedance-2.6-api"),
-    ("seedance-2.0*", "seedance-api"),
+    ("seedance-2.0*", "seedance-2.0-api"),
     ("seedance-*", "seedance-2.5-api"),
     ("kling-4.5", "kling-4.5-api"),
     ("kling-4.0", "kling-4.0-api"),
@@ -334,7 +334,7 @@ def render_siblings(models: list[dict], own: str, day: str, omit: str = "") -> s
     if "node" not in left_out:
         tail.append(f"All of them as ComfyUI nodes: [{NODE_REPO}]({ORG}/{NODE_REPO}).")
     if "film" not in left_out:
-        tail.append(f"The finished film from one brief, on the same key: [loopling 1.1]({ORG}/{FILM_REPO}).")
+        tail.append(f"The finished film from your script or a brief, on the same key: [loopling 1.1]({ORG}/{FILM_REPO}).")
     tail.append(source_line(day))
     return "\n".join([
         "| Model | `model` | From, per second | Length | Code |",
