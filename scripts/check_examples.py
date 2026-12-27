@@ -10,7 +10,7 @@ Nothing here calls the API or needs a key. It checks that
   - no example names a placeholder link (example.com and the like): an example is a file under `examples/` or
     `example_workflows/`, or a fenced block in the Markdown files;
   - every link an example names answers 200, and a link that ends in an image, video or audio extension
-    is that kind of file by its first bytes. Links into the API itself (`/v1/...`) need a key and are not fetched.
+    is that kind of file by its first bytes. Links into the API itself (`/v1/...`) and the MCP server (`/mcp`) need a sign-in and are not fetched.
     `--offline` skips the fetching and keeps the rest.
 
 Standard library only. Exits non-zero and names each block, file or link that fails.
@@ -113,7 +113,7 @@ def is_placeholder(link: str) -> bool:
 
 def is_api_call(link: str) -> bool:
     parts = urllib.parse.urlsplit(link)
-    return parts.path == "/v1" or parts.path.startswith("/v1/")
+    return parts.path in ("/v1", "/mcp") or parts.path.startswith("/v1/")
 
 
 def kind_of_bytes(head: bytes) -> str:
