@@ -16,6 +16,7 @@ Read from the API when ComfyUI loads the nodes, so the dropdown lists a new mode
 <!-- prices:start limits models=all -->
 | Model | `model` | Resolutions | Length | Frames | References | Does | Sound |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| MAGI-2.5 | `magi-2.5` | 1080p | 4–30 s | – | 50 images, 10 videos, 10 audio | new clip | always |
 | PixVerse V7 | `pixverse-v7` | 480p, 720p, 1080p, 2K | 4–60 s | first only | 30 images, 5 videos, 5 audio | new clip | on or off |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | 720p, 1080p, 4K | 3–15 s | yes | 6 images | new clip | always |
 | Seedance 2.6 | `seedance-2.6` | 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
@@ -41,6 +42,7 @@ A request a model does not take stops in the node, before anything is sent, with
 <!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| MAGI-2.5 | `magi-2.5` | – | – | $0.0770 | – | – | 4–30 s |
 | PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
 | Seedance 2.6 | `seedance-2.6` | – | $0.1690 | $0.4790 | – | $0.7783 | 4–30 s |
@@ -56,7 +58,7 @@ A request a model does not take stops in the node, before anything is sent, with
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 Billed per delivered second from a prepaid balance, rounded up to the cent once per clip. A failed or refused generation costs nothing. With a reference video, see [every price](https://loopling.ai/developers/pricing).
@@ -163,6 +165,7 @@ Which models it has, and how to add it to Cursor, Gemini CLI or Claude's chat: [
 <!-- prices:start siblings self=none omit=node -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
@@ -178,7 +181,7 @@ Which models it has, and how to add it to Cursor, Gemini CLI or Claude's chat: [
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 Images on the same key, by REST: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
