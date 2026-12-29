@@ -175,7 +175,8 @@
     "adaptive_needs_first_frame": [
      "1080p",
      "4k"
-    ]
+    ],
+    "prompt_required": false
    }
   },
   {
@@ -300,7 +301,8 @@
     "adaptive_needs_first_frame": [
      "480p",
      "720p"
-    ]
+    ],
+    "prompt_required": false
    }
   },
   {
@@ -437,7 +439,8 @@
       "max": 30,
       "total": 30
      }
-    }
+    },
+    "prompt_required": false
    }
   },
   {
@@ -574,7 +577,8 @@
       "max": 30,
       "total": 30
      }
-    }
+    },
+    "prompt_required": false
    }
   },
   {
@@ -732,7 +736,8 @@
     "max_prompt_chars_with_task": 14600,
     "adaptive_needs_first_frame": [
      "4k"
-    ]
+    ],
+    "prompt_required": false
    }
   },
   {
@@ -853,7 +858,8 @@
     "frames": true,
     "sound_always": false,
     "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600
+    "max_prompt_chars_with_task": 14600,
+    "prompt_required": false
    }
   },
   {
@@ -974,7 +980,8 @@
     "frames": true,
     "sound_always": false,
     "max_prompt_chars": 15000,
-    "max_prompt_chars_with_task": 14600
+    "max_prompt_chars_with_task": 14600,
+    "prompt_required": false
    }
   },
   {
@@ -1090,7 +1097,8 @@
       "max": 30,
       "total": 30
      }
-    }
+    },
+    "prompt_required": true
    }
   },
   {
@@ -1235,7 +1243,8 @@
       "max": 45,
       "total": 45
      }
-    }
+    },
+    "prompt_required": true
    }
   },
   {
@@ -1334,7 +1343,8 @@
     },
     "frames": true,
     "sound_always": true,
-    "max_prompt_chars": 22000
+    "max_prompt_chars": 22000,
+    "prompt_required": true
    }
   },
   {
@@ -1425,7 +1435,9 @@
     },
     "frames": true,
     "sound_always": true,
-    "max_prompt_chars": 10000
+    "max_prompt_chars": 10000,
+    "prompt_required": true,
+    "last_frame": false
    }
   },
   {
@@ -1592,7 +1604,8 @@
       "max": 30,
       "total": 30
      }
-    }
+    },
+    "prompt_required": true
    }
   },
   {
@@ -1723,6 +1736,135 @@
       "min": 0,
       "max": 0,
       "total": 0
+     }
+    },
+    "prompt_required": true
+   }
+  },
+  {
+   "id": "magi-2.5",
+   "object": "model",
+   "type": "video",
+   "label": "MAGI-2.5",
+   "endpoint": "/v1/video/generations",
+   "supported_endpoint_types": [
+    "openai-video",
+    "openai"
+   ],
+   "input_modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modalities": [
+    "video"
+   ],
+   "tasks": [
+    "generate"
+   ],
+   "available": true,
+   "availability": {
+    "resolutions": {
+     "1080p": true
+    }
+   },
+   "pricing": {
+    "unit": "second",
+    "ink_per_second": {
+     "1080p": 7.7
+    },
+    "usd_payg_per_second": {
+     "1080p": 0.077
+    },
+    "ink_per_5_second_clip": {
+     "1080p": 39
+    },
+    "ink_per_second_with_video": {
+     "1080p": 9.2
+    },
+    "usd_payg_per_second_with_video": {
+     "1080p": 0.092
+    },
+    "ink_per_5_second_clip_with_video": {
+     "1080p": 46
+    },
+    "note": "Billed per clip, rounded up to the cent. No fees. Credit you add never expires.",
+    "volume_tiers": [
+     {
+      "tier": "standard",
+      "from_usd_topups_30d": 0,
+      "usd_payg_per_second": {
+       "1080p": 0.077
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.092
+      }
+     },
+     {
+      "tier": "volume_5k",
+      "from_usd_topups_30d": 1000,
+      "usd_payg_per_second": {
+       "1080p": 0.074
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.089
+      }
+     },
+     {
+      "tier": "volume_20k",
+      "from_usd_topups_30d": 5000,
+      "usd_payg_per_second": {
+       "1080p": 0.071
+      },
+      "usd_payg_per_second_with_video": {
+       "1080p": 0.086
+      }
+     }
+    ],
+    "volume_tiers_note": "Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email."
+   },
+   "constraints": {
+    "resolutions": [
+     "1080p"
+    ],
+    "aspect_ratios": [
+     "21:9",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "duration_seconds": {
+     "min": 4,
+     "max": 30
+    },
+    "references": {
+     "total": 70,
+     "images": 50,
+     "videos": 10,
+     "audio": 10
+    },
+    "reference_video_seconds": {
+     "max_total": 30,
+     "per_output_second": 2
+    },
+    "frames": false,
+    "sound_always": true,
+    "prompt_required": true,
+    "duration_required": false,
+    "max_prompt_chars": 15000,
+    "reference_seconds": {
+     "video": {
+      "min": 2,
+      "max": 30,
+      "total": 30
+     },
+     "audio": {
+      "min": 2,
+      "max": 30,
+      "total": 30
      }
     }
    }

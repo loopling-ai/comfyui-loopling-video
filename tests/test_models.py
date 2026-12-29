@@ -3,7 +3,8 @@
   python3 -m unittest discover -s tests
 
 The checks are run against tests/catalog.fixture.json, a copy of GET https://loopling.ai/v1/models frozen on
-2026-12-18 (PixVerse V7's and Kling 4.0's cards joined it on 2026-12-22), so they say what each model took that day and do not move when the catalog does. The snapshot the pack
+2026-12-18 (PixVerse V7's and Kling 4.0's cards joined it on 2026-12-22; MAGI-2.5's, and what every card says of a prompt
+and of a last frame, on 2026-12-29), so they say what each model took that day and do not move when the catalog does. The snapshot the pack
 ships (models.snapshot.json, refreshed daily) is only asked to be a catalog every model of which can be offered.
 """
 
@@ -268,10 +269,17 @@ class CheckTests(unittest.TestCase):
         self.refused("kling-4.0", "pick one of them", aspect_ratio="4:3")
         self.refused("kling-4.0", "needs a prompt", prompt="", first_frame_url=IMAGE)
 
-    # MAGI-2, HappyWan and Seedance.
-    def test_magi_takes_no_frames(self):
-        self.refused("magi-2", "no first or last frame", "reference_image_urls", first_frame_url=IMAGE)
-        self.taken("magi-2", reference_image_urls=[IMAGE], reference_audio_urls=["https://example.com/a.mp3"])
+    # MAGI-2.5, MAGI-2, HappyWan and Seedance.
+    def test_magi_takes_no_frames_and_no_empty_prompt(self):
+        for name in ("magi-2.5", "magi-2"):
+            self.refused(name, "no first or last frame", "reference_image_urls", first_frame_url=IMAGE)
+            self.refused(name, "needs a prompt", prompt="", reference_image_urls=[IMAGE])
+            self.taken(name, reference_image_urls=[IMAGE], reference_audio_urls=["https://example.com/a.mp3"])
+
+    def test_magi_25_takes_more_references_than_magi_2(self):
+        self.taken("magi-2.5", reference_image_urls=[IMAGE] * 50)
+        self.refused("magi-2.5", "up to 50 image references, not 51", reference_image_urls=[IMAGE] * 51)
+        self.refused("magi-2", "up to 10 image references, not 50", reference_image_urls=[IMAGE] * 50)
 
     def test_happywan_keeps_its_sound_switch(self):
         self.assertIs(self.taken("happywan", generate_audio=False)["generate_audio"], False)

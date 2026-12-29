@@ -25,12 +25,6 @@ RES_ORDER = ("480p", "720p", "1080p", "2k", "4k")
 RATIO_ORDER = ("16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9", "adaptive")
 REFERENCE_FIELDS = (("reference_image_urls", "images", "image"), ("reference_video_urls", "videos", "video"), ("reference_audio_urls", "audio", "audio"))
 
-# Two limits the catalog does not carry for every model, kept here until it does (the API refuses both in a plain sentence
-# anyway, and charges nothing): the models that need a prompt in every request, and the ones that take a first frame alone
-# (a model whose `constraints.last_frame` is false says so itself: pixverse-v7).
-PROMPT_ALWAYS = frozenset({"magi-2", "happywan", "kling-4.5", "muse-video-2", "pixverse-v7", "kling-4.0"})
-NO_LAST_FRAME = frozenset({"muse-video-2"})
-
 
 class PreflightError(ValueError):
     """One sentence saying what this model does not take and what to change. Raised before anything is sent."""
@@ -165,7 +159,7 @@ def reference_caps(model: dict) -> dict:
 
 
 def first_frame_only(model: dict) -> bool:
-    return model["id"] in NO_LAST_FRAME or model["constraints"].get("last_frame") is False
+    return model["constraints"].get("last_frame") is False
 
 
 def model_line(model: dict) -> str:
@@ -174,7 +168,7 @@ def model_line(model: dict) -> str:
     bits = [_span(c["resolutions"]), f"{c['duration_seconds']['min']}-{c['duration_seconds']['max']} s"]
     if c.get("sound_always"):
         bits.append("always with sound")
-    if model["id"] in PROMPT_ALWAYS:
+    if c.get("prompt_required"):
         bits.append("prompt required")
     if not c.get("frames"):
         bits.append("no frames")
@@ -254,7 +248,7 @@ def check_request(model: Optional[dict], body: dict) -> None:
         raise PreflightError(f"{name} takes frames or references, not both: clear one, or send the frame as one of reference_image_urls.")
 
     if not prompt:
-        if name in PROMPT_ALWAYS:
+        if c.get("prompt_required"):
             raise PreflightError(f"{name} needs a prompt in every request: write what happens in the clip.")
         if not first and not counts["reference_image_urls"] and not counts["reference_video_urls"]:
             raise PreflightError("Write a prompt, or connect a first frame or a reference image or video.")
