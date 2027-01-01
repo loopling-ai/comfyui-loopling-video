@@ -1567,19 +1567,19 @@
      "480p": 5.41,
      "720p": 11.64,
      "1080p": 28.81,
-     "4k": 59.87
+     "4k": 59.8
     },
     "usd_payg_per_second": {
      "480p": 0.0541,
      "720p": 0.1164,
      "1080p": 0.2881,
-     "4k": 0.5987
+     "4k": 0.598
     },
     "ink_per_5_second_clip": {
      "480p": 28,
      "720p": 59,
      "1080p": 145,
-     "4k": 300
+     "4k": 299
     },
     "ink_per_second_with_video": {
      "480p": 3.32,
@@ -1609,7 +1609,7 @@
        "480p": 0.0541,
        "720p": 0.1164,
        "1080p": 0.2881,
-       "4k": 0.5987
+       "4k": 0.598
       },
       "usd_payg_per_second_with_video": {
        "480p": 0.0332,
@@ -2702,6 +2702,99 @@
     "max_total_reference_bytes": 25165824,
     "outputs": 1,
     "retention_days": null
+   }
+  },
+  {
+   "id": "eleven-v4",
+   "object": "model",
+   "type": "audio",
+   "label": "Eleven v4",
+   "endpoint": "/v1/audio/speech",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "1K characters",
+    "usd_payg_per_1k_characters": 0.0495,
+    "note": "Every character of the text counts, spaces and tags too. A balance counts whole cents: each request charges a whole number of them, and those of one API key together cost their exact sum, rounded up to the cent once. Speech that is not made is not charged."
+   },
+   "constraints": {
+    "max_input_chars": 7500,
+    "max_input_chars_note": "Toward it a Chinese, Japanese or Korean character counts as 3, and a digit, a sign or a letter spelled out as 10: each takes that much longer to say.",
+    "response_formats": [
+     "mp3",
+     "opus",
+     "wav",
+     "pcm"
+    ],
+    "default_response_format": "mp3"
+   }
+  },
+  {
+   "id": "eleven-v4-turbo",
+   "object": "model",
+   "type": "audio",
+   "label": "Eleven v4 Turbo",
+   "endpoint": "/v1/audio/speech",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "1K characters",
+    "usd_payg_per_1k_characters": 0.0275,
+    "note": "Every character of the text counts, spaces and tags too. A balance counts whole cents: each request charges a whole number of them, and those of one API key together cost their exact sum, rounded up to the cent once. Speech that is not made is not charged."
+   },
+   "constraints": {
+    "max_input_chars": 7500,
+    "max_input_chars_note": "Toward it a Chinese, Japanese or Korean character counts as 3, and a digit, a sign or a letter spelled out as 10: each takes that much longer to say.",
+    "response_formats": [
+     "mp3",
+     "opus",
+     "wav",
+     "pcm"
+    ],
+    "default_response_format": "mp3"
+   }
+  },
+  {
+   "id": "eleven-sfx-v3",
+   "object": "model",
+   "type": "audio",
+   "label": "Eleven SFX v3",
+   "endpoint": "/v1/audio/speech",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "second",
+    "usd_payg_per_second_of_sound": 0.00154,
+    "note": "The duration asked for is billed. With none the model picks the length, and the sound is billed as 5 seconds. A balance counts whole cents: each request charges a whole number of them, and those of one API key together cost their exact sum, rounded up to the cent once. A sound that is not made is not charged."
+   },
+   "constraints": {
+    "max_input_chars": 450,
+    "sound_seconds": {
+     "min": 0.5,
+     "max": 30
+    },
+    "response_formats": [
+     "mp3",
+     "opus",
+     "wav",
+     "pcm"
+    ],
+    "default_response_format": "mp3"
    }
   }
  ]
