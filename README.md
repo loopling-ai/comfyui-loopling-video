@@ -16,6 +16,7 @@ Read from the API when ComfyUI loads the nodes, so the dropdown lists a new mode
 <!-- prices:start limits models=all -->
 | Model | `model` | Resolutions | Length | Frames | References | Does | Sound |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Wan 3.0 | `wan-3.0` | 720p, 1080p | 4–15 s | yes | 10 images, 5 videos, 5 audio | new clip | on or off |
 | MAGI-2.5 | `magi-2.5` | 1080p | 4–30 s | – | 50 images, 10 videos, 10 audio | new clip | always |
 | PixVerse V7 | `pixverse-v7` | 480p, 720p, 1080p, 2K | 4–60 s | first only | 30 images, 5 videos, 5 audio | new clip | on or off |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | 720p, 1080p, 4K | 3–15 s | yes | 6 images | new clip | always |
@@ -42,6 +43,7 @@ A request a model does not take stops in the node, before anything is sent, with
 <!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Wan 3.0 | `wan-3.0` | – | $0.0770 | $0.1540 | – | – | 4–15 s |
 | MAGI-2.5 | `magi-2.5` | – | – | $0.0770 | – | – | 4–30 s |
 | PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
@@ -174,6 +176,7 @@ Which models it has, and how to add it to Cursor, Gemini CLI or Claude's chat: [
 <!-- prices:start siblings self=none omit=node -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [Model page](https://loopling.ai/developers/models/wan-3.0) |
 | MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
