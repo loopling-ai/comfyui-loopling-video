@@ -6,8 +6,7 @@ A first run is what one press of Run sends: every loopling node that is not mute
 seconds follow the API's public rule (https://loopling.ai/developers/docs/create-video-generation):
 
   a new clip    its seconds, at the price per second (a draft: at 480p)
-  an extension  its new seconds plus the larger of the 2-second tail it reads and two thirds of them, rounded up,
-                at the with-reference rate
+  an extension  its new seconds alone, at the price per second of any clip
   an edit       the source's seconds plus the result's, at the with-reference rate
 
 The README carries one `cost` block per clip, which scripts/update_prices.py fills from the catalog. These tests hold
@@ -19,7 +18,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import math
 import re
 import sys
 import unittest
@@ -65,12 +63,11 @@ def first_run(path: Path) -> list[str]:
         elif node["type"] == "LooplingEditOrExtend":
             model, task, video_url, _prompt, resolution, duration = values
             if task == "extend":
-                seconds = str(duration + max(2, math.ceil(2 * duration / 3)))
-            else:
-                if video_url != EDIT_SOURCE:
-                    raise AssertionError(f"{path.name}: measure the new source clip and set EDIT_BILLED_SECONDS")
-                seconds = EDIT_BILLED_SECONDS
-            blocks.append(f"cost model={model} resolution={resolution} seconds={seconds} rate=with_video")
+                blocks.append(f"cost model={model} resolution={resolution} seconds={duration}")
+                continue
+            if video_url != EDIT_SOURCE:
+                raise AssertionError(f"{path.name}: measure the new source clip and set EDIT_BILLED_SECONDS")
+            blocks.append(f"cost model={model} resolution={resolution} seconds={EDIT_BILLED_SECONDS} rate=with_video")
         elif node["type"] == "LooplingPromoteDraft":
             raise AssertionError(f"{path.name}: a promotion on the first run is a second, larger clip; ship it muted")
     return blocks

@@ -5,8 +5,8 @@
 
 Reads https://loopling.ai/v1/models (no key needed) and rewrites every block between
 `<!-- prices:start KIND key=value ... -->` and `<!-- prices:end -->`. Text outside the
-markers is never touched. A file is written only when a figure changed; the date in a
-block moves only then, so a second run with the same catalog changes nothing.
+markers is never touched. A file is written only when a figure changed or a new month
+began; the date in a block moves only then, so a second run that day changes nothing.
 
 Kinds:
   table     models=M [rate=with_video]   Price per second by resolution, with each model's length
@@ -166,9 +166,8 @@ def render_money(models: list[dict], dollars: str, day: str) -> str:
     ])
 
 
-# The makers' own API prices a second, in US dollars, as their pages said them on OFFICIAL_DAY. The catalog holds ours alone.
+# The makers' own API prices a second, in US dollars, all read again on their pages on January 1, 2027. The catalog holds ours alone.
 # A model it adds has no row here until somebody reads its maker's page: `official` and `below` refuse it until then.
-OFFICIAL_DAY = "December 27, 2026"
 OFFICIAL = {
     "happywan": {"480p": 0.0500, "720p": 0.1000, "1080p": 0.2000},
     "kling-4.0": {"720p": 0.1570, "1080p": 0.2350},
@@ -213,7 +212,7 @@ def render_official(models: list[dict], day: str) -> str:
         "| Model | Resolution | Official price | loopling | Below official |",
         "| --- | --- | ---: | ---: | ---: |",
         *rows, "",
-        f"US dollars per second of video, audio included. Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices from the makers' own pages, read {OFFICIAL_DAY}.",
+        f"US dollars per second of video, audio included. Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices from the makers' own pages.",
     ])
 
 
@@ -467,14 +466,20 @@ def rewrite(text: str, catalog: dict, day: str, keep_dates: bool) -> str:
     return BLOCK.sub(sub, text)
 
 
+def month_turned(text: str, today: str) -> bool:
+    """Whether a block still shows a day of an earlier month than `today` ("January 1, 2027")."""
+    shown = [DATE_IN_BLOCK.search(block.group(2)) for block in BLOCK.finditer(text)]
+    return any(day.group(1).split()[::2] != today.split()[::2] for day in shown if day)
+
+
 def update_file(path: str, catalog: dict, today: str) -> bool:
     with open(path, encoding="utf-8") as f:
         text = f.read()
     if not BLOCK.search(text):
         print(f"{path}: no price blocks")
         return False
-    # Same figures, old dates: nothing to write.
-    if rewrite(text, catalog, today, keep_dates=True) == text:
+    # Same figures, and dates of this month: nothing to write.
+    if rewrite(text, catalog, today, keep_dates=True) == text and not month_turned(text, today):
         print(f"{path}: no figure changed")
         return False
     with open(path, "w", encoding="utf-8") as f:

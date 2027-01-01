@@ -174,7 +174,7 @@ class LooplingEditOrExtend(IO.ComfyNode):
             node_id="LooplingEditOrExtend",
             display_name="loopling Edit or Extend Video",
             category=CATEGORY,
-            description="Change what is in a clip (edit), or continue it (extend). The source's seconds bill too.",
+            description="Change what is in a clip (edit), or continue it (extend). An edit bills the source's seconds too, an extend its new seconds alone.",
             inputs=[
                 IO.Combo.Input("model", options=models, default=_first(models, "seedance-2.5"), tooltip=note),
                 IO.Combo.Input("task", options=["edit", "extend"], default="extend"),

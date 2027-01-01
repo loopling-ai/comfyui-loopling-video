@@ -113,10 +113,10 @@ One for each family, in `example_workflows/`. Drag a file onto the canvas, or op
 | [Seedance 2.6: text to video](example_workflows/loopling-seedance-2.6-text-to-video.json) | Seedance 2.6 from a prompt, at its shortest and smallest. | 4 s at 720p | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=4 -->$0.68<!-- prices:end --> |
 | [Seedance: text to video](example_workflows/loopling-text-to-video.json) | The shortest graph: a prompt in, a clip saved. | 5 s at 480p | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.39<!-- prices:end --> |
 | [Seedance: first frame to video](example_workflows/loopling-first-frame-to-video.json) | A clip that opens on an image. | 5 s at 480p | <!-- prices:start cost model=seedance-2.0 resolution=480p seconds=5 -->$0.28<!-- prices:end --> |
-| [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. | 5 s at 480p, then 5 s more | <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.19<!-- prices:end --> + <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=9 rate=with_video -->$0.23<!-- prices:end --> |
+| [Seedance: extend a clip](example_workflows/loopling-extend-a-clip.json) | Make a clip, then continue it. | 5 s at 480p, then 5 s more | <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.19<!-- prices:end --> + <!-- prices:start cost model=seedance-2.0-fast resolution=480p seconds=5 -->$0.19<!-- prices:end --> |
 | [Seedance 2.5: draft, then 1080p](example_workflows/loopling-draft-then-1080p.json) | A cheap 480p draft, promoted when you like the take. | a 5 s draft; the 1080p render starts muted | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.39<!-- prices:end --> |
 
-Every workflow opens at a short, small first run. **First run** is what one press of Run costs, worked out from [`/v1/models`](https://loopling.ai/v1/models) by the same daily script as the tables above. An edit bills its source's seconds plus the result's; an extension bills its new seconds plus at least two thirds as many again, at the with-reference rate ([the rule](https://loopling.ai/developers/docs/create-video-generation)).
+Every workflow opens at a short, small first run. **First run** is what one press of Run costs, worked out from [`/v1/models`](https://loopling.ai/v1/models) by the same daily script as the tables above. An edit bills its source's seconds plus the result's, at the with-reference rate; an extension bills its new seconds alone ([the rule](https://loopling.ai/developers/docs/create-video-generation)).
 
 At full size, the Kling take at 45 s and 1080p costs <!-- prices:start cost model=kling-4.5 resolution=1080p seconds=45 -->$6.30<!-- prices:end -->; unmuting the promote node renders the 5 s draft again at 1080p for <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.08<!-- prices:end -->.
 
@@ -143,8 +143,10 @@ The node stops with one sentence saying what to do:
 
 ## Developing
 
+The tests need no network. They hold the request bodies, each model's checks and the error sentences:
+
 ```bash
-python3 -m unittest discover -s tests   # request bodies, per-model checks and error sentences, no network
+python3 -m unittest discover -s tests
 ```
 
 The nodes read no environment variable. They call the API at `loopling.ai` and download a finished clip from the signed link the API returns; `loopling_client.py` holds every network call. The model list falls back to `models.snapshot.json` when the catalog does not answer in four seconds.
@@ -153,9 +155,16 @@ The nodes read no environment variable. They call the API at `loopling.ai` and d
 
 With no graph and no API key: add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. It needs one top-up, from $10.
 
+Claude Code: run this in a terminal, then type `/mcp` in Claude Code, pick loopling and sign in.
+
 ```bash
-claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
-codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp
+```
+
+Codex: run this in a terminal, then sign in on the page it opens.
+
+```bash
+codex mcp add loopling --url https://loopling.ai/mcp
 ```
 
 Which models it has, and how to add it to Cursor, Gemini CLI or Claude's chat: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
