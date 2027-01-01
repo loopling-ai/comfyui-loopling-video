@@ -349,6 +349,22 @@ class OrderTests(unittest.TestCase):
             self.press(c)
             self.assertEqual(len(set(api.keys())), 2, answers)
 
+    def test_a_refusal_ends_no_order_that_an_earlier_press_sent(self):
+        unfinished = {
+            "no answer": [refusal(502) for _ in range(4)],
+            "still rendering": [ORDERED, *[RUNNING for _ in range(40)]],
+        }
+        for name, first in unfinished.items():
+            for no in (refusal(401, "invalid_api_key"), refusal(402, "insufficient_ink"), refusal(503, "provider_unavailable")):
+                client_mod._UNFINISHED.clear()
+                c, api = self.client(*first, no, ORDERED, DONE)
+                self.refused(c, timeout_seconds=60)
+                while api.answers[0] is not no:  # (reads the first press had no time for)
+                    api.answers.pop(0)
+                self.assertIn("if it was taken, its clip is rendering", str(self.refused(c)))
+                self.assertEqual(self.press(c)[0], "vgen_1")
+                self.assertEqual(len(set(api.keys())), 1, (name, no.code))
+
     def test_two_nodes_with_the_same_inputs_are_two_orders(self):
         c, api = self.client()
 
@@ -371,6 +387,7 @@ class OrderTests(unittest.TestCase):
     def test_what_a_press_with_no_answer_says(self):
         c, _ = self.client(*[refusal(502) for _ in range(4)])
         self.assertIn("If the clip was ordered, it is rendering", str(self.refused(c)))
+        client_mod._UNFINISHED.clear()
         c, _ = self.client(*[refusal(429, "rate_limit_exceeded") for _ in range(4)])
         self.assertNotIn("rendering", str(self.refused(c)))
         c, _ = self.client(ORDERED, *[refusal(503, "rate_limiter_unavailable") for _ in range(40)])

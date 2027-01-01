@@ -25,7 +25,7 @@ DEFAULT_BASE_URL = "https://loopling.ai/v1"
 USER_KEY_FILE_NAME = "loopling_api_key.txt"
 KEY_FILE = Path(__file__).resolve().parent / "api_key.txt"
 KEYS_PAGE = "https://loopling.ai/developers/keys"
-USER_AGENT = "loopling-comfyui/0.2.7"
+USER_AGENT = "loopling-comfyui/0.2.8"
 
 FINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
@@ -238,10 +238,18 @@ class LooplingClient:
             reason = getattr(net_err, "reason", None) or net_err or type(net_err).__name__
             raise LooplingError(f"Could not reach {self.base_url}: {reason}.", code="network_error", again=PAUSE_SECONDS) from None
 
-    def submit(self, body: dict, idempotency_key: Optional[str] = None, on_progress: Optional[Callable[[dict], None]] = None) -> dict:
-        """Order the clip. No answer is no refusal: the same request goes again under the same key, and the API makes one clip of it."""
+    def submit(
+        self,
+        body: dict,
+        idempotency_key: Optional[str] = None,
+        on_progress: Optional[Callable[[dict], None]] = None,
+        sent_before: bool = False,
+    ) -> dict:
+        """Order the clip. No answer is no refusal: the same request goes again under the same key, and the API makes one clip of it.
+
+        `sent_before`: an earlier press sent it too. What this one is refused for says nothing about that one, whose clip may come yet."""
         key = idempotency_key or f"comfyui-{uuid.uuid4()}"
-        unanswered = False  # a try the API may have taken
+        unanswered = sent_before  # a try the API may have taken
         for left in (3, 2, 1, 0):
             try:
                 return self._request("POST", "/video/generations", body, {"Idempotency-Key": key}, timeout=max(self.timeout, SUBMIT_TIMEOUT))
@@ -253,7 +261,7 @@ class LooplingClient:
                 if err.again is None or not left:
                     if not unanswered:
                         raise  # refused at the door, in the API's words
-                    lost = "If the clip was ordered, it is" if err.again is not None else "An earlier try of this press had no answer; if it was taken, its clip is"
+                    lost = "If the clip was ordered, it is" if err.again is not None else "An earlier try did not finish; if it was taken, its clip is"
                     raise LooplingError(f"{err} {lost} rendering: {PICK_UP}", code=err.code, status=err.status) from None
                 self.sleep(err.again)
                 if on_progress:
@@ -347,6 +355,7 @@ class LooplingClient:
                 del orders[old]
             elif taken is False and key is None:
                 key = old
+        sent_before = key is not None
         key = key or f"comfyui-{uuid.uuid4()}"
         if me:
             orders[key] = (me, False)
@@ -354,7 +363,7 @@ class LooplingClient:
             orders.pop(key, None)
         here = over = False
         try:
-            generation_id = (await asyncio.to_thread(self.submit, body, key, on_progress))["id"]
+            generation_id = (await asyncio.to_thread(self.submit, body, key, on_progress, sent_before))["id"]
             gen = await asyncio.to_thread(self.wait, generation_id, poll_seconds, timeout_seconds, on_progress)
             url = (gen.get("video") or {}).get("url")
             if gen.get("result_expired"):

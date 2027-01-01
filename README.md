@@ -1,6 +1,6 @@
 # loopling Video for ComfyUI
 
-PixVerse V7, Kling 4.0 and 4.5, Seedance 2.6, 2.5 and 2.0, Muse Video 2, HappyWan, MAGI-2.5 and MAGI-2 in ComfyUI, on one loopling API key.
+Wan 3.0, PixVerse V7, Kling 4.0 and 4.5, Seedance 2.6, 2.5 and 2.0, Muse Video 2, HappyWan, MAGI-2.5 and MAGI-2 in ComfyUI, on one loopling API key.
 Three nodes: text, frames or references to video; edit or extend a clip; promote a draft. Paid by the second.
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Models as JSON](https://loopling.ai/v1/models)
