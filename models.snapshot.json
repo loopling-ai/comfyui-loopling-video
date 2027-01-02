@@ -1966,6 +1966,122 @@
    }
   },
   {
+   "id": "midjourney-v9",
+   "object": "model",
+   "type": "image",
+   "label": "Midjourney V9",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "set",
+    "images_per_set": 4,
+    "usd_payg_per_set": {
+     "standard": 0.08,
+     "HD": 0.12
+    },
+    "ink_reserved_per_set": {
+     "standard": 8,
+     "HD": 12
+    },
+    "note": "One price a set of 4 images by size, the same for every account; the prompt and its style reference are included. A set that comes with fewer than 4 images, or not at all, is refunded in full.",
+    "volume_tiers": []
+   },
+   "constraints": {
+    "sizes": [
+     "standard",
+     "HD"
+    ],
+    "default_size": "standard",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "4:5",
+     "5:4",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 0,
+    "max_prompt_chars": 4000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 4,
+    "retention_days": null
+   }
+  },
+  {
+   "id": "midjourney-v8.2",
+   "object": "model",
+   "type": "image",
+   "label": "Midjourney V8.2",
+   "endpoint": "/v1/images/generations",
+   "supported_endpoint_types": [
+    "image-generation"
+   ],
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "image"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "set",
+    "images_per_set": 4,
+    "usd_payg_per_set": {
+     "standard": 0.08,
+     "2K": 0.12
+    },
+    "ink_reserved_per_set": {
+     "standard": 8,
+     "2K": 12
+    },
+    "note": "One price a set of 4 images by size, the same for every account; the prompt and its style reference are included. A set that comes with fewer than 4 images, or not at all, is refunded in full.",
+    "volume_tiers": []
+   },
+   "constraints": {
+    "sizes": [
+     "standard",
+     "2K"
+    ],
+    "default_size": "standard",
+    "aspect_ratios": [
+     "1:1",
+     "2:3",
+     "3:2",
+     "3:4",
+     "4:3",
+     "4:5",
+     "5:4",
+     "9:16",
+     "16:9",
+     "21:9"
+    ],
+    "default_aspect_ratio": "1:1",
+    "max_reference_images": 0,
+    "max_prompt_chars": 4000,
+    "max_body_bytes": 524288,
+    "max_reference_bytes": 25165824,
+    "max_total_reference_bytes": 25165824,
+    "outputs": 4,
+    "retention_days": null
+   }
+  },
+  {
    "id": "gpt-image-2.6-sunburst",
    "object": "model",
    "type": "image",
@@ -2917,6 +3033,118 @@
      "pcm"
     ],
     "default_response_format": "mp3"
+   }
+  },
+  {
+   "id": "ace-music-v1",
+   "object": "model",
+   "type": "music",
+   "label": "ACE Music v1",
+   "endpoint": "/v1/music/generations",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "order",
+    "usd_payg_per_order": 0.12,
+    "usd_payg_per_song": 0.06,
+    "note": "An order always gives 2 songs, for one price, however long they are. If one of them does not come, you pay for the others alone. A balance counts whole cents: each order charges a whole number of them, and together your songs cost their exact sum, rounded up to the cent once. An order no song comes of is not charged."
+   },
+   "constraints": {
+    "max_prompt_chars": 1000,
+    "max_lyrics_chars": 5000,
+    "max_title_chars": 80,
+    "writes_lyrics": false,
+    "song_seconds": {
+     "min": 30,
+     "max": 480,
+     "whole": true
+    },
+    "score": null,
+    "formats": [
+     "mp3",
+     "wav",
+     "midi"
+    ],
+    "songs_per_order": 2
+   }
+  },
+  {
+   "id": "ace-music-v1.1-preview",
+   "object": "model",
+   "type": "music",
+   "label": "ACE Music v1.1 Preview",
+   "endpoint": "/v1/music/generations",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "order",
+    "usd_payg_per_order": 0.15,
+    "usd_payg_per_song": 0.075,
+    "note": "An order always gives 2 songs, for one price, however long they are. If one of them does not come, you pay for the others alone. A balance counts whole cents: each order charges a whole number of them, and together your songs cost their exact sum, rounded up to the cent once. An order no song comes of is not charged."
+   },
+   "constraints": {
+    "max_prompt_chars": 1000,
+    "max_lyrics_chars": 5000,
+    "max_title_chars": 80,
+    "writes_lyrics": false,
+    "song_seconds": null,
+    "score": {
+     "max_abc_chars": 60000,
+     "max_midi_bytes": 1500000
+    },
+    "formats": [
+     "mp3",
+     "wav",
+     "midi",
+     "abc"
+    ],
+    "songs_per_order": 2
+   }
+  },
+  {
+   "id": "eleven-music-v2.5",
+   "object": "model",
+   "type": "music",
+   "label": "Eleven Music v2.5",
+   "endpoint": "/v1/music/generations",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "audio"
+   ],
+   "available": true,
+   "pricing": {
+    "unit": "second",
+    "usd_payg_per_second_of_song": 0.001925,
+    "note": "The seconds of the song that came are billed, never more than the duration asked for. With none the model picks the length, and the price of the longest is held until the song is there. A balance counts whole cents: each order charges a whole number of them, and together your songs cost their exact sum, rounded up to the cent once. An order no song comes of is not charged."
+   },
+   "constraints": {
+    "max_prompt_chars": 4100,
+    "max_lyrics_chars": 20000,
+    "max_lyrics_line_chars": 200,
+    "max_title_chars": 80,
+    "writes_lyrics": true,
+    "song_seconds": {
+     "min": 3,
+     "max": 600,
+     "whole": false
+    },
+    "score": null,
+    "formats": [
+     "mp3"
+    ],
+    "songs_per_order": 1
    }
   }
  ]
